@@ -1,0 +1,100 @@
+{
+  "id": "ysdede/commonvoice_17_tr_fixed",
+  "revision": "9d8a025f1ae7c5a2f5c43298c7c4910b03995a4b",
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "audio",
+          "dtype": {
+            "audio": {
+              "sampling_rate": 16000
+            }
+          }
+        },
+        {
+          "name": "transcription",
+          "dtype": "string"
+        },
+        {
+          "name": "duration",
+          "dtype": "float32"
+        },
+        {
+          "name": "up_votes",
+          "dtype": "int32"
+        },
+        {
+          "name": "down_votes",
+          "dtype": "int32"
+        },
+        {
+          "name": "age",
+          "dtype": "string"
+        },
+        {
+          "name": "gender",
+          "dtype": "string"
+        },
+        {
+          "name": "accent",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 249774324,
+          "num_examples": 26501
+        },
+        {
+          "name": "test",
+          "num_bytes": 90296575,
+          "num_examples": 9650
+        },
+        {
+          "name": "validation",
+          "num_bytes": 78834938,
+          "num_examples": 8639
+        },
+        {
+          "name": "validated",
+          "num_bytes": 412113612,
+          "num_examples": 46345
+        }
+      ],
+      "download_size": 818561949,
+      "dataset_size": 831019449
+    },
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train-*"
+          },
+          {
+            "split": "test",
+            "path": "data/test-*"
+          },
+          {
+            "split": "validation",
+            "path": "data/validation-*"
+          },
+          {
+            "split": "validated",
+            "path": "data/validated-*"
+          }
+        ]
+      }
+    ],
+    "license": "cc0-1.0",
+    "task_categories": [
+      "automatic-speech-recognition"
+    ],
+    "language": [
+      "tr"
+    ]
+  }
+}
