@@ -1,0 +1,41 @@
+[
+  {
+    "id": "194237",
+    "original_file": "Ses 261025_194237.m4a",
+    "original_sample_rate": "48000",
+    "original_channels": 1,
+    "seconds": 3.264,
+    "peak_dbfs": -4.7935606958957315,
+    "rms_dbfs": -25.587864119486923,
+    "near_full_scale_samples_percent": 0.0,
+    "frames_below_minus_45_dbfs_percent": 45.370370370370374,
+    "transcript_status": "user_confirmed",
+    "reference_text": "bugün hava oldukça güzel"
+  },
+  {
+    "id": "194250",
+    "original_file": "Ses 261025_194250.m4a",
+    "original_sample_rate": "48000",
+    "original_channels": 1,
+    "seconds": 2.9866875,
+    "peak_dbfs": -6.282695214514518,
+    "rms_dbfs": -25.34182663201207,
+    "near_full_scale_samples_percent": 0.0,
+    "frames_below_minus_45_dbfs_percent": 37.03703703703704,
+    "transcript_status": "user_confirmed",
+    "reference_text": "proje için ses kayıtları alıyorum"
+  },
+  {
+    "id": "194258",
+    "original_file": "Ses 261025_194258.m4a",
+    "original_sample_rate": "48000",
+    "original_channels": 1,
+    "seconds": 2.944,
+    "peak_dbfs": -6.5203154311738025,
+    "rms_dbfs": -24.810729390775336,
+    "near_full_scale_samples_percent": 0.0,
+    "frames_below_minus_45_dbfs_percent": 29.45205479452055,
+    "transcript_status": "user_confirmed",
+    "reference_text": "projemin güzel olacağına inanıyorum"
+  }
+]
