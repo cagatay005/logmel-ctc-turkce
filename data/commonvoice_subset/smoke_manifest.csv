@@ -1,0 +1,61 @@
+﻿path,text,speaker,split
+train_000001.wav,kamuoyu ikiye bölünmüş durumda,unknown,train
+train_000002.wav,maria içeri girmiş tren sessiz sedasız hareket etmişti,unknown,train
+train_000003.wav,o da doğruldu ayaklarını aşağıya salladı ve sırtına ince bir hırka aldı,unknown,train
+train_000004.wav,yüzünün bütün iptidai ve vahşi ifadesine rağmen acınacak bir tarafı vardı,unknown,train
+train_000005.wav,tekrar söze başladı,unknown,train
+train_000006.wav,mihriye hanım hastane lafını duyunca büsbütün kendini bıraktı,unknown,train
+train_000007.wav,yüklü eşeklerle sık sık gelip giden köylülerden değirmenin işlek olduğu anlaşılıyordu,unknown,train
+train_000008.wav,başım dönüyordu buna rağmen dimdik ayakta duruyor ve gülüyordum,unknown,train
+train_000009.wav,bana ver hem ziyaret etmiş olurum dedim,unknown,train
+train_000010.wav,akşamüzeri mariayı hemen seyahate hazır bir şekilde görünce adamakıllı şaşırdım,unknown,train
+train_000011.wav,fakat işinize geç kalacaksınız,unknown,train
+train_000012.wav,uykuda bile olsa uyandırmak kararıyla evinin yolunu tuttum,unknown,train
+train_000013.wav,sizi bırakmama imkan var mı,unknown,train
+train_000014.wav,kolumdan tuttu,unknown,train
+train_000015.wav,neden bana bu kadar dikkatli bakıyorsunuz,unknown,train
+train_000016.wav,vagonun sarsıntılarıyla kımıldayan başını görür gibi oluyordum,unknown,train
+train_000017.wav,oda henüz karanlıktı,unknown,train
+train_000018.wav,hasta zamanlarında da işini ihmal etmezdi,unknown,train
+train_000019.wav,onlarla aramda bir mesafe teşekkül etmişti,unknown,train
+train_000020.wav,bir gece için bu kadarı çoktu bile,unknown,train
+train_000021.wav,yalnız söyleyebilsem,unknown,train
+train_000022.wav,güzel sanatlar akademisi,unknown,train
+train_000023.wav,bir an evvel eve gidip yatağıma serilmek derhal uyumak ve manasız vehimlerden kurtulmak istiyordum,unknown,train
+train_000024.wav,koluma girerek beni eve doğru sürükledi,unknown,train
+train_000025.wav,böyle birkaç ay birkaç ömür kıymetinde değil midir,unknown,train
+train_000026.wav,yaşamakta ne buluyorlar,unknown,train
+train_000027.wav,bazan aramızda aşk meselelerinden bahsettiğimiz olurdu,unknown,train
+train_000028.wav,şu halde neden burada kalamıyordum,unknown,train
+train_000029.wav,gördüğü şeyden memnun olduğunu yüzünü saran o belli belirsiz gülümsemeden anlıyordum,unknown,train
+train_000030.wav,ikinci defa oynayamam,unknown,train
+train_000031.wav,artık birbirimize veda etmiş bulunuyorduk,unknown,train
+train_000032.wav,dün gece bir saniye bile uyuyamadım,unknown,train
+train_000033.wav,bir limonatacıda beş dakika oturmaya razı oldu ve hikayesine orada devam etti,unknown,train
+train_000034.wav,senelerce kaldım,unknown,train
+train_000035.wav,her zamanki çocukça tebessümü bana daha ziyade yüzün adalelerini yoran bir sırıtma gibi geldi,unknown,train
+train_000036.wav,bir hayli yürümüştük,unknown,train
+train_000037.wav,ara sıra kendi kendimizden kurtulup cereyana kapılmak hoş bir şey,unknown,train
+train_000038.wav,hasta çukura kaçan gözlerini açtı,unknown,train
+train_000039.wav,görüyorum ki maria puderin ölümü sizi alakadar ediyor,unknown,train
+train_000040.wav,hemen her akşam değirmenin önündeki meydanlıkta toplanıp ahenk yapıyorduk,unknown,train
+validation_000000.wav,bu arada seçimler de yaklaşıyor,unknown,val
+validation_000001.wav,ab sonucu memnuniyetle karşıladı,unknown,val
+validation_000002.wav,bu kalıplaşmış düşünceye tepkiniz nedir,unknown,val
+validation_000003.wav,bu konudaki izlenimleriniz ne yönde,unknown,val
+validation_000004.wav,iş örgütleri konuyla ilgili oldukça hevesli,unknown,val
+validation_000005.wav,hırvatistan dijital televizyona geçti,unknown,val
+validation_000006.wav,fakat morar yılmıyor,unknown,val
+validation_000007.wav,fakat sadece orduyu eleştirmek de yanlış olur,unknown,val
+validation_000008.wav,gerisiyse henüz değerlendirilmedi,unknown,val
+validation_000009.wav,hükumet şirketin ini elinde tutmak istiyor,unknown,val
+test_000000.wav,geçiş ülkelerinde yaşananlar ise karışık,unknown,test
+test_000001.wav,pek çoğu da roman toplumundan geliyor,unknown,test
+test_000002.wav,yaşlılara kim bakacak,unknown,test
+test_000003.wav,bunu kanıtlayacak pek fazla delil yok,unknown,test
+test_000004.wav,ab de operasyona olumlu tepki gösterdi,unknown,test
+test_000005.wav,makedonyadaki her ev ankete katılacak,unknown,test
+test_000006.wav,ülkesi için savaştı,unknown,test
+test_000007.wav,ağları en çok kullananlar gençler,unknown,test
+test_000008.wav,daha somut konuşalım,unknown,test
+test_000009.wav,başbakan ivo sanader sorunu kabul ediyor,unknown,test
