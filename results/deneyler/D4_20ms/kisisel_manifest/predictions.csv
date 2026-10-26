@@ -1,0 +1,31 @@
+﻿path,reference,hypothesis,condition,seed,wer,cer,hypothesis_lex,wer_lex,cer_lex
+ses_194237.wav,bugün hava oldukça güzel,ubefaa ollupsubzles,temiz,,1.0,0.6666666666666666,ubefaa ollupsubzles,1.0,0.6666666666666666
+ses_194250.wav,proje için ses kayıtları alıyorum,onunsesestetmeaz,temiz,,1.0,0.7878787878787878,onunsesestetmeaz,1.0,0.7878787878787878
+ses_194258.wav,projemin güzel olacağına inanıyorum,smbizsaem,temiz,,1.0,0.8857142857142857,smbizsaem,1.0,0.8857142857142857
+ses_194237.wav,bugün hava oldukça güzel,,20dB,42,1.0,1.0,,1.0,1.0
+ses_194250.wav,proje için ses kayıtları alıyorum,ii,20dB,42,1.0,0.9393939393939394,ii,1.0,0.9393939393939394
+ses_194258.wav,projemin güzel olacağına inanıyorum,,20dB,42,1.0,1.0,,1.0,1.0
+ses_194237.wav,bugün hava oldukça güzel,,20dB,43,1.0,1.0,,1.0,1.0
+ses_194250.wav,proje için ses kayıtları alıyorum,i,20dB,43,1.0,0.9696969696969697,i,1.0,0.9696969696969697
+ses_194258.wav,projemin güzel olacağına inanıyorum,,20dB,43,1.0,1.0,,1.0,1.0
+ses_194237.wav,bugün hava oldukça güzel,,20dB,44,1.0,1.0,,1.0,1.0
+ses_194250.wav,proje için ses kayıtları alıyorum,ii,20dB,44,1.0,0.9393939393939394,ii,1.0,0.9393939393939394
+ses_194258.wav,projemin güzel olacağına inanıyorum,,20dB,44,1.0,1.0,,1.0,1.0
+ses_194237.wav,bugün hava oldukça güzel,,10dB,42,1.0,1.0,,1.0,1.0
+ses_194250.wav,proje için ses kayıtları alıyorum,,10dB,42,1.0,1.0,,1.0,1.0
+ses_194258.wav,projemin güzel olacağına inanıyorum,z,10dB,42,1.0,0.9714285714285714,z,1.0,0.9714285714285714
+ses_194237.wav,bugün hava oldukça güzel,s,10dB,43,1.0,1.0,s,1.0,1.0
+ses_194250.wav,proje için ses kayıtları alıyorum,,10dB,43,1.0,1.0,,1.0,1.0
+ses_194258.wav,projemin güzel olacağına inanıyorum,z,10dB,43,1.0,0.9714285714285714,z,1.0,0.9714285714285714
+ses_194237.wav,bugün hava oldukça güzel,s,10dB,44,1.0,1.0,s,1.0,1.0
+ses_194250.wav,proje için ses kayıtları alıyorum,,10dB,44,1.0,1.0,,1.0,1.0
+ses_194258.wav,projemin güzel olacağına inanıyorum,,10dB,44,1.0,1.0,,1.0,1.0
+ses_194237.wav,bugün hava oldukça güzel,z,0dB,42,1.0,0.9583333333333334,z,1.0,0.9583333333333334
+ses_194250.wav,proje için ses kayıtları alıyorum,z,0dB,42,1.0,1.0,z,1.0,1.0
+ses_194258.wav,projemin güzel olacağına inanıyorum,z,0dB,42,1.0,0.9714285714285714,z,1.0,0.9714285714285714
+ses_194237.wav,bugün hava oldukça güzel,z,0dB,43,1.0,0.9583333333333334,z,1.0,0.9583333333333334
+ses_194250.wav,proje için ses kayıtları alıyorum,z,0dB,43,1.0,1.0,z,1.0,1.0
+ses_194258.wav,projemin güzel olacağına inanıyorum,z,0dB,43,1.0,0.9714285714285714,z,1.0,0.9714285714285714
+ses_194237.wav,bugün hava oldukça güzel,z,0dB,44,1.0,0.9583333333333334,z,1.0,0.9583333333333334
+ses_194250.wav,proje için ses kayıtları alıyorum,z,0dB,44,1.0,1.0,z,1.0,1.0
+ses_194258.wav,projemin güzel olacağına inanıyorum,,0dB,44,1.0,1.0,,1.0,1.0

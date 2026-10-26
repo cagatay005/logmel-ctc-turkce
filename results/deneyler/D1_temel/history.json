@@ -1,0 +1,222 @@
+[
+  {
+    "epoch": 1,
+    "loss": 3.1355665769332495,
+    "val_loss": 2.7858653560993956,
+    "wer": 1.0,
+    "cer": 1.0,
+    "seconds": 139.9,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": ""
+  },
+  {
+    "epoch": 2,
+    "loss": 2.4778650641823425,
+    "val_loss": 2.1768802341345874,
+    "wer": 1.0014245014245013,
+    "cer": 0.7090668707814348,
+    "seconds": 95.1,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "aıladaaşa"
+  },
+  {
+    "epoch": 3,
+    "loss": 1.9313846207582033,
+    "val_loss": 1.831637030584686,
+    "wer": 1.0042735042735043,
+    "cer": 0.557998747477559,
+    "seconds": 199.9,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "oatısışınnadadışı"
+  },
+  {
+    "epoch": 4,
+    "loss": 1.6727415202901914,
+    "val_loss": 1.689647715397986,
+    "wer": 0.9985754985754985,
+    "cer": 0.5204230742467469,
+    "seconds": 351.6,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "oratasışınınadatışız"
+  },
+  {
+    "epoch": 5,
+    "loss": 1.5160794254296865,
+    "val_loss": 1.6038147154022524,
+    "wer": 0.9952516619183286,
+    "cer": 0.493563426344722,
+    "seconds": 347.0,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "aratasışınına etaşı"
+  },
+  {
+    "epoch": 6,
+    "loss": 1.4037639267551594,
+    "val_loss": 1.531910953053299,
+    "wer": 0.9924026590693258,
+    "cer": 0.46844339294412357,
+    "seconds": 155.2,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "paratasışınna dataşı"
+  },
+  {
+    "epoch": 7,
+    "loss": 1.3148150811783779,
+    "val_loss": 1.5250392464606528,
+    "wer": 0.9838556505223172,
+    "cer": 0.4559181685338529,
+    "seconds": 154.5,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "karatasışınna detaşı"
+  },
+  {
+    "epoch": 8,
+    "loss": 1.2380461634542697,
+    "val_loss": 1.4580810343288355,
+    "wer": 0.9814814814814815,
+    "cer": 0.44165332962215575,
+    "seconds": 96.6,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "baratasışınna betaşır"
+  },
+  {
+    "epoch": 9,
+    "loss": 1.17505714440575,
+    "val_loss": 1.400875004773176,
+    "wer": 0.9757834757834758,
+    "cer": 0.42105629392526617,
+    "seconds": 86.3,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "faratasışınladertaşır"
+  },
+  {
+    "epoch": 10,
+    "loss": 1.1163600506499791,
+    "val_loss": 1.3732267939473881,
+    "wer": 0.9729344729344729,
+    "cer": 0.4007375965486048,
+    "seconds": 96.0,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "karatasışınına detaşı"
+  },
+  {
+    "epoch": 11,
+    "loss": 1.0652800233891377,
+    "val_loss": 1.3745610284565077,
+    "wer": 0.9667616334283001,
+    "cer": 0.40393848723122955,
+    "seconds": 87.1,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "karatasışınına dertaşı"
+  },
+  {
+    "epoch": 12,
+    "loss": 1.0188224186690955,
+    "val_loss": 1.352890877939892,
+    "wer": 0.9615384615384616,
+    "cer": 0.3942662306032983,
+    "seconds": 88.4,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "faratasışınna be taşıf"
+  },
+  {
+    "epoch": 13,
+    "loss": 0.9765795734830391,
+    "val_loss": 1.4004267526213408,
+    "wer": 0.9601139601139601,
+    "cer": 0.4038689026511725,
+    "seconds": 90.8,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "baratasışınadertaşır"
+  },
+  {
+    "epoch": 14,
+    "loss": 0.9395959401168884,
+    "val_loss": 1.3296373815320301,
+    "wer": 0.959639126305793,
+    "cer": 0.3847331431354812,
+    "seconds": 88.7,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "bara tasışınna der taşır"
+  },
+  {
+    "epoch": 15,
+    "loss": 0.9131534834129688,
+    "val_loss": 1.3156180811168565,
+    "wer": 0.9624881291547959,
+    "cer": 0.3797230533713729,
+    "seconds": 296.9,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "bura ta sışınna der taşır"
+  },
+  {
+    "epoch": 16,
+    "loss": 0.8835601414529941,
+    "val_loss": 1.366894160770349,
+    "wer": 0.9525166191832859,
+    "cer": 0.3887690487787906,
+    "seconds": 386.7,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "kara tasışınna dertaşı"
+  },
+  {
+    "epoch": 17,
+    "loss": 0.8618118762014768,
+    "val_loss": 1.2875013345434925,
+    "wer": 0.956315289648623,
+    "cer": 0.3674065827012734,
+    "seconds": 291.0,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "karatasışınna der taşıf"
+  },
+  {
+    "epoch": 18,
+    "loss": 0.8278867796732065,
+    "val_loss": 1.3047385504023554,
+    "wer": 0.9681861348528015,
+    "cer": 0.36851993598218635,
+    "seconds": 228.5,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "buratasışınna der taşır"
+  },
+  {
+    "epoch": 19,
+    "loss": 0.8013103783417207,
+    "val_loss": 1.3153305155804536,
+    "wer": 0.959639126305793,
+    "cer": 0.3705378888038411,
+    "seconds": 101.9,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "barafasışınna der taşır"
+  },
+  {
+    "epoch": 20,
+    "loss": 0.7863367534696292,
+    "val_loss": 1.3585318510117999,
+    "wer": 0.9534662867996201,
+    "cer": 0.3758263168881776,
+    "seconds": 87.7,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "buratasaşına der taşıf"
+  },
+  {
+    "epoch": 21,
+    "loss": 0.7611810953284686,
+    "val_loss": 1.329560449201454,
+    "wer": 0.9487179487179487,
+    "cer": 0.3724166724653817,
+    "seconds": 167.1,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "baratasışınna der daşıf"
+  },
+  {
+    "epoch": 22,
+    "loss": 0.7377699275429432,
+    "val_loss": 1.3236970303941433,
+    "wer": 0.9453941120607787,
+    "cer": 0.37213833414515346,
+    "seconds": 141.5,
+    "example_ref": "bu arada seçimler de yaklaşıyor",
+    "example_hyp": "barafasışınna ber taşır"
+  }
+]
