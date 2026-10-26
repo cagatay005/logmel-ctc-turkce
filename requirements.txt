@@ -1,0 +1,8 @@
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+torch>=2.6,<3
+pytest>=8,<10
+requests>=2.31,<3
+sounddevice>=0.4  # yalnız canlı mikrofon demosu için
+huggingface_hub>=0.24  # D8 tam veri indirme
+pyarrow>=15  # D8 tam veri indirme
