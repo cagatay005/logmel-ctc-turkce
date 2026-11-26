@@ -1,0 +1,29 @@
+# Python / ortam
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Veri: ses dosyaları ve ham indirmeler repoya girmez (boyut + kişisel kayıt gizliliği).
+# Yeniden üretilebilirlik için yalnız manifest ve provenance dosyaları tutulur.
+data/_hf_parquet/
+data/**/*.wav
+data/**/*.m4a
+data/**/*.mp3
+data/**/*.ogg
+ham_kayitlar/
+
+# Model ağırlıkları (gerekirse GitHub Releases ile paylaşılır)
+*.pt
+*.pth
+
+# Geçici duman testi çıktıları
+results/smoke_*/
+results/smoke_*.txt
+results/public_pilot/
+
+# İşletim sistemi
+Thumbs.db
+.DS_Store
+desktop.ini
