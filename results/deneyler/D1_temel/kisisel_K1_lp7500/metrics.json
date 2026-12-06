@@ -1,0 +1,26 @@
+{
+  "manifest": "data/kisisel/deney/K1_lp7500.csv",
+  "split": "personal",
+  "n": 21,
+  "audio_minutes": 1.1381333333333332,
+  "summary": [
+    {
+      "condition": "temiz",
+      "n_seeds": 0,
+      "wer": 1.007936507936508,
+      "wer_std": 0.0,
+      "cer": 0.639470782800441,
+      "cer_std": 0.0,
+      "rtf": 0.007965103587818236
+    }
+  ],
+  "per_seed": [
+    {
+      "condition": "temiz",
+      "seed": null,
+      "wer": 1.007936507936508,
+      "cer": 0.639470782800441,
+      "rtf": 0.007965103587818236
+    }
+  ]
+}

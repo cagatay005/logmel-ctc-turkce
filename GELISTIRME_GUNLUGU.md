@@ -76,3 +76,23 @@ Biçim: **Ne yapıldı → Sorun → Çözüm → Etki**
 - **Çözüm:** Eski tek parça log-Mel uygulaması test dosyasına referans olarak kondu; yeni sürüm 4 ayarda (40/80 Mel × 10/20 ms) **bit düzeyinde aynı** sonucu veriyor. Gürültü ekleme, SpecAugment, normalleştirme, CTC çözme, WER/CER ve sözlük çıktıları da eskisiyle karşılaştırılıp aynı bulundu. Model katman adları (`cnn`, `rnn`, `drop`, `head`) korunduğundan eski `best.pt` dosyaları yüklenmeye devam ediyor.
 - **Bulgu (test sırasında):** 512 noktalı FFT'de kutu aralığı 16000/512 = 31,25 Hz. Mel bandı sayısı arttıkça en alttaki filtreler bu aralıktan daralıyor: 40 bantta tek kutulu filtre yok, 80 bantta 3 filtre tek bir FFT kutusu görüyor, 128 bantta ilk filtre tamamen boş kalıyor. FFT 1024'e çıkarılınca sorun kayboluyor. 40 Mel'in (D3) 80 Mel'den iyi çıkmasının olası nedenlerinden biri; Aşama 4'te ölçülecek.
 - **Etki:** Yeni testler: `tests/test_logmel.py` (log-Mel adımları, Parseval eşitliği, sinüs testi, filtre bankası) ve `tests/test_paket.py` (paket yapısı, SNR doğruluğu, WAV gidiş-dönüş, CLI). 19 test torch olmadan geçiyor; `tests/test_project.py` (model testleri) torch gerektiriyor.
+
+---
+
+## Aşama 3 – Kişisel kayıtlar K1 ve kanal uyumsuzluğu (6 Aralık 2026)
+
+### 3.1 K1: sessiz odada 21 cümle
+- **Ne yapıldı:** 28 Kasım'da sessiz odada, telefonun ses kaydedicisiyle 21 cümle okundu (Mustafa). Planlanan 20 cümle yerine yeni bir 21 cümlelik liste kullanıldı; 21. cümle tüm Türk harflerini içeren pangram. K2 ve K3 aynı cümlelerle alınacak.
+- **Sorun 1:** Kayıtlar bilgisayara WhatsApp ile aktarıldı. Dosya adları yalnız gönderim saatini taşıyor (hepsi 19:57), kayıt sırası belli değil. Bir dosya iki kez indirilmiş.
+- **Çözüm 1:** Kopyalar içerik özetiyle (SHA-256) otomatik ayıklanıyor. Kayıtlar dinlenip cümle adıyla yeniden adlandırıldı; eşleşme tablosu orijinal WhatsApp adlarıyla birlikte `data/kisisel/eslesme/K1_eslesme.csv` dosyasında. Ayrıca, sırası bilinmeyen kayıtlar için model tabanlı otomatik eşleştirme (`--eslestir`) eklendi.
+- **Sorun 2:** 21. cümle (pangram) tam Common Voice eğitim verisinde birebir geçiyor; 5k alt kümesinde yok. Sözlük kapsamı da düşük: K1 kelimelerinin %32'si 5k sözlüğünde, %13'ü tam veri sözlüğünde yok.
+- **Çözüm 2:** D8 (tam veri) için K1 sonuçları pangram dahil ve hariç ayrı raporlanacak. Sözlük düzeltmesinin sözlük dışı kelimelerdeki etkisi ayrıca ölçülecek.
+- **Kayıt kalitesi:** Kırpılma yok; RMS −21 ile −25 dBFS arası. Bazı kayıtlarda sessiz bölümlerin neredeyse sıfır enerjide olması, telefonun veya WhatsApp'ın gürültü bastırma yaptığını düşündürüyor.
+
+### 3.2 Bulgu: 80 Mel modelleri telefon kayıtlarında çöküyor, 40 Mel çökmüyor
+- **Gözlem:** Common Voice testinde D1 (80 Mel) %43,0 ile D3'e (40 Mel, %40,6) yakın. K1'de ise D1 %78,7 CER ile anlamsız harf dizileri üretirken ("eaeneszzininieeii…"), D3 %31,2 CER ile okunabilir çıktı veriyor ("akşameyre giderken markete orayacıom"). D4 ve D5 (ikisi de 80 Mel) de %66–72 ile kötü.
+- **İlk hipotez (yanlış çıktı):** Telefonun gürültü bastırması bazı frekansları tamamen silmiş olabilir. Ölçüm: K1'de dijital sessiz çerçeve oranı %0,3; boş frekans bölgesi yok.
+- **Asıl neden:** Common Voice kayıtlarında ~7,2 kHz üstünde enerji keskin biçimde düşüyor (7,5–8 kHz'de −79 dB); büyük olasılıkla kaynak MP3 sıkıştırmasının alçak geçiren filtresi. Telefon kayıtlarında bu bölgede enerji var (−34 dB), yani yaklaşık 45 dB fark. 80 Mel'in en üst bandı (7,5–8 kHz) eğitimde hep aynı değeri gördüğü için std'si küçük kalıyor. K1'de bu bant normalleştirme sonrası z ≈ 11,5 gibi aşırı uç değer üretiyor; üst bant hücrelerinin %29'u |z|>4. 40 Mel'in en üst bandı 7–8 kHz'i birlikte ortaladığından sapma yalnız z ≈ 0,8.
+- **Neden-sonuç denetimi:** K1'de 7,5 kHz üstü FFT ile sıfırlandı (K1_lp7500) ve modeller yeniden ölçüldü. 80 Mel modellerinin hepsi iyileşti: D1 %78,7 → %63,9, D4 %71,8 → %49,5, D5 %66,0 → %52,8. D3 değişmedi (%31,2 → %31,5).
+- **Sınırlılık:** Kesmeden sonra bile 80 Mel modelleri D3'ün gerisinde kalıyor (%50–64 ve %31). K1'in 1–6 kHz enerjisi Common Voice'tan 7–9 dB düşük (spektral eğim farkı); kalan farkın bir kısmı buradan gelebilir. Kanal uyumsuzluğu farkın önemli bir kısmını açıklıyor, tamamını değil.
+- **Etki:** Mel bandı sayısının etkisi yalnız doğruluk değil, kanal değişikliğine dayanıklılık açısından da değerlendirilmeli. Olası düzeltmeler: üst frekans sınırını (fmax) eğitim verisinin bant genişliğine göre 7 kHz'e çekmek, ya da eğitimde rastgele alçak geçiren filtre ile veri artırma. Betik: `analiz/kanal_uyumsuzlugu.py`, sonuçlar: `results/kanal_analizi/`.
