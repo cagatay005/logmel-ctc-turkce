@@ -12,7 +12,7 @@
 
 **K2 için:** Ortamı bir cümleyle not et (ör. "televizyon orta seste, 2 m uzakta"). Son raporda yazılacak.
 
-**Dosya sırası:** WhatsApp dosya adları kayıt sırasını vermiyor. Bu yüzden dönüştürürken `--eslestir` seçeneği kullanılır: her kayıt eğitilmiş modelle metne çevrilir ve en yakın cümleye atanır. Atama tablosu mutlaka dinlenerek kontrol edilir.
+**Dosya sırası:** WhatsApp dosya adları kayıt sırasını vermiyor. K1 kayıtları tek tek dinlenip cümle adıyla yeniden adlandırıldı; eşleşme tablosu (orijinal WhatsApp adlarıyla birlikte) `data/kisisel/eslesme/K1_eslesme.csv` dosyasındadır. Alternatif olarak `--eslestir MODEL` seçeneği her kaydı eğitilmiş modelle metne çevirip en yakın cümleye atar.
 
 ## Cümleler
 
@@ -43,7 +43,7 @@
 ## Dönüştürme
 
 ```powershell
-python kayitlari_hazirla.py $HOME\Downloads\kayitlar --kosul K1_sessiz --konusmaci mustafa --eslestir results/deneyler/D3_40mel/best.pt
+python kayitlari_hazirla.py $HOME\Downloads\kayitlar --kosul K1_sessiz --konusmaci mustafa --eslesme data/kisisel/eslesme/K1_eslesme.csv
 python kayitlari_hazirla.py <K2 klasörü> --kosul K2_gurultulu --konusmaci mustafa --eslestir results/deneyler/D3_40mel/best.pt
 python kayitlari_hazirla.py <K3 klasörü> --kosul K3_ikinci_konusmaci --konusmaci konusmaci2 --eslestir results/deneyler/D3_40mel/best.pt
 ```
