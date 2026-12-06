@@ -1,0 +1,43 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.5; splines=spline; newrank=true;
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor=white, color="#555555", margin="0.15,0.06"];
+  edge [color="#555555", arrowsize=0.7, fontname="DejaVu Sans", fontsize=9, fontcolor="#333333", penwidth=1.2];
+  node [shape=cylinder, fillcolor="#fff8e8", color="#c9a040"];
+  cv [label="Common Voice 17 TR\n(CC0, ~26 bin kayıt)"]; kis [label="Kişisel kayıtlar\nK1–K4"];
+  man [label="manifest.csv\n+ provenance.json"]; pt [label="best.pt\n(ağırlık + mean/std)"]; res [label="results/\n(metrik, grafik)"];
+  node [shape=box, style="rounded,filled", fillcolor=white, color="#555555"];
+  hazir [label=<<b>Veri hazırlama</b><br/><font point-size="8">prepare_public_data.py · prepare_full_data.py<br/>kayitlari_hazirla.py</font>>];
+  cli [label=<<b>project.py</b><br/><font point-size="8">train · evaluate · transcribe · analyze · lexicon</font>>];
+  exp [label=<<b>run_experiments.py</b><br/><font point-size="8">D1–D9 deneyleri</font>>];
+  smoke [label=<<b>smoke_test.py</b><br/><font point-size="8">uçtan uca duman testi</font>>];
+  analiz [label=<<b>analiz/</b><br/><font point-size="8">log-Mel ve kanal analizleri</font>>];
+  subgraph cluster_pkg { label=<<b>logmel_ctc paketi</b>>; fontcolor="#3f8a52"; style="rounded,filled"; fillcolor="#fbfdfb"; color="#4a8c5a"; penwidth=1.5;
+    node [shape=plain, style=""];
+    uyg [label=<<table border="1" cellborder="0" cellspacing="2" cellpadding="3" style="rounded" bgcolor="#f3e8ff" color="#8a5cc2"><tr><td colspan="2" align="left"><b><font color="#8a5cc2" point-size="12">Uygulama</font></b></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">demo.py</font></b></td><td align="left"><font point-size="9" color="#333333">canlı demo (mikrofon / dosya), analiz</font></td></tr></table>>];
+    ogr [label=<<table border="1" cellborder="0" cellspacing="2" cellpadding="3" style="rounded" bgcolor="#e6f4ea" color="#3f8a52"><tr><td colspan="2" align="left"><b><font color="#3f8a52" point-size="12">Öğrenme</font></b></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">egitim.py</font></b></td><td align="left"><font point-size="9" color="#333333">eğitim döngüsü, gürültüyle eğitim</font></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">degerlendirme.py</font></b></td><td align="left"><font point-size="9" color="#333333">tahmin; temiz + 20/10/0 dB test</font></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">model.py</font></b></td><td align="left"><font point-size="9" color="#333333">CNN-BiLSTM-CTC</font></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">veri.py</font></b></td><td align="left"><font point-size="9" color="#333333">manifest, sızıntı denetimi, batch</font></td></tr></table>>];
+    sin [label=<<table border="1" cellborder="0" cellspacing="2" cellpadding="3" style="rounded" bgcolor="#e3f0ff" color="#3f6fb0"><tr><td colspan="2" align="left"><b><font color="#3f6fb0" point-size="12">Sinyal işleme</font></b></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">logmel.py</font></b></td><td align="left"><font point-size="9" color="#333333">çerçeve → Hann → FFT → Mel → log</font></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">ses.py</font></b></td><td align="left"><font point-size="9" color="#333333">WAV oku/yaz, FFmpeg, mikrofon</font></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">gurultu.py</font></b></td><td align="left"><font point-size="9" color="#333333">SNR gürültü, SpecAugment</font></td></tr></table>>];
+    met [label=<<table border="1" cellborder="0" cellspacing="2" cellpadding="3" style="rounded" bgcolor="#fff4e0" color="#b07a1e"><tr><td colspan="2" align="left"><b><font color="#b07a1e" point-size="12">Metin ve ölçüm</font></b></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">metin.py</font></b></td><td align="left"><font point-size="9" color="#333333">Türkçe alfabe, normalleştirme</font></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">ctc.py</font></b></td><td align="left"><font point-size="9" color="#333333">CTC açgözlü çözme</font></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">metrikler.py</font></b></td><td align="left"><font point-size="9" color="#333333">WER / CER</font></td></tr><tr><td align="left"><b><font face="DejaVu Sans Mono">sozluk.py</font></b></td><td align="left"><font point-size="9" color="#333333">sözlükle düzeltme</font></td></tr></table>>];
+  }
+  node [shape=box, style="filled", fillcolor="#f6f6f6", color="#888888"];
+  subgraph cluster_ext { label=<<b>Dış teknolojiler</b>>; fontcolor="#777777"; style="rounded"; color="#aaaaaa";
+    numpy [label="NumPy"]; ffmpeg [label="FFmpeg"]; sd [label="sounddevice"]; torch [label="PyTorch + CUDA"];
+    mpl [label="Matplotlib
+(tüm grafikler)"]; diger [label="librosa · HF Hub · Whisper
+(analiz ve veri betikleri)"]; }
+  {rank=same; cv; kis; exp; smoke;}
+  {rank=same; hazir; cli; analiz;}
+  {rank=same; sin; met;}
+  {rank=same; numpy; ffmpeg; sd; torch; mpl; diger;}
+  cv -> hazir; kis -> hazir; exp -> cli; smoke -> cli;
+  hazir -> man [style=dashed, color="#b08a2e"]; man -> ogr [style=dashed, color="#b08a2e", label=" okur"];
+  cli -> uyg [label=" transcribe,\n analyze"]; cli -> ogr [label=" train,\n evaluate"];
+  analiz -> sin [label=" log-Mel\n adımları"];
+  ogr -> pt [style=dashed, color="#b08a2e", label=" yazar/okur"]; ogr -> res [style=dashed, color="#b08a2e", label=" yazar"];
+  ogr -> met [color="#2f6b3d", penwidth=1.8];
+  ogr -> sin [color="#2f6b3d", penwidth=1.8];
+  uyg -> met [color="#2f6b3d", penwidth=1.8];
+  uyg -> ogr [color="#2f6b3d", penwidth=1.8];
+  uyg -> sin [color="#2f6b3d", penwidth=1.8];
+  sin -> numpy; sin -> ffmpeg; sin -> sd; ogr -> torch;
+  pt -> torch [style=invis]; res -> diger [style=invis];
+}
