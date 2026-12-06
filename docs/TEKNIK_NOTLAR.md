@@ -1,8 +1,8 @@
-# Sinyaller ve Sistemler Projesi
+# Teknik notlar (sürüm 1–3)
 
 Mustafa Çağatay Özdem — 434371
 
-> **Nereden başlamalı?** `CALISTIR.md` dosyasını aç ve adımları sırayla izle. Kayıt alma talimatları `KAYIT_PLANI.md` içindedir.
+> **Nereden başlamalı?** `../CALISTIR.md` dosyasını aç ve adımları sırayla izle. Kayıt alma talimatları `KAYIT_PLANI.md` içindedir.
 
 ## Dosyalar
 | Dosya | Görevi |
