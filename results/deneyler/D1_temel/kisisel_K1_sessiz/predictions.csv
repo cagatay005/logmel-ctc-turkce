@@ -1,0 +1,85 @@
+﻿path,reference,hypothesis,condition,seed,wer,cer,hypothesis_lex,wer_lex,cer_lex
+K1_sessiz/K1_sessiz_01.wav,sabah kahvaltısında peynir ve zeytin yedim,eaeneszzininieeiiiiinilii,temiz,,1.0,0.8095238095238095,eaeneszzininieeiiiiinilii,1.0,0.8095238095238095
+K1_sessiz/K1_sessiz_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,iiiiiniiiiliniiiinizziz,temiz,,1.0,0.8478260869565217,iiiiiniiiiliniiiinizziz,1.0,0.8478260869565217
+K1_sessiz/K1_sessiz_03.wav,bugün hava tahmin edilenden daha soğuk,yeieiiineininnezzımdzn,temiz,,1.0,0.8421052631578947,yeieiiineininnezzımdzn,1.0,0.8421052631578947
+K1_sessiz/K1_sessiz_04.wav,yeni açılan kafede güzel bir kahve içtik,niesasiliieieiiii,temiz,,1.0,0.8,niesasiliieieiiii,1.0,0.8
+K1_sessiz/K1_sessiz_05.wav,bilim insanları yeni bir araştırma yayınladı,iniiiieinieleileziiiizz,temiz,,1.0,0.8409090909090909,iniiiieinieleileziiiizz,1.0,0.8409090909090909
+K1_sessiz/K1_sessiz_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,azsaleiliiizlezliiziliziisisis,temiz,,1.0,0.8604651162790697,azsaleiliiizlezliiziliziisisis,1.0,0.8604651162790697
+K1_sessiz/K1_sessiz_07.wav,akşam eve giderken markete uğrayacağım,anizeneniileeaiizevaizzm,temiz,,1.0,0.7368421052631579,anizeneniileeaiizevaizzm,1.0,0.7368421052631579
+K1_sessiz/K1_sessiz_08.wav,fotoğraf çekmek için güzel bir manzara buldum,sozenaieiiziilizeenella alzm,temiz,,1.0,0.7333333333333333,sozenaieiiziilizeenella alim,1.0,0.7333333333333333
+K1_sessiz/K1_sessiz_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,azlesisiiiiiiiiiniiiienininziz,temiz,,1.0,0.8541666666666666,azlesisiiiiiiiiiniiiienininziz,1.0,0.8541666666666666
+K1_sessiz/K1_sessiz_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,neezziii aıölineeiieineziiiieizin,temiz,,1.0,0.7358490566037735,neezziii aıölineeiieineziiiieizin,1.0,0.7358490566037735
+K1_sessiz/K1_sessiz_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,eeneiininiziniieenean aazz,temiz,,1.0,0.7346938775510204,eeneiininiziniieenean aazz,1.0,0.7346938775510204
+K1_sessiz/K1_sessiz_12.wav,bugün yapılacak işlerimi bir listeye yazdım,eeelazegiseinigözisizseeezim,temiz,,1.0,0.7441860465116279,eeelazegiseinigözisizseeezim,1.0,0.7441860465116279
+K1_sessiz/K1_sessiz_13.wav,sabah güneş ışığı odamın içine doldu,aezöeee o ola isieloo zım,temiz,,1.0,0.7222222222222222,aezöeee o ola isieloo zım,1.0,0.7222222222222222
+K1_sessiz/K1_sessiz_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,enieeiezeiiieleiniiziziiiiizi,temiz,,1.0,0.7636363636363637,enieeiezeiiieleiniiziziiiiizi,1.0,0.7636363636363637
+K1_sessiz/K1_sessiz_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,nizziieieaziniöezizzinigiizieiizim,temiz,,1.0,0.7719298245614035,nizziieieaziniöezizzinigiizieiizim,1.0,0.7719298245614035
+K1_sessiz/K1_sessiz_16.wav,bugün hava oldukça güzel,ieeli ieizez,temiz,,1.0,0.875,ieeli ieizez,1.0,0.875
+K1_sessiz/K1_sessiz_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,zeiseieeeleezeliieezsiziz,temiz,,1.0,0.6875,zeiseieeeleezeliieezsiziz,1.0,0.6875
+K1_sessiz/K1_sessiz_18.wav,yarın arkadaşlarımla buluşacağım,yeza ahalazöiznii isiiezzn,temiz,,1.0,0.8125,ceza ahalazöiznii isiiezzn,1.0,0.84375
+K1_sessiz/K1_sessiz_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,slaliieeleesissim,temiz,,1.0,0.8095238095238095,slaliieeleesissim,1.0,0.8095238095238095
+K1_sessiz/K1_sessiz_20.wav,hafta sonu güzel vakit geçirmek istiyorum,azsezeiieeiiiie sizi,temiz,,1.0,0.7317073170731707,azsezeiieeiiiie sizi,1.0,0.7317073170731707
+K1_sessiz/K1_sessiz_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,ezeiiazzaeen zieeseezeizlim,temiz,,1.0,0.8837209302325582,ezeiiazzaeen zieeseezeizlim,1.0,0.8837209302325582
+K1_sessiz/K1_sessiz_01.wav,sabah kahvaltısında peynir ve zeytin yedim,siiiiiiiiiiiiizi,20dB,42,1.0,0.9047619047619048,siiiiiiiiiiiiizi,1.0,0.9047619047619048
+K1_sessiz/K1_sessiz_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,iiiiiiisiziiiisii,20dB,42,1.0,0.8913043478260869,iiiiiiisiziiiisii,1.0,0.8913043478260869
+K1_sessiz/K1_sessiz_03.wav,bugün hava tahmin edilenden daha soğuk,hiiiiiiiiiiiiiz,20dB,42,1.0,0.9210526315789473,hiiiiiiiiiiiiiz,1.0,0.9210526315789473
+K1_sessiz/K1_sessiz_04.wav,yeni açılan kafede güzel bir kahve içtik,iiiiiiiiiiziziziiz,20dB,42,1.0,0.875,iiiiiiiiiiziziziiz,1.0,0.875
+K1_sessiz/K1_sessiz_05.wav,bilim insanları yeni bir araştırma yayınladı,iiiiiiiiiiiz,20dB,42,1.0,0.8863636363636364,iiiiiiiiiiiz,1.0,0.8863636363636364
+K1_sessiz/K1_sessiz_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,siiiiizziziiiis,20dB,42,1.0,0.9069767441860465,siiiiizziziiiis,1.0,0.9069767441860465
+K1_sessiz/K1_sessiz_07.wav,akşam eve giderken markete uğrayacağım,siiiiieiiziizi,20dB,42,1.0,0.9473684210526315,siiiiieiiziizi,1.0,0.9473684210526315
+K1_sessiz/K1_sessiz_08.wav,fotoğraf çekmek için güzel bir manzara buldum,siiiiiiiiiiiiiiiizi,20dB,42,1.0,0.9111111111111111,siiiiiiiiiiiiiiiizi,1.0,0.9111111111111111
+K1_sessiz/K1_sessiz_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,siiiiiiliiizzzlilziz,20dB,42,1.0,0.8958333333333334,siiiiiiliiizzzlilziz,1.0,0.8958333333333334
+K1_sessiz/K1_sessiz_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,iiiiiiiiiiiiziiiiiiiz,20dB,42,1.0,0.9433962264150944,iiiiiiiiiiiiziiiiiiiz,1.0,0.9433962264150944
+K1_sessiz/K1_sessiz_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,iliiiiiiiiiiz,20dB,42,1.0,0.8979591836734694,iliiiiiiiiiiz,1.0,0.8979591836734694
+K1_sessiz/K1_sessiz_12.wav,bugün yapılacak işlerimi bir listeye yazdım,iieliziiiiiizi,20dB,42,1.0,0.8372093023255814,iieliziiiiiizi,1.0,0.8372093023255814
+K1_sessiz/K1_sessiz_13.wav,sabah güneş ışığı odamın içine doldu,szieiliiiiiiiiii,20dB,42,1.0,0.8888888888888888,szieiliiiiiiiiii,1.0,0.8888888888888888
+K1_sessiz/K1_sessiz_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,iiiiiileeiiiliiiiiizi,20dB,42,1.0,0.8363636363636363,iiiiiileeiiiliiiiiizi,1.0,0.8363636363636363
+K1_sessiz/K1_sessiz_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,iiiiiiiiiiiiiiissi,20dB,42,1.0,0.8596491228070176,iiiiiiiiiiiiiiissi,1.0,0.8596491228070176
+K1_sessiz/K1_sessiz_16.wav,bugün hava oldukça güzel,iiiiiiiizizii,20dB,42,1.0,0.9583333333333334,iiiiiiiizizii,1.0,0.9583333333333334
+K1_sessiz/K1_sessiz_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,iiieiiiliiiiiii,20dB,42,1.0,0.8541666666666666,iiieiiiliiiiiii,1.0,0.8541666666666666
+K1_sessiz/K1_sessiz_18.wav,yarın arkadaşlarımla buluşacağım,siiiiiizszziziiii,20dB,42,1.0,1.0,siiiiiizszziziiii,1.0,1.0
+K1_sessiz/K1_sessiz_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,aiiiiliiiiiizsii,20dB,42,1.0,0.9285714285714286,aiiiiliiiiiizsii,1.0,0.9285714285714286
+K1_sessiz/K1_sessiz_20.wav,hafta sonu güzel vakit geçirmek istiyorum,siiiiizziisi,20dB,42,1.0,0.8536585365853658,siiiiizziisi,1.0,0.8536585365853658
+K1_sessiz/K1_sessiz_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,iiieiiiiiiaiiziziziizsisi,20dB,42,1.0,0.9069767441860465,iiieiiiiiiaiiziziziizsisi,1.0,0.9069767441860465
+K1_sessiz/K1_sessiz_01.wav,sabah kahvaltısında peynir ve zeytin yedim,sisıiiiiiiii,10dB,42,1.0,0.8571428571428571,sisıiiiiiiii,1.0,0.8571428571428571
+K1_sessiz/K1_sessiz_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,sziiiiii,10dB,42,1.0,0.9130434782608695,sziiiiii,1.0,0.9130434782608695
+K1_sessiz/K1_sessiz_03.wav,bugün hava tahmin edilenden daha soğuk,sisziiiiiiiiz,10dB,42,1.0,0.9473684210526315,sisziiiiiiiiz,1.0,0.9473684210526315
+K1_sessiz/K1_sessiz_04.wav,yeni açılan kafede güzel bir kahve içtik,siziiiiiziiz,10dB,42,1.0,0.875,siziiiiiziiz,1.0,0.875
+K1_sessiz/K1_sessiz_05.wav,bilim insanları yeni bir araştırma yayınladı,siziiiiii,10dB,42,1.0,0.8863636363636364,siziiiiii,1.0,0.8863636363636364
+K1_sessiz/K1_sessiz_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,sisiiizi,10dB,42,1.0,0.9302325581395349,sisiiizi,1.0,0.9302325581395349
+K1_sessiz/K1_sessiz_07.wav,akşam eve giderken markete uğrayacağım,sziiiiiziizi,10dB,42,1.0,0.9736842105263158,sziiiiiziizi,1.0,0.9736842105263158
+K1_sessiz/K1_sessiz_08.wav,fotoğraf çekmek için güzel bir manzara buldum,siziiiiiiiiziziiii,10dB,42,1.0,0.8888888888888888,siziiiiiiiiziziiii,1.0,0.8888888888888888
+K1_sessiz/K1_sessiz_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,siziiiiiiiiii,10dB,42,1.0,0.9166666666666666,siziiiiiiiiii,1.0,0.9166666666666666
+K1_sessiz/K1_sessiz_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,sizsiiiizziiii,10dB,42,1.0,0.9245283018867925,sizsiiiizziiii,1.0,0.9245283018867925
+K1_sessiz/K1_sessiz_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,iiiiiiii,10dB,42,1.0,0.8979591836734694,iiiiiiii,1.0,0.8979591836734694
+K1_sessiz/K1_sessiz_12.wav,bugün yapılacak işlerimi bir listeye yazdım,hsiiiiiiiii,10dB,42,1.0,0.8837209302325582,hsiiiiiiiii,1.0,0.8837209302325582
+K1_sessiz/K1_sessiz_13.wav,sabah güneş ışığı odamın içine doldu,szsiiiiiiiii,10dB,42,1.0,0.9166666666666666,szsiiiiiiiii,1.0,0.9166666666666666
+K1_sessiz/K1_sessiz_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,iiiiiiiziiiiiz,10dB,42,1.0,0.8727272727272727,iiiiiiiziiiiiz,1.0,0.8727272727272727
+K1_sessiz/K1_sessiz_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,siziiiizzii,10dB,42,1.0,0.8596491228070176,siziiiizzii,1.0,0.8596491228070176
+K1_sessiz/K1_sessiz_16.wav,bugün hava oldukça güzel,siziiiiii,10dB,42,1.0,1.0,siziiiiii,1.0,1.0
+K1_sessiz/K1_sessiz_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,hiiiiieiiaiiiiiizii,10dB,42,1.0,0.875,hiiiiieiiaiiiiiizii,1.0,0.875
+K1_sessiz/K1_sessiz_18.wav,yarın arkadaşlarımla buluşacağım,sisziiiizizz,10dB,42,1.0,1.0,sisziiiizizz,1.0,1.0
+K1_sessiz/K1_sessiz_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,aiiii,10dB,42,1.0,0.9285714285714286,aiiii,1.0,0.9285714285714286
+K1_sessiz/K1_sessiz_20.wav,hafta sonu güzel vakit geçirmek istiyorum,szaıziizii,10dB,42,1.0,0.8536585365853658,szaıziizii,1.0,0.8536585365853658
+K1_sessiz/K1_sessiz_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,sziiiiiziiiiz,10dB,42,1.0,0.9534883720930233,sziiiiiziiiiz,1.0,0.9534883720930233
+K1_sessiz/K1_sessiz_01.wav,sabah kahvaltısında peynir ve zeytin yedim,sia,0dB,42,1.0,0.9523809523809523,siz,1.0,0.9285714285714286
+K1_sessiz/K1_sessiz_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,siii,0dB,42,1.0,0.9347826086956522,sizi,1.0,0.9347826086956522
+K1_sessiz/K1_sessiz_03.wav,bugün hava tahmin edilenden daha soğuk,aaaaaiii,0dB,42,1.0,0.868421052631579,aaaaaiii,1.0,0.868421052631579
+K1_sessiz/K1_sessiz_04.wav,yeni açılan kafede güzel bir kahve içtik,szaaaii,0dB,42,1.0,0.875,szaaaii,1.0,0.875
+K1_sessiz/K1_sessiz_05.wav,bilim insanları yeni bir araştırma yayınladı,aaaiiiiiii,0dB,42,1.0,0.9090909090909091,aaaiiiiiii,1.0,0.9090909090909091
+K1_sessiz/K1_sessiz_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,eiai,0dB,42,1.0,0.9302325581395349,eiai,1.0,0.9302325581395349
+K1_sessiz/K1_sessiz_07.wav,akşam eve giderken markete uğrayacağım,eaaaıaaıi,0dB,42,1.0,0.8421052631578947,eaaaıaaıi,1.0,0.8421052631578947
+K1_sessiz/K1_sessiz_08.wav,fotoğraf çekmek için güzel bir manzara buldum,aaaaai,0dB,42,1.0,0.9111111111111111,aaaaai,1.0,0.9111111111111111
+K1_sessiz/K1_sessiz_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,eaaaaaiii,0dB,42,1.0,0.9166666666666666,eaaaaaiii,1.0,0.9166666666666666
+K1_sessiz/K1_sessiz_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,asaaaaai,0dB,42,1.0,0.9433962264150944,asaaaaai,1.0,0.9433962264150944
+K1_sessiz/K1_sessiz_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,aiaaaaai,0dB,42,1.0,0.8367346938775511,aiaaaaai,1.0,0.8367346938775511
+K1_sessiz/K1_sessiz_12.wav,bugün yapılacak işlerimi bir listeye yazdım,siiieiii,0dB,42,1.0,0.8837209302325582,siiieiii,1.0,0.8837209302325582
+K1_sessiz/K1_sessiz_13.wav,sabah güneş ışığı odamın içine doldu,siaaaaaaaii,0dB,42,1.0,0.8611111111111112,siaaaaaaaii,1.0,0.8611111111111112
+K1_sessiz/K1_sessiz_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,szaaıa,0dB,42,1.0,0.9454545454545454,szaaıa,1.0,0.9454545454545454
+K1_sessiz/K1_sessiz_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,azai,0dB,42,1.0,0.9473684210526315,azai,1.0,0.9473684210526315
+K1_sessiz/K1_sessiz_16.wav,bugün hava oldukça güzel,aaaaiiı,0dB,42,1.0,0.875,aaaaiiı,1.0,0.875
+K1_sessiz/K1_sessiz_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,eeeiieiieaeii,0dB,42,1.0,0.7916666666666666,eeeiieiieaeii,1.0,0.7916666666666666
+K1_sessiz/K1_sessiz_18.wav,yarın arkadaşlarımla buluşacağım,szaaaii,0dB,42,1.0,0.90625,szaaaii,1.0,0.90625
+K1_sessiz/K1_sessiz_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,azaaaa,0dB,42,1.0,0.9285714285714286,azaaaa,1.0,0.9285714285714286
+K1_sessiz/K1_sessiz_20.wav,hafta sonu güzel vakit geçirmek istiyorum,aiaıııaıi,0dB,42,1.0,0.9024390243902439,aiaıııaıi,1.0,0.9024390243902439
+K1_sessiz/K1_sessiz_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,azaaaaıiii,0dB,42,1.0,0.8372093023255814,azaaaaıiii,1.0,0.8372093023255814
