@@ -27,3 +27,7 @@ results/public_pilot/
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# Yeniden üretilebilir ara çıktılar
+*.npy
+data/**/_sayfalar/
