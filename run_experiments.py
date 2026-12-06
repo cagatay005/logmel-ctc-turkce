@@ -1,4 +1,4 @@
-"""D1–D6 ve D8 deneylerini sırayla çalıştırır ve özet tablo/grafik üretir.
+"""D1–D9 deneylerini sırayla çalıştırır ve özet tablo/grafik üretir.
 
 Örnek (önerilen):
     python run_experiments.py --data data/commonvoice_5k/manifest.csv
@@ -19,7 +19,9 @@ DENEYLER = [  # ad, açıklama, ek eğitim argümanları, veri ('base' = --data,
     ('D3_40mel',   'CNN-BiLSTM-CTC, 40 Mel, 10 ms', ['--mels', '40'], 'base'),
     ('D4_20ms',    'CNN-BiLSTM-CTC, 80 Mel, 20 ms', ['--hop', '320'], 'base'),
     ('D5_cnnsiz',  'BiLSTM-CTC, 80 Mel, 10 ms',     ['--no-cnn'], 'base'),
-    ('D8_gelistirilmis', 'Büyük CNN-BiLSTM-CTC, tam veri, LR azaltma', ['--big', '--sched', '--batch', '16', '--patience', '6'], 'full'),
+    ('D9_gurultulu_egitim', 'D3 + gürültüyle eğitim (SNR 0–30 dB)', ['--mels', '40', '--noise-aug'], 'base'),
+    ('D8_gelistirilmis', 'Büyük CNN-BiLSTM-CTC, 40 Mel, tam veri, gürültüyle eğitim, LR azaltma',
+     ['--big', '--mels', '40', '--noise-aug', '--sched', '--batch', '16', '--patience', '6'], 'full'),
 ]
 
 

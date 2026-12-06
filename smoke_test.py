@@ -29,8 +29,8 @@ for ek,ad in [([],'cnn'),(['--no-cnn'],'nocnn')]:
 calistir('project.py','evaluate',str(hedef_yol),'results/smoke_cnn/best.pt','--allow-unknown-speakers','--split','test','--out','results/smoke_eval')
 calistir('project.py','evaluate','data/ilk_kayitlar/manifest.csv','results/smoke_cnn/best.pt','--split','personal','--seeds','42','--out','results/smoke_personal')
 calistir('project.py','transcribe','results/smoke_cnn/best.pt','data/ilk_kayitlar/ses_194237.wav','--reference','bugün hava oldukça güzel','--out','results/smoke_demo')
-# D8 bileşenleri: büyük model, öğrenme oranı azaltma, sözlük düzeltmesi
-calistir('project.py','train',str(hedef_yol),'--allow-unknown-speakers','--epochs','2','--min-epochs','1','--specaug','--big','--sched','--batch','16','--out','results/smoke_big')
+# D8 bileşenleri: büyük model, 40 Mel, gürültüyle eğitim, öğrenme oranı azaltma, sözlük düzeltmesi
+calistir('project.py','train',str(hedef_yol),'--allow-unknown-speakers','--epochs','2','--min-epochs','1','--specaug','--big','--sched','--noise-aug','--noise-prob','1','--mels','40','--batch','16','--out','results/smoke_big')
 calistir('project.py','lexicon',str(kaynak),'--out','results/smoke_sozluk.txt')
 calistir('project.py','evaluate',str(hedef_yol),'results/smoke_big/best.pt','--allow-unknown-speakers','--split','test','--seeds','42','--lexicon','results/smoke_sozluk.txt','--out','results/smoke_big_eval')
 calistir('project.py','transcribe','results/smoke_big/best.pt','data/ilk_kayitlar/ses_194237.wav','--lexicon','results/smoke_sozluk.txt','--out','results/smoke_big_demo')
