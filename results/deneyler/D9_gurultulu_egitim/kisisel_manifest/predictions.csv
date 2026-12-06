@@ -1,0 +1,31 @@
+﻿path,reference,hypothesis,condition,seed,wer,cer,hypothesis_lex,wer_lex,cer_lex
+ses_194237.wav,bugün hava oldukça güzel,bubin hala olduk tapıladi,temiz,,1.0,0.4583333333333333,bubin hala olduk tapıladi,1.0,0.4583333333333333
+ses_194250.wav,proje için ses kayıtları alıyorum,kuruyu için ses kayatmaralıyorım,temiz,,0.6,0.30303030303030304,kurucu için ses kayatmaralıyorım,0.6,0.30303030303030304
+ses_194258.wav,projemin güzel olacağına inanıyorum,kora enin geze olacığmayamamıyoruz,temiz,,1.0,0.42857142857142855,kara senin gece olacığmayamamıyoruz,1.0,0.4857142857142857
+ses_194237.wav,bugün hava oldukça güzel,bubin tala onduk to ıladı,20dB,42,1.25,0.5416666666666666,bubin hala olduk to ıladı,1.25,0.4583333333333333
+ses_194250.wav,proje için ses kayıtları alıyorum,buruye için sestayt meralıyorız,20dB,42,0.8,0.42424242424242425,buraya için sestayt meralıyorız,0.8,0.45454545454545453
+ses_194258.wav,projemin güzel olacağına inanıyorum,o enin geze omacımaymamıyorumz,20dB,42,1.0,0.42857142857142855,o senin gece omacımaymamıyorumz,1.0,0.4857142857142857
+ses_194237.wav,bugün hava oldukça güzel,bubin tama olduk tobulardı,20dB,43,1.0,0.5833333333333334,bubin ama olduk tobulardı,1.0,0.5833333333333334
+ses_194250.wav,proje için ses kayıtları alıyorum,buruya için sestayt moranırız,20dB,43,0.8,0.5454545454545454,buraya için sestayt moranırız,0.8,0.5454545454545454
+ses_194258.wav,projemin güzel olacağına inanıyorum,ocenin deze olacığlaylımıyorumz,20dB,43,1.0,0.45714285714285713,senin deve olacığlaylımıyorumz,1.0,0.5142857142857142
+ses_194237.wav,bugün hava oldukça güzel,budin tama olbuk to uzlaaldı,20dB,44,1.25,0.625,budin ama olduk to uzlaaldı,1.25,0.5833333333333334
+ses_194250.wav,proje için ses kayıtları alıyorum,buruyye için sestayet koralıyorız,20dB,44,0.8,0.45454545454545453,buruyye için sestayet koralıyorız,0.8,0.45454545454545453
+ses_194258.wav,projemin güzel olacağına inanıyorum,horacemin geze olacığ aymamıyoruz,20dB,44,1.0,0.4,horacemin gece olacak aymamıyoruz,1.0,0.42857142857142855
+ses_194237.wav,bugün hava oldukça güzel,bugin tava oğmduk kakı laadız,10dB,42,1.25,0.5833333333333334,bugün hava olduk kapı laadız,0.75,0.4166666666666667
+ses_194250.wav,proje için ses kayıtları alıyorum,oryi içintmestaytteralıyarız,10dB,42,1.0,0.48484848484848486,oryi içintmestaytteralıyarız,1.0,0.48484848484848486
+ses_194258.wav,projemin güzel olacağına inanıyorum,odemin bize olacın onmudiyorummuz,10dB,42,1.0,0.4857142857142857,demin bize olanın onmudiyorummuz,1.0,0.5428571428571428
+ses_194237.wav,bugün hava oldukça güzel,bogin tama omduk kobulladız,10dB,43,1.0,0.6666666666666666,bogin ama olduk kobulladız,1.0,0.625
+ses_194250.wav,proje için ses kayıtları alıyorum,boruyı miçin setent seranıyorız,10dB,43,1.0,0.6060606060606061,burayı için yeten seranıyorız,0.8,0.6060606060606061
+ses_194258.wav,projemin güzel olacağına inanıyorum,oa emin deze laco ma yoduyoruz,10dB,43,1.5,0.5142857142857142,oa emin deve laco ma okuyoruz,1.5,0.5428571428571428
+ses_194237.wav,bugün hava oldukça güzel,bugin tama olbuk kokilaadıtız,10dB,44,1.0,0.6666666666666666,bugün ama olduk kokilaadıtız,0.75,0.5833333333333334
+ses_194250.wav,proje için ses kayıtları alıyorum,borayı içinteçtayttaralıyoruz,10dB,44,1.0,0.45454545454545453,burayı içinteçtayttaralıyoruz,1.0,0.45454545454545453
+ses_194258.wav,projemin güzel olacağına inanıyorum,sorandemin uza ola dılanyolıyorumuz,10dB,44,1.0,0.5714285714285714,sorandemin uzak ola dılanyolıyorumuz,1.0,0.5714285714285714
+ses_194237.wav,bugün hava oldukça güzel,odun haha ondık kokıdaz,0dB,42,1.0,0.625,onun daha ondık kokıdaz,1.0,0.6666666666666666
+ses_194250.wav,proje için ses kayıtları alıyorum,oyyemsin settek teramyamışt,0dB,42,1.0,0.7272727272727273,oyyemsin etmek teramyamışt,1.0,0.7575757575757576
+ses_194258.wav,projemin güzel olacağına inanıyorum,ldenin bize  adinonydiyoru,0dB,42,1.0,0.6,senin bize adinonydiyoru,1.0,0.6
+ses_194237.wav,bugün hava oldukça güzel,bodun taa onduk kokıdeğkıttt,0dB,43,1.0,0.75,boyun tam olduk kokıdeğkıttt,1.0,0.75
+ses_194250.wav,proje için ses kayıtları alıyorum,olımki kettan semnyoruz,0dB,43,1.0,0.696969696969697,olımki ettin semnyoruz,1.0,0.7272727272727273
+ses_194258.wav,projemin güzel olacağına inanıyorum,soldenin dedanledineleyoruz,0dB,43,1.0,0.6571428571428571,soldenin dedanledineleyoruz,1.0,0.6571428571428571
+ses_194237.wav,bugün hava oldukça güzel,odin tala olduk takmıga tetır,0dB,44,1.25,0.7083333333333334,edin hala olduk takımına tetır,1.25,0.75
+ses_194250.wav,proje için ses kayıtları alıyorum,olıkin kektan çaranıoruuz,0dB,44,1.0,0.6363636363636364,olıkin çoktan çaranıoruuz,1.0,0.6666666666666666
+ses_194258.wav,projemin güzel olacağına inanıyorum,soaldemin bize oladndennyatz,0dB,44,1.0,0.6,soaldemin bize oladndennyatz,1.0,0.6
