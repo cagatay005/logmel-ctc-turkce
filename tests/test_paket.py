@@ -47,9 +47,10 @@ def test_wav_gidis_donus(tmp_path):
 
 
 def test_cli_torch_olmadan_komutlari_listeler():
-    # Windows'ta alt sürecin çıktısı da UTF-8 olsun
+    # Windows konsolu varsayılan olarak cp1254 basar; alt sürecin UTF-8 basmasını zorla.
     ortam = {**os.environ, 'PYTHONIOENCODING': 'utf-8'}
-    cikti = subprocess.run([sys.executable, 'project.py', '--help'], cwd=KOK, capture_output=True, text=True, encoding='utf-8', env=ortam)
+    cikti = subprocess.run([sys.executable, 'project.py', '--help'], cwd=KOK, capture_output=True, text=True,
+                           encoding='utf-8', env=ortam)
     assert cikti.returncode == 0
     for komut in ('analyze', 'train', 'evaluate', 'transcribe', 'lexicon'):
         assert komut in cikti.stdout
