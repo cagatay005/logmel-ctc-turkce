@@ -65,3 +65,14 @@ Biçim: **Ne yapıldı → Sorun → Çözüm → Etki**
 
 - **Ne yapıldı:** Çalışma git ile sürüm kontrolüne alındı.
 - **Karar:** Ses dosyaları, ham parquet indirmeleri ve `.pt` model ağırlıkları repoya alınmadı (boyut + kişisel kayıt gizliliği). Veri, `manifest.csv` + `provenance.json` ve hazırlık betikleriyle yeniden üretilebilir.
+
+---
+
+## Aşama 2 – Kodun modüllere ayrılması (6 Aralık 2026)
+
+- **Ne yapıldı:** 520 satırlık `project.py`, `logmel_ctc/` paketinde 12 modüle bölündü (metin, metrikler, ctc, ses, logmel, gurultu, veri, model, sozluk, egitim, degerlendirme, demo). `project.py` yalnız komut satırı arayüzü olarak kaldı ve eski betiklerin kullandığı adları dışa aktarıyor.
+- **Neden:** (1) Raporun yazılım bileşen çizeneği gerçek kod yapısını göstersin. (2) Log-Mel adımları (çerçeveleme, pencere, FFT, Mel filtre bankası, log) ayrı fonksiyon olsun ve parametre etkileri tek tek incelenebilsin. (3) Analiz ve sözlük komutları PyTorch olmadan çalışsın.
+- **Sorun:** Yeniden düzenleme sırasında sayısal sonuçların değişmesi D1–D5 sonuçlarını geçersiz kılabilirdi. Kayıtlı modellerin (`best.pt`) yüklenememesi riski de vardı.
+- **Çözüm:** Eski tek parça log-Mel uygulaması test dosyasına referans olarak kondu; yeni sürüm 4 ayarda (40/80 Mel × 10/20 ms) **bit düzeyinde aynı** sonucu veriyor. Gürültü ekleme, SpecAugment, normalleştirme, CTC çözme, WER/CER ve sözlük çıktıları da eskisiyle karşılaştırılıp aynı bulundu. Model katman adları (`cnn`, `rnn`, `drop`, `head`) korunduğundan eski `best.pt` dosyaları yüklenmeye devam ediyor.
+- **Bulgu (test sırasında):** 512 noktalı FFT'de kutu aralığı 16000/512 = 31,25 Hz. Mel bandı sayısı arttıkça en alttaki filtreler bu aralıktan daralıyor: 40 bantta tek kutulu filtre yok, 80 bantta 3 filtre tek bir FFT kutusu görüyor, 128 bantta ilk filtre tamamen boş kalıyor. FFT 1024'e çıkarılınca sorun kayboluyor. 40 Mel'in (D3) 80 Mel'den iyi çıkmasının olası nedenlerinden biri; Aşama 4'te ölçülecek.
+- **Etki:** Yeni testler: `tests/test_logmel.py` (log-Mel adımları, Parseval eşitliği, sinüs testi, filtre bankası) ve `tests/test_paket.py` (paket yapısı, SNR doğruluğu, WAV gidiş-dönüş, CLI). 19 test torch olmadan geçiyor; `tests/test_project.py` (model testleri) torch gerektiriyor.
