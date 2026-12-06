@@ -3,7 +3,9 @@
 Cümleler KAYIT_PLANI.md'deki numaralı listeden okunur. Dosya-cümle eşleşmesi iki yolla kurulur:
 
   1. Sıra ile (varsayılan): Dosya adları kayıt sırasını veriyorsa, ör. "Ses 261025_194237.m4a".
-  2. --eslestir MODEL: Dosya adları sırayı vermiyorsa (ör. WhatsApp ile aktarılan kayıtlar).
+  2. --eslesme CSV: Kayıtlar dinlenerek elle eşleştirildiyse. CSV'de "cumle_no" ve "dosya" sütunları
+     bulunur; her ham dosyanın hangi cümle numarası olduğu yazılır (bkz. data/kisisel/K1_eslesme.csv).
+  3. --eslestir MODEL: Dosya adları sırayı vermiyorsa (ör. WhatsApp ile aktarılan kayıtlar).
      Her kayıt eğitilmiş modelle metne çevrilir (işlemcide; GPU kullanılmaz). Her kayıt, CER'i en
      düşük cümleye atanır; bir cümle yalnız bir kayda verilir (açgözlü küresel atama). "fark"
      sütunu, en iyi ile ikinci en iyi aday arasındaki CER farkıdır. Küçükse eşleşme belirsizdir
@@ -87,13 +89,37 @@ def ana():
     ap.add_argument('--kosul', required=True, help='K1_sessiz / K2_gurultulu / K3_ikinci_konusmaci')
     ap.add_argument('--konusmaci', required=True)
     ap.add_argument('--tekrar', type=int, default=1, help='sıra ile eşleşmede her cümlenin kaç kez okunduğu')
+    ap.add_argument('--eslesme', metavar='CSV', help='elle doldurulmuş cumle_no,dosya eşleşme tablosu')
     ap.add_argument('--eslestir', metavar='MODEL', help='sıra yerine eğitilmiş modelle içerik eşleştirmesi')
     ap.add_argument('--cumleler', default=KOK / 'KAYIT_PLANI.md', help='numaralı cümle listesi içeren dosya')
     a = ap.parse_args()
     cumle_listesi = cumleler(a.cumleler)
     dosyalar = benzersiz_dosyalar(a.klasor)
     cikti = KOK / 'data/kisisel' / a.kosul
-    if a.eslestir:
+    if a.eslesme:
+        with open(a.eslesme, encoding='utf-8-sig', newline='') as fh:
+            tablo = {r['dosya'].strip(): r['cumle_no'].strip() for r in csv.DictReader(fh)}
+        ada_gore = {f.name: f for f in dosyalar}
+        bilinmeyen = [d for d in tablo if d not in ada_gore]
+        bos = [d for d, n in tablo.items() if not n]
+        numaralar = [int(n) for n in tablo.values() if n]
+        kopya = sorted({n for n in numaralar if numaralar.count(n) > 1})
+        kotu = [n for n in numaralar if not 1 <= n <= len(cumle_listesi)]
+        if bilinmeyen or bos or kopya or kotu:
+            raise SystemExit(f'Eşleşme tablosunda sorun var.\n  klasörde olmayan dosya: {bilinmeyen}\n  boş satır: {bos}'
+                             f'\n  iki kez kullanılan cümle no: {kopya}\n  geçersiz no: {kotu}')
+        satirlar = []
+        for d, n in sorted(tablo.items(), key=lambda x: int(x[1])):
+            j = int(n) - 1; ad = f'{a.kosul}_{j + 1:02d}.wav'
+            sn = donustur(ada_gore[d], cikti / ad)
+            satirlar.append({'path': f'{a.kosul}/{ad}', 'text': cumle_listesi[j], 'speaker': a.konusmaci, 'split': 'personal',
+                             'kosul': a.kosul, 'sure_s': round(sn, 2), 'orijinal': d})
+            print(f'{d} -> {ad} ({sn:.1f} s): {cumle_listesi[j]}')
+        eksik = [j + 1 for j in range(len(cumle_listesi)) if str(j + 1) not in tablo.values()]
+        sol = [f.name for f in dosyalar if f.name not in tablo]
+        if eksik: print(f'Kaydı olmayan cümleler: {eksik}')
+        if sol: print(f'Tabloda olmayan dosyalar (atlandı): {sol}')
+    elif a.eslestir:
         gecici = [cikti / f'_ham_{i:02d}.wav' for i in range(len(dosyalar))]
         saniyeler = [donustur(f, t) for f, t in zip(dosyalar, gecici)]
         if len(dosyalar) != len(cumle_listesi):
