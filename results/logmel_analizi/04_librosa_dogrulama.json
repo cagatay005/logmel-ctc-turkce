@@ -1,0 +1,27 @@
+{
+  "librosa": "1.0.1",
+  "numpy": "2.5.4",
+  "dosya": 61,
+  "40_mel": {
+    "filtre_bankasi_max_fark": 0.0,
+    "cerceve_sayilari_ayni": true,
+    "hucre": 680515,
+    "taban_hucre": 6805,
+    "max_fark_db": 7.62939453125e-06,
+    "ort_fark_db": 5.902300017623929e-07,
+    "p99_fark_db": 3.814697265625e-06,
+    "varsayilan_ayarla_ort_fark_db": 22.10938835144043,
+    "varsayilan_ayarla_fazla_cerceve": 3
+  },
+  "80_mel": {
+    "filtre_bankasi_max_fark": 0.0,
+    "cerceve_sayilari_ayni": true,
+    "hucre": 1360911,
+    "taban_hucre": 13729,
+    "max_fark_db": 7.62939453125e-06,
+    "ort_fark_db": 6.610021614505968e-07,
+    "p99_fark_db": 7.62939453125e-06,
+    "varsayilan_ayarla_ort_fark_db": 19.43131446838379,
+    "varsayilan_ayarla_fazla_cerceve": 3
+  }
+}

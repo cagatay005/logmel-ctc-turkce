@@ -6,3 +6,4 @@ requests>=2.31,<3
 sounddevice>=0.4  # yalnız canlı mikrofon demosu için
 huggingface_hub>=0.24  # D8 tam veri indirme
 pyarrow>=15  # D8 tam veri indirme
+librosa>=0.10  # yalnız analiz/librosa_dogrulama.py (bağımsız doğrulama) için
