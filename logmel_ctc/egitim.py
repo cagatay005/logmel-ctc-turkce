@@ -9,6 +9,7 @@ import numpy as np
 
 from .ctc import ctc_sigar_mi
 from .degerlendirme import tahmin_et
+from .gurultu import gurultu_ekle
 from .logmel import logmel
 from .metin import VOCAB, normallestir
 from .metrikler import olcumler
@@ -55,11 +56,11 @@ def egit(args):
     t0 = time.time()
     # Büyük veride (D8) öznitelikler float16 saklanır, bellek yarıya iner; hesaplar float32 yapılır.
     sakla = np.float16 if args.big else np.float32
-    veriler = {}
+    veriler = {}; dosyalar = {}
     for s, rr in alt_kumeler.items():
-        veriler[s] = []
+        veriler[s] = []; dosyalar[s] = []
         for i, r in enumerate(rr, 1):
-            veriler[s].append((logmel(ses_oku(r['file']), args.mels, args.hop).astype(sakla), r['text']))
+            veriler[s].append((logmel(ses_oku(r['file']), args.mels, args.hop).astype(sakla), r['text'])); dosyalar[s].append(r['file'])
             if i % 5000 == 0:
                 print(f'{s}: {i}/{len(rr)} öznitelik hazır', flush=True)
     oznitelik_suresi = time.time() - t0
@@ -70,20 +71,43 @@ def egit(args):
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode='min', factor=0.5, patience=2) if args.sched else None
     atilan = 0
     for s in veriler:
-        tutulan = [(x, t) for x, t in veriler[s] if ctc_sigar_mi(len(x), t, model.carpan)]
-        atilan += len(veriler[s]) - len(tutulan); veriler[s] = tutulan
+        tut = [ctc_sigar_mi(len(x), t, model.carpan) for x, t in veriler[s]]
+        atilan += len(tut) - sum(tut)
+        veriler[s] = [d for d, k in zip(veriler[s], tut) if k]; dosyalar[s] = [f for f, k in zip(dosyalar[s], tut) if k]
     if atilan:
         print(f'Uyarı: CTC uzunluk koşulunu sağlamayan {atilan} kayıt çıkarıldı', flush=True)
     olcut = torch.nn.CTCLoss(blank=0, zero_infinity=False)
     _TUTULANLAR.extend([model, opt, scheduler, olcut])
     rng = np.random.default_rng(args.seed) if args.specaug else None
+    gurultu_artirma = getattr(args, 'noise_aug', False)
+    g_rng = np.random.default_rng(args.seed + 1)
+    gurultu_alt, gurultu_ust = getattr(args, 'noise_snr', (0.0, 30.0))
+    gurultu_olasiligi = getattr(args, 'noise_prob', 0.5)
+
+    def gurultu_ile(ogeler, yollar):
+        cikti = []
+        for (x, t), f in zip(ogeler, yollar):
+            if g_rng.random() < gurultu_olasiligi:
+                snr = g_rng.uniform(gurultu_alt, gurultu_ust)
+                y = gurultu_ekle(ses_oku(f), snr, int(g_rng.integers(2 ** 31)))
+                x = logmel(y, args.mels, args.hop)
+            cikti.append((x, t))
+        return cikti
     cikti = Path(args.out); cikti.mkdir(parents=True, exist_ok=True)
     gecmis = []; en_iyi = (float('inf'), float('inf')); iyilesmeyen = 0; t_egitim = time.time()
     print(f'Cihaz: {cihaz} | parametre: {parametre_say(model):,} | eğitim: {len(veriler["train"])} | doğrulama: {len(veriler["val"])}', flush=True)
     for epoch in range(1, args.epochs + 1):
-        t_donem = time.time(); model.train(); random.shuffle(veriler['train']); kayiplar = []
+        t_donem = time.time(); model.train(); kayiplar = []
+        if gurultu_artirma:
+            siralama = list(range(len(veriler['train']))); random.shuffle(siralama)
+            veriler['train'] = [veriler['train'][i] for i in siralama]; dosyalar['train'] = [dosyalar['train'][i] for i in siralama]
+        else:
+            random.shuffle(veriler['train'])
         for baslangic in range(0, len(veriler['train']), args.batch):
-            x, boylar, y, y_uzunluklar = batch_olustur(veriler['train'][baslangic:baslangic + args.batch], ortalama, std, cihaz, rng, model.carpan)
+            ogeler = veriler['train'][baslangic:baslangic + args.batch]
+            if gurultu_artirma:
+                ogeler = gurultu_ile(ogeler, dosyalar['train'][baslangic:baslangic + args.batch])
+            x, boylar, y, y_uzunluklar = batch_olustur(ogeler, ortalama, std, cihaz, rng, model.carpan)
             opt.zero_grad(); kayip = olcut(model(x, boylar), y, model.cikis_uzunluklari(boylar), y_uzunluklar)
             if not torch.isfinite(kayip):
                 raise ValueError('CTC kaybı sonlu değil')
@@ -115,6 +139,8 @@ def egit(args):
                        'train_minutes': round(sum(len(x) for x, _ in veriler['train']) * args.hop / SR / 60, 2),
                        'parameters': parametre_say(model), 'mels': args.mels, 'hop': args.hop, 'cnn': not args.no_cnn, 'big': args.big,
                        'sched': args.sched, 'dropped': atilan, 'specaug': args.specaug,
+                       'noise_aug': gurultu_artirma, 'noise_prob': gurultu_olasiligi if gurultu_artirma else None,
+                       'noise_snr': [gurultu_alt, gurultu_ust] if gurultu_artirma else None,
                        'lr': args.lr, 'batch': args.batch, 'seed': args.seed, 'epochs_run': len(gecmis), 'best_epoch': en_iyi_satir['epoch'],
                        'best_val_wer': en_iyi_satir['wer'], 'best_val_cer': en_iyi_satir['cer'],
                        'feature_seconds': round(oznitelik_suresi, 1), 'train_seconds': round(time.time() - t_egitim, 1),

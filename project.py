@@ -63,6 +63,10 @@ def ana():
     p.add_argument('--specaug', action='store_true', help='eğitim örneklerine zaman/frekans maskeleme')
     p.add_argument('--big', action='store_true', help='D8: büyük model (3x256 BiLSTM, dropout, zaman seyreltme)')
     p.add_argument('--sched', action='store_true', help='doğrulama CER iyileşmezse öğrenme oranını yarıya indir')
+    p.add_argument('--noise-aug', action='store_true', help='D8/D9: eğitimde dalga biçimine rastgele SNR\'de beyaz gürültü')
+    p.add_argument('--noise-prob', type=float, default=0.5, help='gürültü eklenecek eğitim örneği oranı')
+    p.add_argument('--noise-snr', type=float, nargs=2, default=[0.0, 30.0], metavar=('EN_AZ', 'EN_COK'),
+                   help='eğitim gürültüsünün SNR aralığı (dB)')
     p.set_defaults(func=_komut('egitim', 'egit'))
 
     p = sub.add_parser('evaluate', help='temiz + 20/10/0 dB gürültüde WER/CER')
