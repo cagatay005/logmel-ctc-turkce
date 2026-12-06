@@ -96,3 +96,11 @@ Biçim: **Ne yapıldı → Sorun → Çözüm → Etki**
 - **Neden-sonuç denetimi:** K1'de 7,5 kHz üstü FFT ile sıfırlandı (K1_lp7500) ve modeller yeniden ölçüldü. 80 Mel modellerinin hepsi iyileşti: D1 %78,7 → %63,9, D4 %71,8 → %49,5, D5 %66,0 → %52,8. D3 değişmedi (%31,2 → %31,5).
 - **Sınırlılık:** Kesmeden sonra bile 80 Mel modelleri D3'ün gerisinde kalıyor (%50–64 ve %31). K1'in 1–6 kHz enerjisi Common Voice'tan 7–9 dB düşük (spektral eğim farkı); kalan farkın bir kısmı buradan gelebilir. Kanal uyumsuzluğu farkın önemli bir kısmını açıklıyor, tamamını değil.
 - **Etki:** Mel bandı sayısının etkisi yalnız doğruluk değil, kanal değişikliğine dayanıklılık açısından da değerlendirilmeli. Olası düzeltmeler: üst frekans sınırını (fmax) eğitim verisinin bant genişliğine göre 7 kHz'e çekmek, ya da eğitimde rastgele alçak geçiren filtre ile veri artırma. Betik: `analiz/kanal_uyumsuzlugu.py`, sonuçlar: `results/kanal_analizi/`.
+
+## Aşama 4 – Log-Mel analizi (6 Aralık 2026)
+
+### 4.1 Adım adım görselleştirme ve filtre bankası
+- **Ne yapıldı:** `analiz/logmel_adimlari.py` K1 kaydı "Bugün hava oldukça güzel" üzerinde her adımı ayrı panelde çiziyor: dalga biçimi → 25 ms çerçeve → periyodik Hann → 512 noktalı |FFT|² → Mel üçgen filtreleri → 10·log10 → 40/80 bantlı log-Mel (`results/logmel_analizi/01_adim_adim.png`).
+- **Gözlem 1 (harmonikler):** 80 bantlı log-Mel'de alt bantlarda ses telinin harmonikleri ayrı çizgiler olarak görülüyor; 40 bantta bu ayrıntı ortalanıp kayboluyor. Harmonik aralığı konuşmacının perdesine (F0) bağlı. 40 bandın bu konuşmacıya özgü ayrıntıyı bastırması, D3'ün yeni konuşmacıda (K1) daha iyi genellemesinin kanal uyumsuzluğundan bağımsız ikinci bir olası açıklaması. Henüz ölçülmedi.
+- **Gözlem 2:** K1 kaydında konuşma başlamadan önce (0–0,25 s) 3 kHz'de ince sürekli bir ton var. Büyük olasılıkla telefon donanımından geliyor.
+- **Filtre bankası / FFT çözünürlüğü:** 512 FFT'de kutu aralığı 31,25 Hz. 80 bantta 3 filtre, 128 bantta 26 filtre tek bir FFT kutusundan besleniyor; 128 bantta ilk filtre tamamen boş. FFT 1024'e çıkınca 80 bantta sorun kalmıyor (`02_fft_cozunurlugu.md`, `02_filtre_bankasi.png`).
