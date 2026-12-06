@@ -42,8 +42,15 @@ def calistir(*args):
         print(f'(uyarı: süreç kapanırken {r.returncode} koduyla çıktı ama sonuç dosyaları yazılmış; devam ediliyor)', flush=True)
 
 
+# Kişisel değerlendirme manifestleri
 def kisisel_manifestler(desen):
-    return [Path(p) for p in sorted(glob.glob(str(KOK / desen))) if Path(p).name != 'kisisel_manifest_sablonu.csv']
+    cikti = []
+    for p in sorted(glob.glob(str(KOK / desen))):
+        with open(p, encoding='utf-8-sig') as f:
+            ust_bilgi = set(f.readline().strip().split(','))
+        if {'path', 'text', 'speaker', 'split'} <= ust_bilgi and Path(p).name != 'kisisel_manifest_sablonu.csv':
+            cikti.append(Path(p))
+    return cikti
 
 
 def ana():
