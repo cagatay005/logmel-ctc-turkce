@@ -5,7 +5,10 @@ Cümleler KAYIT_PLANI.md'deki numaralı listeden okunur. Dosya-cümle eşleşmes
   1. Sıra ile (varsayılan): Dosya adları kayıt sırasını veriyorsa, ör. "Ses 261025_194237.m4a".
   2. --eslesme CSV: Kayıtlar dinlenerek elle eşleştirildiyse. CSV'de "cumle_no" ve "dosya" sütunları
      bulunur; her ham dosyanın hangi cümle numarası olduğu yazılır (bkz. data/kisisel/K1_eslesme.csv).
-  3. --eslestir MODEL: Dosya adları sırayı vermiyorsa (ör. WhatsApp ile aktarılan kayıtlar).
+  3. --adlardan: Dosyalar cümle adıyla adlandırıldıysa ("Bugün hava oldukça güzel.mp4"). Ad, boşluk ve
+     noktalama yok sayılarak cümlelerle karşılaştırılır ("Haftasonu" = "Hafta sonu"); eşleşme tablosu
+     data/kisisel/eslesme/<kosul>_eslesme.csv dosyasına yazılır ve onunla dönüştürülür.
+  4. --eslestir MODEL: Dosya adları sırayı vermiyorsa (ör. WhatsApp ile aktarılan kayıtlar).
      Her kayıt eğitilmiş modelle metne çevrilir (işlemcide; GPU kullanılmaz). Her kayıt, CER'i en
      düşük cümleye atanır; bir cümle yalnız bir kayda verilir (açgözlü küresel atama). "fark"
      sütunu, en iyi ile ikinci en iyi aday arasındaki CER farkıdır. Küçükse eşleşme belirsizdir
@@ -86,9 +89,10 @@ def ata(cer):
 def ana():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('klasor', help='ham kayıtların olduğu klasör')
-    ap.add_argument('--kosul', required=True, help='K1_sessiz / K2_gurultulu / K3_ikinci_konusmaci')
+    ap.add_argument('--kosul', required=True, help='K1_sessiz / K2_gurultulu / K3_ikinci_konusmaci / K4_yapay_ses')
     ap.add_argument('--konusmaci', required=True)
     ap.add_argument('--tekrar', type=int, default=1, help='sıra ile eşleşmede her cümlenin kaç kez okunduğu')
+    ap.add_argument('--adlardan', action='store_true', help='dosya adları cümlenin kendisi; eşleşme tablosunu adlardan üret')
     ap.add_argument('--eslesme', metavar='CSV', help='elle doldurulmuş cumle_no,dosya eşleşme tablosu')
     ap.add_argument('--eslestir', metavar='MODEL', help='sıra yerine eğitilmiş modelle içerik eşleştirmesi')
     ap.add_argument('--cumleler', default=KOK / 'KAYIT_PLANI.md', help='numaralı cümle listesi içeren dosya')
@@ -96,6 +100,18 @@ def ana():
     cumle_listesi = cumleler(a.cumleler)
     dosyalar = benzersiz_dosyalar(a.klasor)
     cikti = KOK / 'data/kisisel' / a.kosul
+    if a.adlardan:
+        anahtar = lambda t: re.sub(r'[^a-zçğıöşü]', '', t.translate(str.maketrans({'I': 'ı', 'İ': 'i'})).lower())
+        sira = {anahtar(s): i + 1 for i, s in enumerate(cumle_listesi)}
+        eslesmeyen = [f.name for f in dosyalar if anahtar(f.stem) not in sira]
+        if eslesmeyen:
+            raise SystemExit(f'Adı hiçbir cümleye uymayan dosyalar: {eslesmeyen}')
+        a.eslesme = KOK / 'data/kisisel/eslesme' / f'{a.kosul}_eslesme.csv'
+        a.eslesme.parent.mkdir(parents=True, exist_ok=True)
+        with open(a.eslesme, 'w', encoding='utf-8', newline='') as fh:
+            w = csv.writer(fh); w.writerow(['cumle_no', 'dosya'])
+            w.writerows(sorted((sira[anahtar(f.stem)], f.name) for f in dosyalar))
+        print(f'Eşleşme tablosu adlardan üretildi: {a.eslesme}')
     if a.eslesme:
         with open(a.eslesme, encoding='utf-8-sig', newline='') as fh:
             tablo = {r['dosya'].strip(): r['cumle_no'].strip() for r in csv.DictReader(fh)}
