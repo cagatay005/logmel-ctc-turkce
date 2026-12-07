@@ -31,3 +31,6 @@ desktop.ini
 # Yeniden üretilebilir ara çıktılar
 *.npy
 data/**/_sayfalar/
+
+# Demo çıktıları (kişisel ses içerir)
+results/demo/
