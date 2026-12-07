@@ -87,8 +87,9 @@ def takvim():
             bitti = D(b) <= bugun
             ax.barh(i, (bitis - baslangic).days, left=baslangic, height=0.55, color='#2f6fb0' if bitti else '#ffffff', edgecolor='#2f6fb0',
                     hatch=None if bitti else '////', lw=1)
-            ax.text(bitis + dt.timedelta(days=0.5), i, f'{a}' + (f'–{b}' if a != b else '') + (' ✓' if bitti else ''), va='center',
-                    fontsize=8.5, color='#222' if bitti else '#2f6fb0')
+            sol = i == len(gorevler) - 1   # son satırın etiketi teslim çizgileriyle çakışmasın diye çubuğun soluna
+            ax.text((baslangic - dt.timedelta(days=0.5)) if sol else (bitis + dt.timedelta(days=0.5)), i, f'{a}' + (f'–{b}' if a != b else '') + (' ✓' if bitti else ''), va='center',
+                    fontsize=8.5, color='#222' if bitti else '#2f6fb0', ha='right' if sol else 'left')
         ax.set_xlim(alt, ust); ax.grid(axis='x', alpha=.3)
         ax.xaxis.set_major_formatter(mdates.DateFormatter('%d.%m')); ax.tick_params(axis='x', labelsize=8)
     a1.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[25])); a2.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=0))
@@ -96,8 +97,8 @@ def takvim():
     for ax, x in ((a1, 1), (a2, 0)):   # kırık eksen işaretleri
         ax.plot([x - .015 * (1 if x else 0) * 6, x + .015 * (0 if x else 1)], [-.02, .02], transform=ax.transAxes, color='k', lw=1, clip_on=False)
     a1.set_yticks(range(len(gorevler)), [t[0] for t in gorevler], fontsize=9); a1.set_ylim(len(gorevler) - 0.4, -1.7)
-    a2.axvline(D('25.12'), color='#2f8a4a', ls='--', lw=1.2); a2.text(D('25.12') - dt.timedelta(days=0.5), -0.95, 'teslime hazır 25.12', color='#2f8a4a', fontsize=8.5, ha='right')
-    a2.axvline(D('29.12'), color='#c0392b', ls='--', lw=1.2); a2.text(D('29.12') + dt.timedelta(days=0.5), -0.95, 'teslim\n29.12', color='#c0392b', fontsize=8.5, ha='left', va='center')
+    a2.axvline(D('26.12'), color='#2f8a4a', ls='--', lw=1.2); a2.text(D('26.12') - dt.timedelta(days=0.5), -0.95, 'teslime hazır 25.12', color='#2f8a4a', fontsize=8.5, ha='right')
+    a2.axvline(D('27.12') + dt.timedelta(days=0.5), color='#c0392b', ls='--', lw=1.2); a2.text(D('27.12') + dt.timedelta(days=1), -0.95, 'teslim\n27.12', color='#c0392b', fontsize=8.5, ha='left', va='center')
     a2.axvline(bugun, color='#888', lw=0.8, ls=':'); a2.text(bugun, len(gorevler) - 0.55, 'bugün', color='#666', fontsize=8, ha='center')
     fig.savefig(CIKTI / 'takvim.png', dpi=200, bbox_inches='tight'); plt.close(fig)
 
