@@ -115,3 +115,19 @@ Biçim: **Ne yapıldı → Sorun → Çözüm → Etki**
 - **Sonuç:** Filtre bankası farkı tam 0. Çerçeve sayıları aynı. 40 ve 80 Mel'de toplam yaklaşık 2 milyon hücrede en büyük fark 7,6·10⁻⁶ dB, ortalama 6·10⁻⁷ dB; librosa'nın float32 hesabından gelen yuvarlama.
 - **Varsayılanların etkisi:** librosa varsayılanlarıyla (center=True, Slaney Mel ölçeği, Slaney alan normalleştirmesi) ortalama fark 19–22 dB ve kenar doldurması yüzünden yaklaşık 3 fazla çerçeve. Hazır kütüphaneyle "log-Mel" denen şeyin ayarlara çok bağlı olduğunu gösteriyor.
 - **Etki:** Log-Mel çıkarımının doğruluğu bağımsız bir kaynakla kanıtlandı (yönergedeki özgünlük ölçütü c).
+
+---
+
+## Aşama 5 – Gece eğitimi: D9 ve D8 (6–7 Aralık 2026)
+
+### 5.1 D9: gürültüyle eğitimin tek başına etkisi
+- **Ne yapıldı:** D3 ile aynı ayarlar (40 Mel, 0,87 M parametre, 5k veri); tek fark eğitimde her dönem örneklerin yarısına dalga biçimi düzeyinde 0–30 dB arası rastgele SNR'de beyaz gürültü eklenmesi. 40 dönem, ~98 dk.
+- **Sonuç (CV test CER):** temiz %38,8 (D3 %40,6), 20 dB %40,8 (D3 %61,0), 10 dB %45,8 (%74,0), 0 dB %58,1 (%83,1). K1'de 20 dB: %37,5 (D3 %65,2).
+- **Yorum:** Gürültüyle eğitim, temiz performansı düşürmeden gürültüdeki çöküşü büyük ölçüde gideriyor. Dün belirlenen en büyük zayıflık buydu.
+
+### 5.2 D8: nihai model
+- **Ne yapıldı:** Büyük CNN-BiLSTM (4,36 M parametre, 3×256 BiLSTM, zamanda 2 kat seyreltme), 40 Mel (kanal analizi sonucu), tam Common Voice eğitim bölümü (26.458 kayıt, ~19 saat), gürültüyle eğitim, SpecAugment, doğrulama CER'i 2 dönem iyileşmezse öğrenme oranı yarıya. 40 dönem, ~3,3 saat (RTX 4050 Laptop).
+- **Sonuç:** CV test CER temiz %24,6, 20 dB %26,8, 10 dB %32,7, 0 dB %47,1. K1 (sessiz oda, telefon): CER %14,7, 20 dB'de %18,3. Pilot kayıtlarda %14,1.
+- **Pangram denetimi:** 21. cümle tam veride geçtiği için K1 sonucu pangram hariç de hesaplandı: %14,8 (dahil %14,7). Ezber etkisi yok.
+- **Sözlük düzeltmesi:** WER'i iyileştiriyor (K1: %62,7 → %56,3) ama CER'i hafif kötüleştiriyor (%14,7 → %15,0). Kelime düzeyinde 8 kelimeyi düzeltti, 13 kelimeyi bozdu ("defver → defter", "içtik → içtiği"): sözlük dışı kelimeler en yakın sözlük kelimesine zorlanıyor.
+- **Sınırlılık:** En iyi doğrulama sonucu son dönemde (40.) geldi; model hâlâ iyileşiyordu. Daha uzun eğitim büyük olasılıkla biraz daha düşük hata verirdi.
