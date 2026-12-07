@@ -6,6 +6,7 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK))
+from logmel_ctc.metin import normallestir
 from logmel_ctc.metrikler import duzenleme_uzakligi, olcumler
 
 SONUC_KLASORU = KOK / 'results/deneyler'
@@ -58,6 +59,28 @@ def ana():
             veriler.setdefault(k, {})[m] = {c: {'cer': s[c]['cer'], 'wer': s[c]['wer'], 'cer_lex': s[c].get('cer_lex')} for c in kosullar if c in s}
             md.append(f'| {ADLAR[m]} | ' + ' | '.join(yuzde(s[c]['cer']) if c in s else '–' for c in kosullar) +
                       f" | {yuzde(s['temiz']['wer'])} | {yuzde(s['temiz'].get('cer_lex'))} |")
+        md.append('')
+    # Sınırlı cümle modu: model çıktısı 21 cümleden en yakınına eşlenince doğru cümle bulunuyor mu?
+    from logmel_ctc.demo import en_yakin_cumle, cumleleri_oku
+    cumle_listesi = cumleleri_oku(KOK / 'KAYIT_PLANI.md')
+    md += ['## Sınırlı cümle modu (transcribe --cumleler)', '',
+           'Model çıktısı 21 cümlenin en yakınına (CER) eşlenir. Tablo: doğru cümle bulunan kayıt sayısı. "Emin değilim" yanıtları yanlış sayılır.', '']
+    for k in [x for x in kumeler if x != 'K1_lp7500']:
+        md += [f'**{KUMELER[k]}**', '', '| Model | temiz | 20 dB | 10 dB | 0 dB |', '|---|---|---|---|---|']
+        for m in MODELLER:
+            s_, satirlar = yukle(m, k)
+            if satirlar is None:
+                continue
+            hucreler = []
+            for c in ['temiz', '20dB', '10dB', '0dB']:
+                R = [r for r in satirlar if r['condition'] == c]
+                ok = 0
+                for r in R:
+                    _, cumle, _, _, emin = en_yakin_cumle(r['hypothesis'], cumle_listesi)
+                    ok += bool(emin and normallestir(cumle) == r['reference'])
+                hucreler.append(f'{ok}/{len(R)}' if R else '–')
+                veriler.setdefault('sinirli_cumle', {}).setdefault(k, {}).setdefault(m, {})[c] = [ok, len(R)]
+            md.append(f'| {ADLAR[m]} | ' + ' | '.join(hucreler) + ' |')
         md.append('')
     # D8 pangram dahil / hariç
     s, satirlar = yukle('D8_gelistirilmis', 'K1_sessiz')

@@ -22,6 +22,21 @@ CER / WER (%), düşük olan iyi. Gürültülü koşullar: kayda yapay beyaz gü
 | D4 (20 ms) | 49.5 | 104.0 | – |
 | D5 (CNN'siz) | 52.8 | 103.2 | – |
 
+## Sınırlı cümle modu (transcribe --cumleler)
+
+Model çıktısı 21 cümlenin en yakınına (CER) eşlenir. Tablo: doğru cümle bulunan kayıt sayısı. "Emin değilim" yanıtları yanlış sayılır.
+
+**K1 sessiz oda**
+
+| Model | temiz | 20 dB | 10 dB | 0 dB |
+|---|---|---|---|---|
+| D1 (80 Mel) | 0/21 | 0/21 | 0/21 | 0/21 |
+| D3 (40 Mel) | 20/21 | 1/21 | 0/21 | 0/21 |
+| D4 (20 ms) | 0/21 | 0/21 | 0/21 | 0/21 |
+| D5 (CNN'siz) | 0/21 | 0/21 | 0/21 | 0/21 |
+| D9 (D3 + gürültüyle eğitim) | 21/21 | 17/21 | 12/21 | 0/21 |
+| D8 (nihai) | 21/21 | 21/21 | 20/21 | 13/21 |
+
 ## D8 ve pangram
 
 21. cümle ("Pijamalı hasta yağız şoföre çabucak güvendi") tam Common Voice eğitim verisinde birebir geçiyor. D8 bu veriyle eğitildiği için sonuç pangram dahil ve hariç verilir.

@@ -47,10 +47,19 @@ def test_wav_gidis_donus(tmp_path):
 
 
 def test_cli_torch_olmadan_komutlari_listeler():
-    # Windows konsolu varsayılan olarak cp1254 basar; alt sürecin UTF-8 basmasını zorla.
+    # Windows'ta alt sürecin çıktısı da UTF-8 olsun
     ortam = {**os.environ, 'PYTHONIOENCODING': 'utf-8'}
-    cikti = subprocess.run([sys.executable, 'project.py', '--help'], cwd=KOK, capture_output=True, text=True,
-                           encoding='utf-8', env=ortam)
+    cikti = subprocess.run([sys.executable, 'project.py', '--help'], cwd=KOK, capture_output=True, text=True, encoding='utf-8', env=ortam)
     assert cikti.returncode == 0
     for komut in ('analyze', 'train', 'evaluate', 'transcribe', 'lexicon'):
         assert komut in cikti.stdout
+
+
+def test_sinirli_cumle_modu():
+    from logmel_ctc.demo import en_yakin_cumle, cumleleri_oku
+    cumle_listesi = cumleleri_oku(KOK / 'KAYIT_PLANI.md')
+    assert len(cumle_listesi) == 21 and cumle_listesi[-1].startswith('Pijamalı')
+    i, s, c, aralik, emin = en_yakin_cumle('yarın arkadaşlarımna buluşacağım', cumle_listesi)   # D8'in gerçek çıktısı
+    assert emin and s == 'Yarın arkadaşlarımla buluşacağım' and c < 0.1
+    assert not en_yakin_cumle('merhaba dünya nasılsın bugün', cumle_listesi)[4]           # listede olmayan cümle reddedilir
+    assert en_yakin_cumle('', cumle_listesi)[0] is None

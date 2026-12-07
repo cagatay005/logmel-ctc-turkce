@@ -81,6 +81,7 @@ def ana():
     p.add_argument('model'); p.add_argument('audio', nargs='?')
     p.add_argument('--record', type=float, help='mikrofondan N saniye kaydet')
     p.add_argument('--reference', help='doğru metin (WER/CER için)')
+    p.add_argument('--cumleler', help='sınırlı cümle modu: numaralı cümle listesi (ör. KAYIT_PLANI.md); çıktıyı en yakın cümleye eşler')
     p.add_argument('--out', default='results/demo')
     p.set_defaults(func=_komut('demo', 'cevir'))
 

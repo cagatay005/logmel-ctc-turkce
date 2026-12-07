@@ -1,5 +1,6 @@
 # Canlı demo (transcribe), ses analizi (analyze) ve sözlük üretimi (lexicon) komutları
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -9,6 +10,22 @@ from .metin import normallestir
 from .metrikler import olcumler
 from .ses import SR, sesi_yukle, ses_kaydet
 from .sozluk import Sozluk
+
+
+# Numaralı listeden ("1. ...") cümleleri okur
+def cumleleri_oku(yol):
+    yazi = Path(yol).read_text(encoding='utf-8')
+    return [m.group(1).strip().rstrip('.').strip() for m in re.finditer(r'^\s*\d+\.\s+(.+)$', yazi, re.M)]
+
+
+# En yakın cümleyi bulur; (indeks, cümle, cer, ikinciyle fark, emin_mi) döndürür
+def en_yakin_cumle(yazi, cumleler, en_buyuk_cer=0.5, en_az_fark=0.05):
+    if not yazi.strip():
+        return None, None, 1.0, 0.0, False
+    puanlanan = sorted((olcumler([s], [yazi])['cer'], i) for i, s in enumerate(cumleler))
+    en_iyi, i = puanlanan[0]
+    aralik = puanlanan[1][0] - en_iyi if len(puanlanan) > 1 else 1.0
+    return i, cumleler[i], en_iyi, aralik, en_iyi <= en_buyuk_cer and aralik >= en_az_fark
 
 
 # Dosyayı veya mikrofon kaydını metne çevirir, dalga biçimi + log-Mel görüntüsünü kaydeder
@@ -35,6 +52,14 @@ def cevir(args):
     if args.lexicon:
         print(f'\nModel çıktısı : {ham}')
     print(f'\nTAHMİN: {yazi}')
+    if getattr(args, 'cumleler', None):
+        cumle_listesi = cumleleri_oku(args.cumleler)
+        i, cumle, c, aralik, emin = en_yakin_cumle(ham, cumle_listesi)
+        if emin:
+            print(f'\nCÜMLE #{i + 1}: {cumle}   (CER %{100 * c:.0f}, en yakın rakiple fark {100 * aralik:.0f} puan)')
+        else:
+            print(f'\nEmin değilim: listede yeterince benzer cümle yok (en yakın #{(i or 0) + 1}, CER %{100 * c:.0f}).')
+        (cikti / 'cumle.txt').write_text(f'{i + 1 if emin else ""}\t{cumle if emin else ""}\t{c:.3f}\t{aralik:.3f}\n', encoding='utf-8')
     if args.reference:
         m = olcumler([args.reference], [yazi])
         print(f"Referans: {normallestir(args.reference)}\nWER %{100 * m['wer']:.1f}  CER %{100 * m['cer']:.1f}")
