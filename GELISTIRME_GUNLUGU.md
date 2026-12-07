@@ -152,3 +152,12 @@ Biçim: **Ne yapıldı → Sorun → Çözüm → Etki**
 - **Harf analizi (D8, CV testi):** En zor harfler p (%47; en çok k ve b ile karışıyor), ğ (%45, hatalarının %41'i silme), h, f, v (%41–42); en kolaylar ş, a, s. En sık karışmalar e↔i, a↔e. Boşluk hatalarının %60'ı silme (kelime birleşmesi).
 - **Sözlük dışı kelimeler:** K1–K4'te eğitim metinlerinde hiç geçmeyen 62 kelimenin %23'ü, geçenlerin %47'si tam doğru: model kelimeleri harf harf kuruyor.
 - **Rapor:** Kapak, içindekiler (sayfa numaraları PDF'ten otomatik), 6 numaralı denklem, 7 şekil, 6 tablo, 19 kaynak (hepsi metinde atıflı). Biçim: TNR 12 (tablolar ve şekil yazıları dahil), tek satır aralığı; kapak ve içindekiler hariç 10 sayfa. Yönergedeki bağlantının gerçek hedefi PDF'ten çıkarıldı (GitHub deposu) ve [14] olarak eklendi.
+
+---
+
+## Aşama 8 – Rapor son biçim ve sürüm 1.0 (7 Aralık 2026)
+
+- **Rapor:** Model mimarisi şekli (katman katman tensör boyutları) ve Gantt biçiminde proje takvimi eklendi; takvim tablosu kaldırıldı, boş Ekim–Kasım dönemi kesik eksenle kısaltıldı. Teslim tarihi 27 Aralık, teslime hazır 25 Aralık olarak planlandı.
+- **Etkileşim:** İçindekiler başlıklara, metindeki [n] atıfları kaynakçaya bağlandı; 19 kaynağın başlıkları doi / yayın sayfasına gömülü bağlantı. Ham adresler metinden çıkarıldı.
+- **Depo:** README tüm sonuçlarla güncellendi; sunum ve canlı demo senaryosu (`docs/DEMO.md`) yazıldı; demo çıktıları (kişisel ses) `.gitignore`'a eklendi.
+- **Sürüm 1.0:** Kalan süre (8–25 Aralık) raporun gözden geçirilmesi ve sunum provasına ayrıldı.
