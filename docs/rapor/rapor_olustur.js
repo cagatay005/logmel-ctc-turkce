@@ -18,12 +18,18 @@ const W = 9026; // A4 içerik genişliği (2,54 cm kenar boşlukları), DXA
 function runs(text, base = {}) {
   // **kalın**, *italik*, ^üst^ ve _alt_ işaretlerini TextRun'lara çevirir
   const out = [];
-  const re = /(\*\*[^*]+\*\*|\*[^*]+\*|\^[^^]+\^|_\{[^}]+\})/g;
+  // ayrıca [n] atıflarını kaynakçaya, URL / doi / arXiv kimliklerini web sayfasına bağlar
+  const re = /(\*\*[^*]+\*\*|\*[^*]+\*|\^[^^]+\^|_\{[^}]+\}|\[\d+\]|https?:\/\/\S+?(?=[.,]?(?:\s|$))|arXiv:\d+\.\d+|doi: ?10\.\S+?(?=[.,]?(?:\s|$)))/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), font: FONT, ...base }));
     const t = m[0];
-    if (t.startsWith('**')) out.push(new TextRun({ text: t.slice(2, -2), bold: true, font: FONT, ...base }));
+    const link = { font: FONT, ...base, color: '1F4E99', underline: {} };
+    if (/^\[\d+\]$/.test(t)) out.push(new InternalHyperlink({ anchor: `kaynak_${t.slice(1, -1)}`, children: [new TextRun({ text: t, font: FONT, ...base })] }));
+    else if (t.startsWith('http')) out.push(new ExternalHyperlink({ link: t, children: [new TextRun({ text: t, ...link })] }));
+    else if (t.startsWith('arXiv:')) out.push(new ExternalHyperlink({ link: `https://arxiv.org/abs/${t.slice(6)}`, children: [new TextRun({ text: t, ...link })] }));
+    else if (t.startsWith('doi:')) out.push(new ExternalHyperlink({ link: `https://doi.org/${t.slice(4).trim()}`, children: [new TextRun({ text: t, ...link })] }));
+    else if (t.startsWith('**')) out.push(new TextRun({ text: t.slice(2, -2), bold: true, font: FONT, ...base }));
     else if (t.startsWith('*')) out.push(new TextRun({ text: t.slice(1, -1), italics: true, font: FONT, ...base }));
     else if (t.startsWith('^')) out.push(new TextRun({ text: t.slice(1, -1), superScript: true, font: FONT, ...base }));
     else out.push(new TextRun({ text: t.slice(2, -1), subScript: true, font: FONT, ...base }));
@@ -254,7 +260,7 @@ const body = [
     'R. Kolobov et al., "MediaSpeech: Multilanguage ASR benchmark and dataset," arXiv:2103.16193, 2021.',
     'B. McFee et al., "librosa: Audio and music signal analysis in Python," in *Proc. 14th Python in Science Conf.*, 2015, pp. 18–25.',
   ].map((r, i) => new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 60, line: 240, lineRule: LineRuleType.AUTO }, indent: { left: 567, hanging: 567 },
-    children: [new TextRun({ text: `[${i + 1}]\t`, font: FONT }), ...runs(r)], tabStops: [{ type: TabStopType.LEFT, position: 567 }] })),
+    children: [new Bookmark({ id: `kaynak_${i + 1}`, children: [new TextRun({ text: `[${i + 1}]`, font: FONT })] }), new TextRun({ text: '\t', font: FONT }), ...runs(r)], tabStops: [{ type: TabStopType.LEFT, position: 567 }] })),
 ];
 
 const doc = new Document({
