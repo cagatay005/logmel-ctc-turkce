@@ -143,3 +143,12 @@ Biçim: **Ne yapıldı → Sorun → Çözüm → Etki**
 - **İkinci konuşmacı ve yapay ses:** Gerçek ikinci konuşmacı en zor küme (K1'e göre +5,1 puan, bağımsız bootstrap p = 0,04); yapay ses en kolay (−3,5 puan, anlamlı değil). Ders: sistemi yalnız sentetik sesle sınamak başarımı olduğundan iyi gösterir. 80 Mel modelleri (D1/D4/D5) K3 ve K4'te de %57–84 CER ile başarısız; kanal uyumsuzluğu tüm telefon/MP3 kayıtlarında geçerli.
 - **Pangram:** K2 ve K4'te D8'in en zor cümlesi (%28–30 CER); eğitimde görülmüş olmasının bir avantajı yok.
 
+---
+
+## Aşama 7 – İstatistik, harf analizi ve rapor (7 Aralık 2026)
+
+- **Eşleştirilmiş bootstrap (2000 tekrar, cümle düzeyinde):** Tüm tasarım kararlarının etkisi anlamlı (p < 0,001): CNN −4,7 puan [−5,6; −3,8]; 40 Mel 20 dB'de −29,4 [−30,7; −28,0]; gürültüyle eğitim 20 dB'de −20,2 [−21,3; −19,2]; tam veri + büyük model −14,3 [−15,3; −13,3].
+- **Kişisel kümeler:** K1→K2 −0,2 [−4,8; +4,1] ve K1→K4 −3,5 [−7,9; +1,1] anlamlı değil (21 cümle küçük bir örneklem); K1→K3 +5,1 [+0,3; +9,9] (bağımsız bootstrap, cümleler farklı).
+- **Harf analizi (D8, CV testi):** En zor harfler p (%47; en çok k ve b ile karışıyor), ğ (%45, hatalarının %41'i silme), h, f, v (%41–42); en kolaylar ş, a, s. En sık karışmalar e↔i, a↔e. Boşluk hatalarının %60'ı silme (kelime birleşmesi).
+- **Sözlük dışı kelimeler:** K1–K4'te eğitim metinlerinde hiç geçmeyen 62 kelimenin %23'ü, geçenlerin %47'si tam doğru: model kelimeleri harf harf kuruyor.
+- **Rapor:** Kapak, içindekiler (sayfa numaraları PDF'ten otomatik), 6 numaralı denklem, 7 şekil, 6 tablo, 19 kaynak (hepsi metinde atıflı). Biçim: TNR 12 (tablolar ve şekil yazıları dahil), tek satır aralığı; kapak ve içindekiler hariç 10 sayfa. Yönergedeki bağlantının gerçek hedefi PDF'ten çıkarıldı (GitHub deposu) ve [14] olarak eklendi.
