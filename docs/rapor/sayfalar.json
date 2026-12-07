@@ -1,0 +1,19 @@
+{
+ "1. Kullanılması Planlanan Algoritmalar ve Yazılım Mimarileri": 3,
+ "1.1. Önerilen Yöntemin Geliştirilmesi/Yeniden Kullanımı": 3,
+ "1.1.1. Literatür Taraması ve Aday Yöntemler": 3,
+ "1.1.2. Veri Setleri": 4,
+ "1.1.3. Deneyler ve Performans Ölçüm Yöntemleri": 4,
+ "1.2. Yazılım Çözümü": 5,
+ "1.2.1. Kullanım (Use-Case) Çizeneği": 5,
+ "1.2.2. Yazılım Bileşen (Component) Çizeneği": 5,
+ "2. Özgünlük": 6,
+ "2.1. Geliştirilen Yöntemler ve Özgünlüğe Katkısı": 6,
+ "2.1.1. (a) Kendi Kaydedilen Sesler": 6,
+ "2.1.2. (b) Ses, Ortam, Konuşmacı ve Gürültü Koşullarının Karşılaştırılması": 6,
+ "2.1.3. (c) Log-Mel Spektrumunun Doğru Elde Edilmesi ve Parametre Etkileri": 7,
+ "2.1.4. (d) Sonuçların Analizi ve Yorumlanması": 8,
+ "2.1.5. (e) Ses-Metin Dönüşümü ve Tanıma Sonuçlarının Değerlendirilmesi": 9,
+ "3. Proje Takvimi": 10,
+ "4. Referanslar": 10
+}
