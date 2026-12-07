@@ -131,3 +131,15 @@ Biçim: **Ne yapıldı → Sorun → Çözüm → Etki**
 - **Pangram denetimi:** 21. cümle tam veride geçtiği için K1 sonucu pangram hariç de hesaplandı: %14,8 (dahil %14,7). Ezber etkisi yok.
 - **Sözlük düzeltmesi:** WER'i iyileştiriyor (K1: %62,7 → %56,3) ama CER'i hafif kötüleştiriyor (%14,7 → %15,0). Kelime düzeyinde 8 kelimeyi düzeltti, 13 kelimeyi bozdu ("defver → defter", "içtik → içtiği"): sözlük dışı kelimeler en yakın sözlük kelimesine zorlanıyor.
 - **Sınırlılık:** En iyi doğrulama sonucu son dönemde (40.) geldi; model hâlâ iyileşiyordu. Daha uzun eğitim büyük olasılıkla biraz daha düşük hata verirdi.
+
+---
+
+## Aşama 6 – K2, K3 ve K4 kayıtları (7 Aralık 2026)
+
+- **Ne yapıldı:** K2: Mustafa, bilgisayardan belgesel oynarken (ses ~%60, telefona ~20 cm; konuşma üstüne konuşma gürültüsü), aynı 21 cümle, telefon → WhatsApp (AAC 48 kHz). İlk "ikinci konuşmacı" kümesi ElevenLabs ile metinden sese üretilmişti; gerçek bir kişi olmadığı için **K4 yapay ses** olarak ayrıldı. Gerçek ikinci kişi (K3) telefonla 20 kayıt okudu: plandaki 16–20 numaralı 5 cümle ve 15 farklı cümle (`data/kisisel/K3_cumleler.md`, MP4). Dosyalar cümle adıyla adlandırıldı; eşleşme `--adlardan` ile otomatik.
+- **Kayıt kalitesi:** Cümle aralarındaki arka plan düzeyi K1 ve K2'de neredeyse aynı (−57,2 ve −56,8 dBFS); K3'te ~9 dB daha yüksek (−48,1 dBFS), K4'te en düşük (−59,9 dBFS). Yorum: Telefonun ses kaydedicisi ve/veya WhatsApp, K2'deki belgesel sesini büyük ölçüde bastırıyor.
+- **Sonuç (D8, temiz, CER):** K1 %14,7 · K2 %14,4 · K3 %19,8 · K4 %11,1. Ortak 5 cümlede: %10,7 · %12,3 · %22,5 · %4,8. Sınırlı cümle modunda (K3 için 36 aday) temizde tüm kümelerde hepsi doğru; 10 dB'de K2 ve K4 21/21, K3 20/20, K1 20/21.
+- **Belgesel sızdı mı?** Hayır: K2'de 21 cümlede toplam 2 fazla kelime, tahmin/referans uzunluk oranı 0,98. Modelin gürültü dayanıklılığı mı, cihazın gürültü bastırması mı olduğu bu deneyle ayrılamıyor; bu yüzden gürültü dayanıklılığı yapay gürültü testleriyle (20/10/0 dB) ayrıca ölçüldü.
+- **İkinci konuşmacı ve yapay ses:** Gerçek ikinci konuşmacı en zor küme (K1'e göre +5,1 puan, bağımsız bootstrap p = 0,04); yapay ses en kolay (−3,5 puan, anlamlı değil). Ders: sistemi yalnız sentetik sesle sınamak başarımı olduğundan iyi gösterir. 80 Mel modelleri (D1/D4/D5) K3 ve K4'te de %57–84 CER ile başarısız; kanal uyumsuzluğu tüm telefon/MP3 kayıtlarında geçerli.
+- **Pangram:** K2 ve K4'te D8'in en zor cümlesi (%28–30 CER); eğitimde görülmüş olmasının bir avantajı yok.
+

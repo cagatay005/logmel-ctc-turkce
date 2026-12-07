@@ -14,7 +14,7 @@ CIKTI = KOK / 'results/kisisel'
 MODELLER = ['D1_temel', 'D3_40mel', 'D4_20ms', 'D5_cnnsiz', 'D9_gurultulu_egitim', 'D8_gelistirilmis']
 ADLAR = {'D1_temel': 'D1 (80 Mel)', 'D3_40mel': 'D3 (40 Mel)', 'D4_20ms': 'D4 (20 ms)', 'D5_cnnsiz': 'D5 (CNN\'siz)',
          'D9_gurultulu_egitim': 'D9 (D3 + gürültüyle eğitim)', 'D8_gelistirilmis': 'D8 (nihai)'}
-KUMELER = {'K1_sessiz': 'K1 sessiz oda', 'K2_gurultulu': 'K2 gürültülü ortam', 'K3_ikinci_konusmaci': 'K3 ikinci konuşmacı',
+KUMELER = {'K1_sessiz': 'K1 sessiz oda', 'K2_gurultulu': 'K2 gürültülü ortam', 'K3_ikinci_konusmaci': 'K3 ikinci konuşmacı', 'K4_yapay_ses': 'K4 yapay ses (ElevenLabs)',
            'K1_lp7500': 'K1, 7,5 kHz üstü kesilmiş'}
 PANGRAM = '_21.wav'
 
@@ -62,10 +62,12 @@ def ana():
         md.append('')
     # Sınırlı cümle modu: model çıktısı 21 cümleden en yakınına eşlenince doğru cümle bulunuyor mu?
     from logmel_ctc.demo import en_yakin_cumle, cumleleri_oku
-    cumle_listesi = cumleleri_oku(KOK / 'KAYIT_PLANI.md')
+    plan = cumleleri_oku(KOK / 'KAYIT_PLANI.md')
+    k3_listesi = cumleleri_oku(KOK / 'data/kisisel/K3_cumleler.md')   # K3: 21 + 15 yeni cümle
     md += ['## Sınırlı cümle modu (transcribe --cumleler)', '',
-           'Model çıktısı 21 cümlenin en yakınına (CER) eşlenir. Tablo: doğru cümle bulunan kayıt sayısı. "Emin değilim" yanıtları yanlış sayılır.', '']
+           'Model çıktısı aday listesindeki en yakın cümleye (CER) eşlenir: K3 için 36, diğer kümeler için 21 cümle. Tablo: doğru cümle bulunan kayıt sayısı. "Emin değilim" yanıtları yanlış sayılır.', '']
     for k in [x for x in kumeler if x != 'K1_lp7500']:
+        cumle_listesi = k3_listesi if k == 'K3_ikinci_konusmaci' else plan
         md += [f'**{KUMELER[k]}**', '', '| Model | temiz | 20 dB | 10 dB | 0 dB |', '|---|---|---|---|---|']
         for m in MODELLER:
             s_, satirlar = yukle(m, k)
@@ -73,7 +75,7 @@ def ana():
                 continue
             hucreler = []
             for c in ['temiz', '20dB', '10dB', '0dB']:
-                R = [r for r in satirlar if r['condition'] == c]
+                R = [r for r in satirlar if r['condition'] == c and r['seed'] in ('', '42')]   # tüm kümelerde aynı gürültü tohumu
                 ok = 0
                 for r in R:
                     _, cumle, _, _, emin = en_yakin_cumle(r['hypothesis'], cumle_listesi)
@@ -82,6 +84,18 @@ def ana():
                 veriler.setdefault('sinirli_cumle', {}).setdefault(k, {}).setdefault(m, {})[c] = [ok, len(R)]
             md.append(f'| {ADLAR[m]} | ' + ' | '.join(hucreler) + ' |')
         md.append('')
+    # Dört kümede ortak 5 cümle (16–20): metin farkı olmadan karşılaştırma
+    ortak = ('_16.wav', '_17.wav', '_18.wav', '_19.wav', '_20.wav')
+    md += ['## Ortak 5 cümle (16–20), D8, temiz', '', 'K3 farklı cümleler de içerdiği için kümeler bu 5 ortak cümlede ayrıca karşılaştırılır.', '',
+           '| Küme | CER | WER |', '|---|---|---|']
+    for k in [x for x in kumeler if x != 'K1_lp7500']:
+        _, satirlar = yukle('D8_gelistirilmis', k)
+        R = [r for r in (satirlar or []) if r['condition'] == 'temiz' and r['path'].endswith(ortak)]
+        if R:
+            o = olcumler([r['reference'] for r in R], [r['hypothesis'] for r in R])
+            md.append(f"| {KUMELER[k]} | {yuzde(o['cer'])} | {yuzde(o['wer'])} |")
+            veriler.setdefault('ortak_5', {})[k] = o
+    md.append('')
     # D8 pangram dahil / hariç
     s, satirlar = yukle('D8_gelistirilmis', 'K1_sessiz')
     if satirlar:

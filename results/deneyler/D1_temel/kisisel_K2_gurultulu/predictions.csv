@@ -1,0 +1,85 @@
+﻿path,reference,hypothesis,condition,seed,wer,cer,hypothesis_lex,wer_lex,cer_lex
+K2_gurultulu/K2_gurultulu_01.wav,sabah kahvaltısında peynir ve zeytin yedim,saveenezilieezlezlezeilei,temiz,,1.0,0.7619047619047619,saveenezilieezlezlezeilei,1.0,0.7619047619047619
+K2_gurultulu/K2_gurultulu_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,siiiziniisiileiezzizleizziiizilinezin,temiz,,1.0,0.8478260869565217,siiiziniisiileiezzizleizziiizilinezin,1.0,0.8478260869565217
+K2_gurultulu/K2_gurultulu_03.wav,bugün hava tahmin edilenden daha soğuk,ohalasailelileilezmeiziz,temiz,,1.0,0.7368421052631579,ohalasailelileilezmeiziz,1.0,0.7368421052631579
+K2_gurultulu/K2_gurultulu_04.wav,yeni açılan kafede güzel bir kahve içtik,seesiekazöze bizeekazezii,temiz,,1.0,0.7,seesiekazöze bizeekazezii,1.0,0.7
+K2_gurultulu/K2_gurultulu_05.wav,bilim insanları yeni bir araştırma yayınladı,sbeezeeeeezeiiieileiiineii,temiz,,1.0,0.9090909090909091,sbeezeeeeezeiiieileiiineii,1.0,0.9090909090909091
+K2_gurultulu/K2_gurultulu_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,snsazkazziizisizeilzmiezedaeizi,temiz,,1.0,0.8604651162790697,snsazkazziizisizeilzmiezedaeizi,1.0,0.8604651162790697
+K2_gurultulu/K2_gurultulu_07.wav,akşam eve giderken markete uğrayacağım,akizeeleigeeleztiteiesez,temiz,,1.0,0.7631578947368421,akizeeleigeeleztiteiesez,1.0,0.7631578947368421
+K2_gurultulu/K2_gurultulu_08.wav,fotoğraf çekmek için güzel bir manzara buldum,saeezziimeiiezezezneezizedası asaz,temiz,,1.0,0.8222222222222222,saeezziimeiiezezezneezizedası avaz,1.0,0.8222222222222222
+K2_gurultulu/K2_gurultulu_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,nezeiisizizeiiiiezmini izeezaezaz,temiz,,1.0,0.8125,nezeiisizizeiiiiezmini izeezaezaz,1.0,0.8125
+K2_gurultulu/K2_gurultulu_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,ezezsziieziz aieeaaaazlalaasezsi,temiz,,1.0,0.8301886792452831,ezezsziieziz aieeaaaazlalaasezsi,1.0,0.8301886792452831
+K2_gurultulu/K2_gurultulu_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,eseeliieiziiziselieileeeneezii,temiz,,1.0,0.7551020408163265,eseeliieiziiziselieileeeneezii,1.0,0.7551020408163265
+K2_gurultulu/K2_gurultulu_12.wav,bugün yapılacak işlerimi bir listeye yazdım,bageasalazakiseiiiziizseeaazak,temiz,,1.0,0.6046511627906976,bageasalazakiseiiiziizseeaazak,1.0,0.6046511627906976
+K2_gurultulu/K2_gurultulu_13.wav,sabah güneş ışığı odamın içine doldu,savazinezezzee vadaaiieneosak,temiz,,1.0,0.6944444444444444,savazinezezzee vadaaiieneosak,1.0,0.6944444444444444
+K2_gurultulu/K2_gurultulu_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,elizieeelezasizineekeaeesataiza,temiz,,1.0,0.6909090909090909,elizieeelezasizineekeaeesataiza,1.0,0.6909090909090909
+K2_gurultulu/K2_gurultulu_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,zzztekeealasaezazielzsieiiiimzi,temiz,,1.0,0.7543859649122807,zzztekeealasaezazielzsieiiiimzi,1.0,0.7543859649122807
+K2_gurultulu/K2_gurultulu_16.wav,bugün hava oldukça güzel,seheealadb iseezle,temiz,,1.0,0.8333333333333334,seheealadb iseezle,1.0,0.8333333333333334
+K2_gurultulu/K2_gurultulu_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,zbeeeeeelezegeizleesezi bd,temiz,,1.0,0.7291666666666666,zbeeeeeelezegeizleesezi bd,1.0,0.7291666666666666
+K2_gurultulu/K2_gurultulu_18.wav,yarın arkadaşlarımla buluşacağım,aneeazezkaeizelelzizeiez,temiz,,1.0,0.84375,aneeazezkaeizelelzizeiez,1.0,0.84375
+K2_gurultulu/K2_gurultulu_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,elezeneizeeelaesehizizisk,temiz,,1.0,0.8333333333333334,elezeneizeeelaesehizizisk,1.0,0.8333333333333334
+K2_gurultulu/K2_gurultulu_20.wav,hafta sonu güzel vakit geçirmek istiyorum,sezkazaigizeasisgeiiimeiszeiziisii,temiz,,1.0,0.7073170731707317,sezkazaigizeasisgeiiimeiszeiziisii,1.0,0.7073170731707317
+K2_gurultulu/K2_gurultulu_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,ezeazaeazesee iezeasözegiiz,temiz,,1.0,0.813953488372093,ezeazaeazesee iezeasözegiiz,1.0,0.813953488372093
+K2_gurultulu/K2_gurultulu_01.wav,sabah kahvaltısında peynir ve zeytin yedim,siiieiiziiziziizsi,20dB,42,1.0,0.8571428571428571,siiieiiziiziziizsi,1.0,0.8571428571428571
+K2_gurultulu/K2_gurultulu_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,iiiiziliziziziziziiziiiizi,20dB,42,1.0,0.8695652173913043,iiiiziliziziziziziiziiiizi,1.0,0.8695652173913043
+K2_gurultulu/K2_gurultulu_03.wav,bugün hava tahmin edilenden daha soğuk,siiiieiezzlzizzizziiiz,20dB,42,1.0,0.8947368421052632,siiiieiezzlzizzizziiiz,1.0,0.8947368421052632
+K2_gurultulu/K2_gurultulu_04.wav,yeni açılan kafede güzel bir kahve içtik,siiiiiizzzzizziziizz,20dB,42,1.0,0.9,siiiiiizzzzizziziizz,1.0,0.9
+K2_gurultulu/K2_gurultulu_05.wav,bilim insanları yeni bir araştırma yayınladı,iiiiiiiiziii,20dB,42,1.0,0.8863636363636364,iiiiiiiiziii,1.0,0.8863636363636364
+K2_gurultulu/K2_gurultulu_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,siiizizizzizziziiii,20dB,42,1.0,0.9302325581395349,siiizizizzizziziiii,1.0,0.9302325581395349
+K2_gurultulu/K2_gurultulu_07.wav,akşam eve giderken markete uğrayacağım,sziiiizzsisizzizizizzzzzi,20dB,42,1.0,0.9736842105263158,sziiiizzsisizzizizizzzzzi,1.0,0.9736842105263158
+K2_gurultulu/K2_gurultulu_08.wav,fotoğraf çekmek için güzel bir manzara buldum,siiililiiiiieziizizii,20dB,42,1.0,0.8666666666666667,siiililiiiiieziizizii,1.0,0.8666666666666667
+K2_gurultulu/K2_gurultulu_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,siiiziiizizzzzizziziiiziiziiiziz,20dB,42,1.0,0.9375,siiiziiizizzzzizziziiiziiziiiziz,1.0,0.9375
+K2_gurultulu/K2_gurultulu_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,siiiizieiiziiizzzzizizizz,20dB,42,1.0,0.9245283018867925,siiiizieiiziiizzzzizizizz,1.0,0.9245283018867925
+K2_gurultulu/K2_gurultulu_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,iiiieiizliiiiizziiziizizzizzz,20dB,42,1.0,0.8775510204081632,iiiieiizliiiiizziiziizizzizzz,1.0,0.8775510204081632
+K2_gurultulu/K2_gurultulu_12.wav,bugün yapılacak işlerimi bir listeye yazdım,siiiiieziiizizzizsziizizi,20dB,42,1.0,0.8372093023255814,siiiiieziiizizzizsziizizi,1.0,0.8372093023255814
+K2_gurultulu/K2_gurultulu_13.wav,sabah güneş ışığı odamın içine doldu,siieiliiiiziiiziizizizz,20dB,42,1.0,0.8888888888888888,siieiliiiiziiiziizizizz,1.0,0.8888888888888888
+K2_gurultulu/K2_gurultulu_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,iiiieiiiieiisziiilesizziizi,20dB,42,1.0,0.8,iiiieiiiieiisziiilesizziizi,1.0,0.8
+K2_gurultulu/K2_gurultulu_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,siieiizeiileziiiiziiii,20dB,42,1.0,0.8070175438596491,siieiizeiileziiiiziiii,1.0,0.8070175438596491
+K2_gurultulu/K2_gurultulu_16.wav,bugün hava oldukça güzel,siiiiiizziziizi,20dB,42,1.0,0.9583333333333334,siiiiiizziziizi,1.0,0.9583333333333334
+K2_gurultulu/K2_gurultulu_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,siiiiieiiizizizizii,20dB,42,1.0,0.875,siiiiieiiizizizizii,1.0,0.875
+K2_gurultulu/K2_gurultulu_18.wav,yarın arkadaşlarımla buluşacağım,siiiiziiziizzizziizziz,20dB,42,1.0,1.0,siiiiziiziizzizziizziz,1.0,1.0
+K2_gurultulu/K2_gurultulu_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,siiiiieziizizizzlzziizi,20dB,42,1.0,0.9047619047619048,siiiiieziizizizzlzziizi,1.0,0.9047619047619048
+K2_gurultulu/K2_gurultulu_20.wav,hafta sonu güzel vakit geçirmek istiyorum,siiziiiaiziziiizsi,20dB,42,1.0,0.8292682926829268,siiziiiaiziziiizsi,1.0,0.8292682926829268
+K2_gurultulu/K2_gurultulu_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,iiieiiiiiiiizizzi,20dB,42,1.0,0.9302325581395349,iiieiiiiiiiizizzi,1.0,0.9302325581395349
+K2_gurultulu/K2_gurultulu_01.wav,sabah kahvaltısında peynir ve zeytin yedim,siiziiiiii,10dB,42,1.0,0.8809523809523809,siiziiiiii,1.0,0.8809523809523809
+K2_gurultulu/K2_gurultulu_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,hiisiiiizisiiiiiii,10dB,42,1.0,0.8695652173913043,hiisiiiizisiiiiiii,1.0,0.8695652173913043
+K2_gurultulu/K2_gurultulu_03.wav,bugün hava tahmin edilenden daha soğuk,sisiiaiiiizizaiaiz,10dB,42,1.0,0.868421052631579,sisiiaiiiizizaiaiz,1.0,0.868421052631579
+K2_gurultulu/K2_gurultulu_04.wav,yeni açılan kafede güzel bir kahve içtik,siziisiiziziizi,10dB,42,1.0,0.875,siziisiiziziizi,1.0,0.875
+K2_gurultulu/K2_gurultulu_05.wav,bilim insanları yeni bir araştırma yayınladı,hsiiiieiiiiiii,10dB,42,1.0,0.8863636363636364,hsiiiieiiiiiii,1.0,0.8863636363636364
+K2_gurultulu/K2_gurultulu_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,sisiiiiisiiz,10dB,42,1.0,0.9069767441860465,sisiiiiisiiz,1.0,0.9069767441860465
+K2_gurultulu/K2_gurultulu_07.wav,akşam eve giderken markete uğrayacağım,sziiiiıiiiiizi,10dB,42,1.0,0.9736842105263158,sziiiiıiiiiizi,1.0,0.9736842105263158
+K2_gurultulu/K2_gurultulu_08.wav,fotoğraf çekmek için güzel bir manzara buldum,siziiziiiizii,10dB,42,1.0,0.8888888888888888,siziiziiiizii,1.0,0.8888888888888888
+K2_gurultulu/K2_gurultulu_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,iiiiizzziiiiiiiz,10dB,42,1.0,0.9375,iiiiizzziiiiiiiz,1.0,0.9375
+K2_gurultulu/K2_gurultulu_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,sisiiiiiiiiiiiiiii,10dB,42,1.0,0.9245283018867925,sisiiiiiiiiiiiiiii,1.0,0.9245283018867925
+K2_gurultulu/K2_gurultulu_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,iiiiiiiiiiiiiziis,10dB,42,1.0,0.8979591836734694,iiiiiiiiiiiiiziis,1.0,0.8979591836734694
+K2_gurultulu/K2_gurultulu_12.wav,bugün yapılacak işlerimi bir listeye yazdım,szzsiiiiiieiiiiiiiii,10dB,42,1.0,0.8604651162790697,szzsiiiiiieiiiiiiiii,1.0,0.8604651162790697
+K2_gurultulu/K2_gurultulu_13.wav,sabah güneş ışığı odamın içine doldu,szieiiiiiizisiziiiliii,10dB,42,1.0,0.8888888888888888,szieiiiiiizisiziiiliii,1.0,0.8888888888888888
+K2_gurultulu/K2_gurultulu_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,hiiiiiiiiliiiiziiiiiiiiz,10dB,42,1.0,0.8545454545454545,hiiiiiiiiliiiiziiiiiiiiz,1.0,0.8545454545454545
+K2_gurultulu/K2_gurultulu_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,siiisiiziiiiiii,10dB,42,1.0,0.8596491228070176,siiisiiziiiiiii,1.0,0.8596491228070176
+K2_gurultulu/K2_gurultulu_16.wav,bugün hava oldukça güzel,siıiaiiiiz,10dB,42,1.0,0.9166666666666666,siıiaiiiiz,1.0,0.9166666666666666
+K2_gurultulu/K2_gurultulu_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,siiiiiiiisiiiiiii,10dB,42,1.0,0.875,siiiiiiiisiiiiiii,1.0,0.875
+K2_gurultulu/K2_gurultulu_18.wav,yarın arkadaşlarımla buluşacağım,hiisaiiiiii,10dB,42,1.0,0.96875,hiisaiiiiii,1.0,0.96875
+K2_gurultulu/K2_gurultulu_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,siziiiiiiiiiizi,10dB,42,1.0,0.9523809523809523,siziiiiiiiiiizi,1.0,0.9523809523809523
+K2_gurultulu/K2_gurultulu_20.wav,hafta sonu güzel vakit geçirmek istiyorum,siziiiaiizii,10dB,42,1.0,0.8292682926829268,siziiiaiizii,1.0,0.8292682926829268
+K2_gurultulu/K2_gurultulu_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,iiaiiiziiiiiii,10dB,42,1.0,0.9069767441860465,iiaiiiziiiiiii,1.0,0.9069767441860465
+K2_gurultulu/K2_gurultulu_01.wav,sabah kahvaltısında peynir ve zeytin yedim,sazaiiiiii,0dB,42,1.0,0.8571428571428571,sazaiiiiii,1.0,0.8571428571428571
+K2_gurultulu/K2_gurultulu_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,siaiiiii,0dB,42,1.0,0.8913043478260869,siaiiiii,1.0,0.8913043478260869
+K2_gurultulu/K2_gurultulu_03.wav,bugün hava tahmin edilenden daha soğuk,azaaıaa,0dB,42,1.0,0.868421052631579,azaaıaa,1.0,0.868421052631579
+K2_gurultulu/K2_gurultulu_04.wav,yeni açılan kafede güzel bir kahve içtik,szaaaaıi,0dB,42,1.0,0.875,szaaaaıi,1.0,0.875
+K2_gurultulu/K2_gurultulu_05.wav,bilim insanları yeni bir araştırma yayınladı,azıai,0dB,42,1.0,0.9318181818181818,azıai,1.0,0.9318181818181818
+K2_gurultulu/K2_gurultulu_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,saaıiii,0dB,42,1.0,0.8604651162790697,saaıiii,1.0,0.8604651162790697
+K2_gurultulu/K2_gurultulu_07.wav,akşam eve giderken markete uğrayacağım,iaaııaaaiaii,0dB,42,1.0,0.868421052631579,iaaııaaaiaii,1.0,0.868421052631579
+K2_gurultulu/K2_gurultulu_08.wav,fotoğraf çekmek için güzel bir manzara buldum,azaaai,0dB,42,1.0,0.8888888888888888,azaaai,1.0,0.8888888888888888
+K2_gurultulu/K2_gurultulu_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,aaaaıiii,0dB,42,1.0,0.9166666666666666,aaaaıiii,1.0,0.9166666666666666
+K2_gurultulu/K2_gurultulu_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,aiaaaaaaıii,0dB,42,1.0,0.9245283018867925,aiaaaaaaıii,1.0,0.9245283018867925
+K2_gurultulu/K2_gurultulu_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,aiaaaai,0dB,42,1.0,0.8571428571428571,aiaaaai,1.0,0.8571428571428571
+K2_gurultulu/K2_gurultulu_12.wav,bugün yapılacak işlerimi bir listeye yazdım,siii,0dB,42,1.0,0.9302325581395349,sizi,1.0,0.9534883720930233
+K2_gurultulu/K2_gurultulu_13.wav,sabah güneş ışığı odamın içine doldu,szaaıaii,0dB,42,1.0,0.8333333333333334,szaaıaii,1.0,0.8333333333333334
+K2_gurultulu/K2_gurultulu_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,siiiii,0dB,42,1.0,0.9090909090909091,siiiii,1.0,0.9090909090909091
+K2_gurultulu/K2_gurultulu_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,aaiaiiiii,0dB,42,1.0,0.8771929824561403,aaiaiiiii,1.0,0.8771929824561403
+K2_gurultulu/K2_gurultulu_16.wav,bugün hava oldukça güzel,aaaaaaa,0dB,42,1.0,0.875,aaaaaaa,1.0,0.875
+K2_gurultulu/K2_gurultulu_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,aaiiii,0dB,42,1.0,0.9166666666666666,aaiiii,1.0,0.9166666666666666
+K2_gurultulu/K2_gurultulu_18.wav,yarın arkadaşlarımla buluşacağım,azaaaaıii,0dB,42,1.0,0.8125,azaaaaıii,1.0,0.8125
+K2_gurultulu/K2_gurultulu_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,azaaıaı,0dB,42,1.0,0.8809523809523809,azaaıaı,1.0,0.8809523809523809
+K2_gurultulu/K2_gurultulu_20.wav,hafta sonu güzel vakit geçirmek istiyorum,aiaaıaıaiiii,0dB,42,1.0,0.8292682926829268,aiaaıaıaiiii,1.0,0.8292682926829268
+K2_gurultulu/K2_gurultulu_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,azaaaaaaıaıi,0dB,42,1.0,0.813953488372093,azaaaaaaıaıi,1.0,0.813953488372093

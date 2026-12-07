@@ -1,0 +1,85 @@
+﻿path,reference,hypothesis,condition,seed,wer,cer,hypothesis_lex,wer_lex,cer_lex
+K4_yapay_ses/K4_yapay_ses_01.wav,sabah kahvaltısında peynir ve zeytin yedim,saba kamalkısına keyinirmezeyitiyedim,temiz,,1.0,0.30952380952380953,sana kamalkısına keyinirmezeyitiyedim,1.0,0.3333333333333333
+K4_yapay_ses/K4_yapay_ses_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,şe yır dışna çıkmadanınce vahizi muzıladım,temiz,,1.0,0.2608695652173913,şe yer dışına çıkmadanınce sahibi muzıladım,1.0,0.2826086956521739
+K4_yapay_ses/K4_yapay_ses_03.wav,bugün hava tahmin edilenden daha soğuk,bogün habatahminedilenden dana zok,temiz,,1.0,0.21052631578947367,bugün habatahminedilenden daha çok,0.6666666666666666,0.15789473684210525
+K4_yapay_ses/K4_yapay_ses_04.wav,yeni açılan kafede güzel bir kahve içtik,yini a çıman kafeda güzel bikave iştik,temiz,,1.0,0.2,yeni a çıkan feda güzel ilave iştik,0.8571428571428571,0.275
+K4_yapay_ses/K4_yapay_ses_05.wav,bilim insanları yeni bir araştırma yayınladı,bilimin sanlara yiini bir araştırma yayımladın,temiz,,0.6666666666666666,0.1590909090909091,birinin onlara yiini bir araştırma yayımlanan,0.6666666666666666,0.2727272727272727
+K4_yapay_ses/K4_yapay_ses_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,parkadı şman bi giseyrında bir soru oluştu,temiz,,1.0,0.20930232558139536,parası aman bi giseyrında bir soru olmuştu,1.2,0.27906976744186046
+K4_yapay_ses/K4_yapay_ses_07.wav,akşam eve giderken markete uğrayacağım,hakşa veyle giderken bor getoğurayacam,temiz,,0.8,0.3684210526315789,hakka neyle giderken bir getoğurayacam,0.8,0.39473684210526316
+K4_yapay_ses/K4_yapay_ses_08.wav,fotoğraf çekmek için güzel bir manzara buldum,fotara çekmekiçin güzelgir mazarıa buldum,temiz,,0.8571428571428571,0.17777777777777778,fıkara çekmekiçin güzeldir pazarı buldum,0.8571428571428571,0.24444444444444444
+K4_yapay_ses/K4_yapay_ses_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,bozan küçük deiçi bikder bü sonular doğorurm,temiz,,1.0,0.2708333333333333,bazan küçük deiçi gider bü onlar doğorurm,1.0,0.3125
+K4_yapay_ses/K4_yapay_ses_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,ünü verstede farlı bölümlerden örancilele tanıştım,temiz,,0.8,0.1320754716981132,ünü verstede farklı bölgelerden örancilele tanıştı,1.0,0.16981132075471697
+K4_yapay_ses/K4_yapay_ses_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,gece a yeni bir  yüzükali tan mey karar verdim,temiz,,0.5555555555555556,0.2653061224489796,gece a yeni bir yüzükali tam şey karar verdim,0.5555555555555556,0.2857142857142857
+K4_yapay_ses/K4_yapay_ses_12.wav,bugün yapılacak işlerimi bir listeye yazdım,bu gü yapulca giçleri bil isteye yaldım,temiz,,1.1666666666666667,0.27906976744186046,bu gü yapulca içeri bir isteyen yardım,1.0,0.27906976744186046
+K4_yapay_ses/K4_yapay_ses_13.wav,sabah güneş ışığı odamın içine doldu,saba güneşüşi olumu uçnı doldu,temiz,,0.8333333333333334,0.3611111111111111,sana güneşüşi oğlumu uçnı doldu,0.8333333333333334,0.4166666666666667
+K4_yapay_ses/K4_yapay_ses_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,yini bidene yapmak için gerik kimanzemeleri topladık,temiz,,0.625,0.16363636363636364,yeni birine yapmak için geri kimanzemeleri topladı,0.625,0.18181818181818182
+K4_yapay_ses/K4_yapay_ses_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,gelecek tekendi yazılı kcılermi ge iştime istiyorum,temiz,,1.0,0.21052631578947367,gelecek tükendi yazılı kcılermi ge işime istiyorum,1.0,0.24561403508771928
+K4_yapay_ses/K4_yapay_ses_16.wav,bugün hava oldukça güzel,bugün haba olduk ça güzer,temiz,,1.0,0.125,bugün hala olduk ça güzel,0.75,0.08333333333333333
+K4_yapay_ses/K4_yapay_ses_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,bu günkendime yenihederter belillemek istiyorum,temiz,,0.8333333333333334,0.125,bu günkendime yenihederter belirlemek istiyorum,0.6666666666666666,0.10416666666666667
+K4_yapay_ses/K4_yapay_ses_18.wav,yarın arkadaşlarımla buluşacağım,yarılar kılaştlırını buuşcam,temiz,,1.0,0.4375,yardılar kılaştlırını buuşcam,1.0,0.46875
+K4_yapay_ses/K4_yapay_ses_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,şonda yini bir şiyörenmeye çalışıyorum,temiz,,0.7142857142857143,0.16666666666666666,şonda yeni bir şiyörenmeye çalışıyoruz,0.7142857142857143,0.16666666666666666
+K4_yapay_ses/K4_yapay_ses_20.wav,hafta sonu güzel vakit geçirmek istiyorum,hata sona güzen vakk giçirmek istiyorum,temiz,,0.8333333333333334,0.14634146341463414,hata sona güzel vaka geçirmek istiyorum,0.5,0.0975609756097561
+K4_yapay_ses/K4_yapay_ses_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,gücemalıhastayaz söfara ça bucak güvendi,temiz,,0.8333333333333334,0.3023255813953488,gücemalıhastayaz sigara ça bucak güvende,1.0,0.3488372093023256
+K4_yapay_ses/K4_yapay_ses_01.wav,sabah kahvaltısında peynir ve zeytin yedim,sabazkama sunla üyülir vüzeyityidi,20dB,42,1.0,0.47619047619047616,sabazkama sunla üyeli vüzeyityidi,1.0,0.5
+K4_yapay_ses/K4_yapay_ses_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,seyi ışna çıkmadanıyce vayizi onuzınızı,20dB,42,1.0,0.41304347826086957,seni ışna çıkmadanıyce vadisi onuzınızı,1.0,0.43478260869565216
+K4_yapay_ses/K4_yapay_ses_03.wav,bugün hava tahmin edilenden daha soğuk,su hiz ama fazini zilenlen dahasuz,20dB,42,1.0,0.47368421052631576,su hiç ama halini zilenlen dahasuz,1.0,0.47368421052631576
+K4_yapay_ses/K4_yapay_ses_04.wav,yeni açılan kafede güzel bir kahve içtik,yini açıma kafele güzellikağıveyiştif,20dB,42,1.0,0.325,yeni açım acele güzellikağıveyiştif,0.8571428571428571,0.375
+K4_yapay_ses/K4_yapay_ses_05.wav,bilim insanları yeni bir araştırma yayınladı,sini min sanlarağyini vbir araştırmayayımaf,20dB,42,1.0,0.3181818181818182,seni mi sanlarağyini bir araştırmayayımaf,0.8333333333333334,0.3181818181818182
+K4_yapay_ses/K4_yapay_ses_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,arkadı şmabiy yiseyrıla büsoru omuştu,20dB,42,1.0,0.4186046511627907,arkanı şmabiy yiseyrıla soru olmuştu,1.0,0.46511627906976744
+K4_yapay_ses/K4_yapay_ses_07.wav,akşam eve giderken markete uğrayacağım,sakşa veyle gi derke fvorketuurayacız,20dB,42,1.0,0.42105263157894735,sakla neyle gi derken fvorketuurayacız,1.0,0.42105263157894735
+K4_yapay_ses/K4_yapay_ses_08.wav,fotoğraf çekmek için güzel bir manzara buldum,fozıra çefmekhiki güzellirmazırı ızdı,20dB,42,1.0,0.4222222222222222,hazıra çefmekhiki güzellirmazırı kızdı,1.0,0.4666666666666667
+K4_yapay_ses/K4_yapay_ses_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,sozzan kütüf hehisi ife üyü sunla zoruz,20dB,42,1.1666666666666667,0.5,lozan kütüf hepsi ile üçü sunla zoruz,1.1666666666666667,0.5
+K4_yapay_ses/K4_yapay_ses_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,ünüvetide faslılırünlerzenöğranzilele fanıştız,20dB,42,1.0,0.3584905660377358,ünüvetide faslılırünlerzenöğranzilele danıştım,1.0,0.33962264150943394
+K4_yapay_ses/K4_yapay_ses_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,zyece ayini bin zükalizalme karaveziz,20dB,42,1.0,0.46938775510204084,zyece ayini bin zükalizalme karaveziz,1.0,0.46938775510204084
+K4_yapay_ses/K4_yapay_ses_12.wav,bugün yapılacak işlerimi bir listeye yazdım,su ün yafuzza üçlerir gün üsteyayazı,20dB,42,1.0,0.4883720930232558,su ün yafuzza üçlerir gün üsteyayazı,1.0,0.4883720930232558
+K4_yapay_ses/K4_yapay_ses_13.wav,sabah güneş ışığı odamın içine doldu,sabaz güneşüşü olu mu uçmü zoldu,20dB,42,1.0,0.4444444444444444,sabah güneşüşü onu mu uçmü oldu,0.8333333333333334,0.4166666666666667
+K4_yapay_ses/K4_yapay_ses_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,sini güzlene yafmahiçi gerikyimazlemileri tofudıf,20dB,42,1.0,0.4,seni güzele yafmahiçi gerikyimazlemileri tofudıf,1.0,0.4
+K4_yapay_ses/K4_yapay_ses_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,sgelecek ekenli yazılı fözülerme gendiçtimekistiyoru,20dB,42,1.0,0.3157894736842105,gelecek kendi yazılı fözülerme gendiçtimekistiyoru,0.8333333333333334,0.2807017543859649
+K4_yapay_ses/K4_yapay_ses_16.wav,bugün hava oldukça güzel,sbuhün hama olduf çegüzü,20dB,42,1.0,0.375,bugün ama oldu çegüzü,0.75,0.2916666666666667
+K4_yapay_ses/K4_yapay_ses_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,su güz kendimeyini hideflervililemeksüyru,20dB,42,1.0,0.3333333333333333,su gün kendilerini hideflervililemeksüyru,1.0,0.3541666666666667
+K4_yapay_ses/K4_yapay_ses_18.wav,yarın arkadaşlarımla buluşacağım,syarılarkılatırılı onşyu,20dB,42,1.0,0.625,syarılarkılatırılı onşyu,1.0,0.625
+K4_yapay_ses/K4_yapay_ses_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,sozza yini büsi yorun eçısurz,20dB,42,1.0,0.6666666666666666,sozza yeni büsi sorun eçısurz,0.8571428571428571,0.6428571428571429
+K4_yapay_ses/K4_yapay_ses_20.wav,hafta sonu güzel vakit geçirmek istiyorum,fafasonu güzenlat hiçinmekstüru,20dB,42,1.0,0.4146341463414634,fafasonu güzenlat hiçinmekstüru,1.0,0.4146341463414634
+K4_yapay_ses/K4_yapay_ses_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,izamanıhastıya sufarıça buzuz günüzi,20dB,42,1.0,0.5116279069767442,izamanıhastıya sufarıça buzul günü,1.0,0.5116279069767442
+K4_yapay_ses/K4_yapay_ses_01.wav,sabah kahvaltısında peynir ve zeytin yedim,saukahaını üzizizeinizz,10dB,42,1.0,0.6666666666666666,saukahaını üzizizeinizz,1.0,0.6666666666666666
+K4_yapay_ses/K4_yapay_ses_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,sün zıslaçkazı ızıhozzıozunızz,10dB,42,1.0,0.782608695652174,sen zıslaçkazı ızıhozzıozunızz,1.0,0.7608695652173914
+K4_yapay_ses/K4_yapay_ses_03.wav,bugün hava tahmin edilenden daha soğuk,ksuhi alasaznizlizelahıs,10dB,42,1.0,0.7368421052631579,ksuhi alasaznizlizelahıs,1.0,0.7368421052631579
+K4_yapay_ses/K4_yapay_ses_04.wav,yeni açılan kafede güzel bir kahve içtik,zyi zasıla kısızizi zezha ız,10dB,42,1.0,0.725,iyi nasıl kısızizi zezha ız,1.0,0.75
+K4_yapay_ses/K4_yapay_ses_05.wav,bilim insanları yeni bir araştırma yayınladı,sizin salırıini zi alıslınzz,10dB,42,1.0,0.6136363636363636,sizin salırıini zi alıslınzz,1.0,0.6136363636363636
+K4_yapay_ses/K4_yapay_ses_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,taını salühiselızı sızaız,10dB,42,1.0,0.7906976744186046,tanı salühiselızı sızaız,1.0,0.813953488372093
+K4_yapay_ses/K4_yapay_ses_07.wav,akşam eve giderken markete uğrayacağım,sasi uzizizese fasisınızz,10dB,42,1.0,0.8421052631578947,sesi uzizizese fasisınızz,1.0,0.8421052631578947
+K4_yapay_ses/K4_yapay_ses_08.wav,fotoğraf çekmek için güzel bir manzara buldum,fozna sinesizizezivazınızı,10dB,42,1.0,0.7333333333333333,fozna sinesizizezivazınızı,1.0,0.7333333333333333
+K4_yapay_ses/K4_yapay_ses_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,sazasi is e y susızı,10dB,42,1.0,0.7916666666666666,sazasi is e y susuz,1.0,0.7708333333333334
+K4_yapay_ses/K4_yapay_ses_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,invas izı fasızzı azınrızlenızı,10dB,42,1.0,0.7358490566037735,invas azı fasızzı azınrızlenızı,1.0,0.7358490566037735
+K4_yapay_ses/K4_yapay_ses_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,zgizanıyini zi z laniz alezınızız,10dB,42,1.0,0.7346938775510204,zgizanıyini zi z laniz alezınızız,1.0,0.7346938775510204
+K4_yapay_ses/K4_yapay_ses_12.wav,bugün yapılacak işlerimi bir listeye yazdım,zi yafızız lizü ini dinız,10dB,42,1.0,0.7209302325581395,zi yalnızız lizü iki dinız,1.0,0.7441860465116279
+K4_yapay_ses/K4_yapay_ses_13.wav,sabah güneş ışığı odamın içine doldu,sofo insusi onunsızız,10dB,42,1.0,0.8055555555555556,sofo hususi onunsızız,1.0,0.8333333333333334
+K4_yapay_ses/K4_yapay_ses_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,gini i zeniz yafasi yini zihozizzi fasız,10dB,42,1.0,0.6545454545454545,gibi i deniz yarası yeni zihozizzi fasız,1.0,0.6545454545454545
+K4_yapay_ses/K4_yapay_ses_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,ginizhese sezızını szniızisinıiz,10dB,42,1.0,0.7894736842105263,ginizhese sezızını szniızisinıiz,1.0,0.7894736842105263
+K4_yapay_ses/K4_yapay_ses_16.wav,bugün hava oldukça güzel,hhi hahağıl sızi,10dB,42,1.0,0.7083333333333334,hhi hahağıl sizi,1.0,0.7083333333333334
+K4_yapay_ses/K4_yapay_ses_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,si i seznı inihilisezizilniiz,10dB,42,1.0,0.7708333333333334,si i seznı inihilisezizilniiz,1.0,0.7708333333333334
+K4_yapay_ses/K4_yapay_ses_18.wav,yarın arkadaşlarımla buluşacağım,syarlakınısılızıı,10dB,42,1.0,0.78125,syarlakınısılızıı,1.0,0.78125
+K4_yapay_ses/K4_yapay_ses_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,isızazinzsü zuzsıı,10dB,42,1.0,0.8809523809523809,isızazinzsü zuzsıı,1.0,0.8809523809523809
+K4_yapay_ses/K4_yapay_ses_20.wav,hafta sonu güzel vakit geçirmek istiyorum,fası sonu izelı sisiliız,10dB,42,0.8333333333333334,0.6585365853658537,ası sonu izelı sisiliız,0.8333333333333334,0.6585365853658537
+K4_yapay_ses/K4_yapay_ses_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,sizamızıhasıı sısırısızuzü iziz,10dB,42,1.0,0.7209302325581395,sizamızıhasıı sısırısızuzü izin,1.0,0.6976744186046512
+K4_yapay_ses/K4_yapay_ses_01.wav,sabah kahvaltısında peynir ve zeytin yedim,sahı hazas sznızıız,0dB,42,1.0,0.7857142857142857,sarı hazas sznızıız,1.0,0.7857142857142857
+K4_yapay_ses/K4_yapay_ses_02.wav,şehir dışına çıkmadan önce valizimi hazırladım,sezi zisiuzınzzıhızızzz,0dB,42,1.0,0.8043478260869565,seni zisiuzınzzıhızızzz,1.0,0.8043478260869565
+K4_yapay_ses/K4_yapay_ses_03.wav,bugün hava tahmin edilenden daha soğuk,kısızi ası ızı nızıız,0dB,42,1.0,0.8947368421052632,kısıma ası kızı nızıız,1.0,0.868421052631579
+K4_yapay_ses/K4_yapay_ses_04.wav,yeni açılan kafede güzel bir kahve içtik,syüze sna sısizizzesazz,0dB,42,1.0,0.85,yüze sana sısizizzesazz,1.0,0.8
+K4_yapay_ses/K4_yapay_ses_05.wav,bilim insanları yeni bir araştırma yayınladı,sininsızızıızı zanıszız,0dB,42,1.0,0.7954545454545454,sininsızızıızı zanıszız,1.0,0.7954545454545454
+K4_yapay_ses/K4_yapay_ses_06.wav,arkadaşımın bilgisayarında bir sorun oluştu,asınıszızsılııız,0dB,42,1.0,0.8372093023255814,asınıszızsılııız,1.0,0.8372093023255814
+K4_yapay_ses/K4_yapay_ses_07.wav,akşam eve giderken markete uğrayacağım,asi nı iz zesi asıızz,0dB,42,1.0,0.7894736842105263,ali nı iz sesi asıızz,1.0,0.7894736842105263
+K4_yapay_ses/K4_yapay_ses_08.wav,fotoğraf çekmek için güzel bir manzara buldum,sıszasısizsizzezi hazınızz,0dB,42,1.0,0.8222222222222222,sıszasısizsizzezi hazırız,1.0,0.8
+K4_yapay_ses/K4_yapay_ses_09.wav,bazen küçük değişiklikler büyük sonuçlar doğurur,sazızssizsı sızzızız,0dB,42,1.0,0.8958333333333334,sazızssizsı sızzızız,1.0,0.8958333333333334
+K4_yapay_ses/K4_yapay_ses_10.wav,üniversitede farklı bölümlerden öğrencilerle tanıştım,sinnı sizi hasızızazızızızızız,0dB,42,1.0,0.8679245283018868,sinnı sizi hasızızazızızızızız,1.0,0.8679245283018868
+K4_yapay_ses/K4_yapay_ses_11.wav,geçen ay yeni bir müzik aleti almaya karar verdim,tizinı syünzinz zan zazı sınızız,0dB,42,1.0,0.8163265306122449,sizin syünzinz can bazı sınıfın,1.0,0.7959183673469388
+K4_yapay_ses/K4_yapay_ses_12.wav,bugün yapılacak işlerimi bir listeye yazdım,iizüyisizizsizzzyz,0dB,42,1.0,0.813953488372093,iizüyisizizsizzzyz,1.0,0.813953488372093
+K4_yapay_ses/K4_yapay_ses_13.wav,sabah güneş ışığı odamın içine doldu,saza snzs zızısızız,0dB,42,1.0,0.75,sana snzs zızısızız,1.0,0.75
+K4_yapay_ses/K4_yapay_ses_14.wav,yeni bir deney yapmak için gerekli malzemeleri topladık,züz in yasıızsazzziıiz,0dB,42,1.0,0.8363636363636363,yüz in yasıızsazzziıiz,1.0,0.8181818181818182
+K4_yapay_ses/K4_yapay_ses_15.wav,gelecekte kendi yazılım projelerimi geliştirmek istiyorum,in hisisizsüznı sızlııziz,0dB,42,1.0,0.8947368421052632,in hisisizsüznı sızlııziz,1.0,0.8947368421052632
+K4_yapay_ses/K4_yapay_ses_16.wav,bugün hava oldukça güzel,tızı hhaızız,0dB,42,1.0,0.8333333333333334,kızı hhaızız,1.0,0.8333333333333334
+K4_yapay_ses/K4_yapay_ses_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,sı i  sezıyinzziseziz,0dB,42,1.0,0.8541666666666666,sı i sezıyinzziseziz,1.0,0.8541666666666666
+K4_yapay_ses/K4_yapay_ses_18.wav,yarın arkadaşlarımla buluşacağım,sizazza szı ınzı,0dB,42,1.0,0.84375,sizazza azı ınzı,1.0,0.8125
+K4_yapay_ses/K4_yapay_ses_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,ktszozazzszızızsız,0dB,42,1.0,0.9285714285714286,ktszozazzszızızsız,1.0,0.9285714285714286
+K4_yapay_ses/K4_yapay_ses_20.wav,hafta sonu güzel vakit geçirmek istiyorum,tsası sınızzızıisz,0dB,42,1.0,0.8536585365853658,tsası sınızzızıisz,1.0,0.8536585365853658
+K4_yapay_ses/K4_yapay_ses_21.wav,pijamalı hasta yağız şoföre çabucak güvendi,sizenızıhısızıısızzısiziz,0dB,42,1.0,0.8604651162790697,sizenızıhısızıısızzısiziz,1.0,0.8604651162790697

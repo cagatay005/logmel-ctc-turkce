@@ -1,0 +1,201 @@
+﻿path,reference,hypothesis,condition,seed,wer,cer,hypothesis_lex,wer_lex,cer_lex
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,dibabbusefe,temiz,,1.0,0.875,dibabbusefe,1.0,0.875
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,ueteibedeedesabededemess,temiz,,1.0,0.7083333333333334,ueteibedeedesabededemess,1.0,0.7083333333333334
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,ialı fatıb aslelimabuluseze,temiz,,1.0,0.65625,malı fatıb aslelimabuluseze,1.0,0.65625
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,sndiveliseyememesslim,temiz,,1.0,0.7142857142857143,sndiveliseyememesslim,1.0,0.7142857142857143
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,basbuızlalbatikbisemssı,temiz,,1.0,0.7560975609756098,basbuızlalbatikbisemssı,1.0,0.7560975609756098
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,itle yapmababıliisin babesiarmsiebesms,temiz,,1.0,0.7419354838709677,ile yapmababıliisin babesiarmsiebesms,1.0,0.7419354838709677
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,fsvadantraamssra da ar oğmum,temiz,,1.0,0.8076923076923077,fsvadantraamssra da ar oğlum,1.0,0.7884615384615384
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,sizikbedesedensipatılaslılıbisalda olamat,temiz,,1.0,0.6551724137931034,sizikbedesedensipatılaslılıbisalda olamaz,1.0,0.6724137931034483
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,bisibasalı ı kfailibabi,temiz,,1.0,0.7555555555555555,bisibasalı ı kfailibabi,1.0,0.7555555555555555
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,so abamardı baafalıktıputumusi,temiz,,1.0,0.5625,so alamadı baafalıktıputumusi,1.0,0.5833333333333334
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,sgesedibuuabaa dmuubimi iesest,temiz,,1.0,0.7407407407407407,sgesedibuuabaa dmuubimi iesest,1.0,0.7407407407407407
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,ssimu afau abuatiselalsikisimetasmdm,temiz,,1.0,0.7543859649122807,ssimu afau abuatiselalsikisimetasmdm,1.0,0.7543859649122807
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,psisanba fatmıbisinsedirisayibi musu badesattitı,temiz,,1.0,0.6666666666666666,psisanba fatmıbisinsedirisayibi musun badesattitı,1.0,0.6842105263157895
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,pasalrbrasibielememesii,temiz,,1.0,0.7169811320754716,pasalrbrasibielememesii,1.0,0.7169811320754716
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,ssbu bin atmandilifeitmesesiii samymada,temiz,,1.0,0.7307692307692307,ssbu bin atmandilifeitmesesiii samymada,1.0,0.7307692307692307
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,yibidiümesfsisemetifarfasmidm,temiz,,1.0,0.723404255319149,yibidiümesfsisemetifarfasmidm,1.0,0.723404255319149
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,siibidimisibdistfasrım,temiz,,1.0,0.8333333333333334,siibidimisibdistfasrım,1.0,0.8333333333333334
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,sililismadelisiidi delelitlilesib,temiz,,1.0,0.7454545454545455,sililismadelisiidi delelitlilesib,1.0,0.7454545454545455
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,sabayadı mıbitsise olaratsıla omumabatıyırı,temiz,,1.0,0.5,sabayadı mıbitsise olaratsıla omumabatıyırı,1.0,0.5
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,sbazasseselerbibidiiebüzedmesdimima,temiz,,1.0,0.72,sbazasseselerbibidiiebüzedmesdimima,1.0,0.72
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,s,20dB,42,1.0,1.0,s,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,seiii,20dB,42,1.0,0.9166666666666666,seiii,1.0,0.9166666666666666
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,e,20dB,42,1.0,1.0,e,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,ssi,20dB,42,1.0,0.9761904761904762,sesi,1.0,0.9523809523809523
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,ıss,20dB,42,1.0,0.9512195121951219,ısı,1.0,0.975609756097561
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,i,20dB,42,1.0,0.9838709677419355,i,1.0,0.9838709677419355
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,zs,20dB,42,1.0,0.9807692307692307,zs,1.0,0.9807692307692307
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,siiesisis,20dB,42,1.0,0.9310344827586207,siiesisis,1.0,0.9310344827586207
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,s,20dB,42,1.0,1.0,s,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,s,20dB,42,1.0,0.9791666666666666,s,1.0,0.9791666666666666
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,ise,20dB,42,1.0,0.9629629629629629,ise,1.0,0.9629629629629629
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,lisis,20dB,42,1.0,0.9473684210526315,lisis,1.0,0.9473684210526315
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,izs,20dB,42,1.0,0.9649122807017544,iz,1.0,0.9824561403508771
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,ss,20dB,42,1.0,0.9811320754716981,ss,1.0,0.9811320754716981
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,ii,20dB,42,1.0,0.9615384615384616,ii,1.0,0.9615384615384616
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,f,20dB,42,1.0,0.9787234042553191,f,1.0,0.9787234042553191
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,iiii,20dB,42,1.0,0.9166666666666666,iiii,1.0,0.9166666666666666
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,siii,20dB,42,1.0,0.9454545454545454,sizi,1.0,0.9636363636363636
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,sls,20dB,42,1.0,0.9615384615384616,ses,1.0,0.9615384615384616
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,sisi,20dB,42,1.0,0.96,sizi,1.0,0.94
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,s,20dB,43,1.0,1.0,s,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,zii,20dB,43,1.0,0.9583333333333334,zii,1.0,0.9583333333333334
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,i,20dB,43,1.0,1.0,i,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,si,20dB,43,1.0,0.9761904761904762,si,1.0,0.9761904761904762
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,ıssi,20dB,43,1.0,0.926829268292683,ıssi,1.0,0.926829268292683
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,ss,20dB,43,1.0,1.0,ss,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,zs,20dB,43,1.0,0.9807692307692307,zs,1.0,0.9807692307692307
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,siieisisi,20dB,43,1.0,0.9310344827586207,siieisisi,1.0,0.9310344827586207
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,s,20dB,43,1.0,1.0,s,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,sff,20dB,43,1.0,0.9583333333333334,saf,1.0,0.9375
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,ise,20dB,43,1.0,0.9629629629629629,ise,1.0,0.9629629629629629
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,lisis,20dB,43,1.0,0.9473684210526315,lisis,1.0,0.9473684210526315
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,izis,20dB,43,1.0,0.9473684210526315,izin,1.0,0.9473684210526315
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,sei,20dB,43,1.0,0.9433962264150944,sen,1.0,0.9622641509433962
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,isi,20dB,43,1.0,0.9615384615384616,iki,1.0,0.9423076923076923
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,ifs,20dB,43,1.0,0.9574468085106383,ifs,1.0,0.9574468085106383
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,iiii,20dB,43,1.0,0.9166666666666666,iiii,1.0,0.9166666666666666
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,iieii,20dB,43,1.0,0.9090909090909091,iieii,1.0,0.9090909090909091
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,ss,20dB,43,1.0,0.9807692307692307,ss,1.0,0.9807692307692307
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,sisi,20dB,43,1.0,0.96,sizi,1.0,0.94
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,,20dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,iii,20dB,44,1.0,0.9375,iki,1.0,0.9375
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,e,20dB,44,1.0,1.0,e,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,ssi,20dB,44,1.0,0.9761904761904762,sesi,1.0,0.9523809523809523
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,ıssi,20dB,44,1.0,0.926829268292683,ıssi,1.0,0.926829268292683
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,,20dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,s,20dB,44,1.0,1.0,s,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,siieisisis,20dB,44,1.0,0.9310344827586207,siieisisis,1.0,0.9310344827586207
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,sss,20dB,44,1.0,1.0,ses,1.0,0.9777777777777777
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,sf,20dB,44,1.0,0.9583333333333334,sf,1.0,0.9583333333333334
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,ise,20dB,44,1.0,0.9629629629629629,ise,1.0,0.9629629629629629
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,lisisi,20dB,44,1.0,0.9298245614035088,ikisi,1.0,0.9298245614035088
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,izs,20dB,44,1.0,0.9649122807017544,iz,1.0,0.9824561403508771
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,si,20dB,44,1.0,0.9622641509433962,si,1.0,0.9622641509433962
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,,20dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,sss,20dB,44,1.0,1.0,ses,1.0,0.9787234042553191
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,iiisii,20dB,44,1.0,0.9166666666666666,ikisi,1.0,0.9166666666666666
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,ieii,20dB,44,1.0,0.9272727272727272,ieii,1.0,0.9272727272727272
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,sls,20dB,44,1.0,0.9615384615384616,ses,1.0,0.9615384615384616
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,sisi,20dB,44,1.0,0.96,sizi,1.0,0.94
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,s,10dB,42,1.0,0.9791666666666666,s,1.0,0.9791666666666666
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,i,10dB,42,1.0,0.9827586206896551,i,1.0,0.9827586206896551
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,z,10dB,42,1.0,0.9814814814814815,z,1.0,0.9814814814814815
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,,10dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,s,10dB,42,1.0,0.9807692307692307,s,1.0,0.9807692307692307
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,s,10dB,42,1.0,1.0,s,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,s,10dB,43,1.0,1.0,s,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,z,10dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,izs,10dB,43,1.0,0.9814814814814815,iz,1.0,0.9814814814814815
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,z,10dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,,10dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,s,10dB,43,1.0,1.0,s,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,z,10dB,44,1.0,0.9814814814814815,z,1.0,0.9814814814814815
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,,10dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,s,10dB,44,1.0,1.0,s,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,z,0dB,42,1.0,0.9583333333333334,z,1.0,0.9583333333333334
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,,0dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,z,0dB,42,1.0,0.9807692307692307,z,1.0,0.9807692307692307
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,ez,0dB,42,1.0,0.9827586206896551,ez,1.0,0.9827586206896551
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,z,0dB,42,1.0,0.9791666666666666,z,1.0,0.9791666666666666
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,z,0dB,42,1.0,0.9814814814814815,z,1.0,0.9814814814814815
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,z,0dB,42,1.0,0.9811320754716981,z,1.0,0.9811320754716981
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,,0dB,42,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,z,0dB,42,1.0,0.9787234042553191,z,1.0,0.9787234042553191
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,z,0dB,42,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,z,0dB,42,1.0,0.98,z,1.0,0.98
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,,0dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,,0dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,,0dB,43,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,z,0dB,43,1.0,0.9807692307692307,z,1.0,0.9807692307692307
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,z,0dB,43,1.0,0.9791666666666666,z,1.0,0.9791666666666666
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,z,0dB,43,1.0,0.9814814814814815,z,1.0,0.9814814814814815
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,z,0dB,43,1.0,0.9811320754716981,z,1.0,0.9811320754716981
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,z,0dB,43,1.0,0.9807692307692307,z,1.0,0.9807692307692307
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,z,0dB,43,1.0,0.9787234042553191,z,1.0,0.9787234042553191
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,z,0dB,43,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,z,0dB,43,1.0,0.98,z,1.0,0.98
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_16.wav,bugün hava oldukça güzel,z,0dB,44,1.0,0.9583333333333334,z,1.0,0.9583333333333334
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_17.wav,bugün kendime yeni hedefler belirlemek istiyorum,z,0dB,44,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_18.wav,yarın arkadaşlarımla buluşacağım,z,0dB,44,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_19.wav,şu anda yeni bir şey öğrenmeye çalışıyorum,z,0dB,44,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_20.wav,hafta sonu güzel vakit geçirmek istiyorum,,0dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_22.wav,bir plan yapmadan önce bütün ayrıntıları düşünmemeye çalışırım,z,0dB,44,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_23.wav,bazen karar vermek düşündüğümden daha zor olabiliyor,z,0dB,44,1.0,0.9807692307692307,z,1.0,0.9807692307692307
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_24.wav,çocukken en sevdiğim şey arkadaşlarımla dışarıda oynamaktı,z,0dB,44,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_25.wav,bir şey başardığımda kendimle gurur duyuyorum,,0dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_26.wav,son zamanlarda daha fazla kitap okumak istiyorum,z,0dB,44,1.0,0.9791666666666666,z,1.0,0.9791666666666666
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_27.wav,geçen gün uzun zamandır görmediğim biriyle karşılaştım,z,0dB,44,1.0,0.9814814814814815,z,1.0,0.9814814814814815
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_28.wav,yağmurlu havalarda dışarıda vakit geçirmek hoşuma gidiyor,z,0dB,44,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_29.wav,insanların farklı düşüncelere sahip olması bence çok kötü,,0dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_30.wav,akşamları biraz müzik dinleyerek dinlenmeyi seviyorum,z,0dB,44,1.0,0.9811320754716981,z,1.0,0.9811320754716981
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_31.wav,bugün yapmam gereken birkaç işi henüz tamamlayamadım,,0dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_32.wav,yeni bir mekan keşfetmek her zaman hoşuma gider,z,0dB,44,1.0,0.9787234042553191,z,1.0,0.9787234042553191
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_33.wav,gelecekte görmek istediğim birçok farklı yer var,z,0dB,44,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_34.wav,bir yere yetişmem gerektiğinde genellikle geç kalıyorum,,0dB,44,1.0,1.0,,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_35.wav,sabah uyandığımda ilk iş olarak telefonuma bakıyorum,z,0dB,44,1.0,1.0,z,1.0,1.0
+K3_ikinci_konusmaci/K3_ikinci_konusmaci_36.wav,bazen küçük şeyler bile günümü güzelleştirebiliyor,,0dB,44,1.0,1.0,,1.0,1.0
