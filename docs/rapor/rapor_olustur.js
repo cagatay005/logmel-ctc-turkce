@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, AlignmentType, HeadingLevel,
-  Footer, PageNumber, LineRuleType, ExternalHyperlink, WidthType, BorderStyle, ShadingType, PageBreak, TabStopType, LevelFormat, VerticalAlign,
+  Footer, PageNumber, LineRuleType, ExternalHyperlink, WidthType, BorderStyle, ShadingType, PageBreak, TabStopType, LevelFormat, VerticalAlign, Bookmark, InternalHyperlink,
 } = require('docx');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -34,9 +34,10 @@ function runs(text, base = {}) {
 }
 const P = (text, o = {}) => new Paragraph({ children: runs(text, o.run), alignment: o.align ?? AlignmentType.JUSTIFIED,
   spacing: { after: o.after ?? 100, line: 240, lineRule: LineRuleType.AUTO }, indent: o.indent, keepNext: o.keepNext });
+const anchor = (text) => `bolum_${TOC.findIndex(([, t]) => t === text) + 1}`;   // içindekilerden tıklanınca gidilecek yer imi
 const H = (level, text) => new Paragraph({
   heading: [HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.HEADING_3][level - 1],
-  children: [new TextRun({ text, font: FONT, bold: true, size: 24 })], keepNext: true,
+  children: [new Bookmark({ id: anchor(text), children: [new TextRun({ text, font: FONT, bold: true, size: 24 })] })], keepNext: true,
   spacing: { before: level === 1 ? 200 : 140, after: 80, line: 240, lineRule: LineRuleType.AUTO } });
 const B = (items) => items.map((t) => new Paragraph({ children: runs(t), numbering: { reference: 'madde', level: 0 },
   alignment: AlignmentType.JUSTIFIED, spacing: { after: 40, line: 240, lineRule: LineRuleType.AUTO } }));
@@ -108,7 +109,8 @@ const toc = [
   ...TOC.map(([lvl, t]) => new Paragraph({
     indent: { left: (lvl - 1) * 440 }, spacing: { after: 80, line: 240, lineRule: LineRuleType.AUTO },
     tabStops: [{ type: TabStopType.RIGHT, position: W, leader: 'dot' }],
-    children: [new TextRun({ text: t, font: FONT, size: 24, bold: lvl === 1 }), new TextRun({ text: `\t${pages[t] ?? '…'}`, font: FONT, size: 24 })] })),
+    children: [new InternalHyperlink({ anchor: anchor(t), children: [
+      new TextRun({ text: t, font: FONT, size: 24, bold: lvl === 1 }), new TextRun({ text: `\t${pages[t] ?? '…'}`, font: FONT, size: 24 })] })] })),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
@@ -130,6 +132,8 @@ const body = [
     ['wav2vec 2.0 / Whisper [8], [9]', 'Ham ses', 'Yok', 'Çok yüksek (ön eğitim)', 'Hayır'],
   ], { left: [1] }),
   P('Seçilen yöntem; (i) log-Mel spektrumunu doğrudan girdi aldığı için sinyal işleme adımlarının açıkça incelenmesine izin verir, (ii) hizalama gerektirmez, (iii) tek bir dizüstü GPU\'sunda (RTX 4050) birkaç saatte eğitilebilir.'),
+  P('Nihai modelde (Şekil 1) iki evrişim katmanı log-Mel görüntüsünden yerel spektral örüntüleri çıkarır; frekans ekseni havuzlamayla dörtte birine, zaman ekseni ikinci evrişimin adımıyla yarıya indirilir. Böylece BiLSTM\'in işlediği dizi kısalır ve her çıkış adımı 20 ms\'ye karşılık gelir. Üç katmanlı BiLSTM her adımda hem geçmiş hem gelecek bağlamı kullanır; doğrusal katman 31 sınıf (29 harf, boşluk, CTC boş sembolü) için olasılık üretir.', { keepNext: true }),
+  ...Img('results/rapor/mimari.png', 16, 'Nihai model (D8) mimarisi ve her katmandaki tensör boyutları.'),
 
   H(3, TOC[3][1]),
   P('**Common Voice 17 Türkçe** [10] eğitim verisi olarak seçilmiştir: açık lisanslıdır (CC0), çok sayıda gönüllü konuşmacı ve farklı mikrofonlar içerir, resmî eğitim/doğrulama/test bölmeleri vardır. Konuşmacı kimliği içermeyen üçüncü taraf bir kopyası [17] kullanıldığından konuşmacı bağımsızlığı doğrulanamamıştır; bu sınırlılık kabul edilmiş ve bölmeler arasında aynı ses dosyası ya da aynı metin bulunmadığı ayrıca denetlenmiştir. Rakam ve q/w/x içeren cümleler alfabe dışı kaldığı için elenmiş, â/î/û sadeleştirilmiş, Türkçe I/İ ayrımı korunmuştur. Haber sesi içeren MediaSpeech [18] gibi alternatifler değerlendirilmiş, lisans açıklığı ve konuşmacı çeşitliliği nedeniyle Common Voice tercih edilmiştir. Kişisel kayıtlar yalnızca değerlendirmede kullanılmış, eğitime katılmamıştır (Tablo 2).'),
@@ -162,10 +166,10 @@ const body = [
 
   H(2, TOC[5][1]),
   H(3, TOC[6][1]),
-  P('Şekil 1, araştırmacının (öğrenci) ve demo kullanıcısının sistemle etkileşimini göstermektedir. Eğitim, test ve canlı çeviri her seferinde log-Mel çıkarımını ve CTC çözmeyi içerir («include»); gürültüyle eğitim ve sözlükle düzeltme isteğe bağlıdır («extend»).'),
+  P('Şekil 2, araştırmacının (öğrenci) ve demo kullanıcısının sistemle etkileşimini göstermektedir. Eğitim, test ve canlı çeviri her seferinde log-Mel çıkarımını ve CTC çözmeyi içerir («include»); gürültüyle eğitim ve sözlükle düzeltme isteğe bağlıdır («extend»).'),
   ...Img('docs/diyagramlar/usecase_cizenegi.png', 14, 'Önerilen yöntemin test ve kullanım süreçlerine ait kullanım durumu çizeneği.'),
   H(3, TOC[7][1]),
-  P('Yazılım, *logmel_ctc* adlı bir Python paketinde 12 modül ve dört katman halinde düzenlenmiştir (Şekil 2). Katmanlar arasındaki oklar kaynak koddaki import ilişkilerinden otomatik üretilmiştir. Kullanılan teknolojiler: Python 3.13, NumPy 2.5 (log-Mel), PyTorch 2.14 + CUDA 12.6 (model), FFmpeg (ses dönüştürme), Matplotlib (grafikler), librosa 1.0 (yalnız bağımsız doğrulama), pytest (28 birim testi) ve Git/GitHub (sürüm yönetimi).'),
+  P('Yazılım, *logmel_ctc* adlı bir Python paketinde 12 modül ve dört katman halinde düzenlenmiştir (Şekil 3). Katmanlar arasındaki oklar kaynak koddaki import ilişkilerinden otomatik üretilmiştir. Kullanılan teknolojiler: Python 3.13, NumPy 2.5 (log-Mel), PyTorch 2.14 + CUDA 12.6 (model), FFmpeg (ses dönüştürme), Matplotlib (grafikler), librosa 1.0 (yalnız bağımsız doğrulama), pytest (28 birim testi) ve Git/GitHub (sürüm yönetimi).'),
   ...Img('docs/diyagramlar/bilesen_cizenegi.png', 14.5, 'Kullanılan teknolojileri içeren yazılım bileşen çizeneği.'),
 
   H(1, TOC[8][1]),
@@ -174,11 +178,11 @@ const body = [
   P('Pilot kayıtlardan sonra aynı 21 cümle üç koşulda kaydedilmiştir: K1 sessiz odada kendi sesim, K2 bilgisayardan yaklaşık 20 cm mesafede %60 ses düzeyinde belgesel oynarken kendi sesim, K3 sessiz odada onayı alınmış ikinci bir konuşmacı. 21. cümle ("Pijamalı hasta yağız şoföre çabucak güvendi") Türk alfabesinin tüm harflerini içeren bir pangramdır. Telefonla alınan kayıtlar WhatsApp ile aktarıldığından dosya adları kayıt sırasını vermemiş; kayıtlar dinlenerek eşleştirilmiş, kopyalar içerik özetiyle ayıklanmış ve eşleşme tabloları depoda saklanmıştır. Kayıtların hiçbirinde kırpılma yoktur.'),
   H(3, TOC[11][1]),
   ...Img('results/rapor/sonuclar.png', 15, '(a) Common Voice testinde beyaz gürültü düzeyine göre CER; (b) kişisel kayıt kümelerinde CER.'),
-  P('Şekil 3(a), gürültüsüz eğitilen modellerin (D1, D3, D5) gürültüde hızla çöktüğünü göstermektedir: D1\'in CER\'i temizde %43,0 iken 20 dB\'de %90,4\'e çıkar. Yalnızca eğitime gürültü eklenen D9, temiz başarımı korurken (%38,8) 20 dB\'deki hatayı %61,0\'dan %40,8\'e, 0 dB\'deki hatayı %83,1\'den %58,1\'e indirmiştir. Nihai D8 modeli tüm koşullarda en iyisidir (temiz %24,6; 20 dB %26,8; 0 dB %47,1).'),
-  P('Kişisel kümelerde (Şekil 3b) D8\'in CER\'i K1\'de %14,7, K2\'de %14,4 ve K3\'te %11,1\'dir. Belgeselin K2 sonucunu değiştirmemesi ayrıca incelenmiştir: K2 tahminlerinde 21 cümlede toplam yalnızca 2 fazla kelime vardır ve cümle aralarındaki arka plan düzeyi K1 ile aynıdır (−56,8 ve −57,2 dBFS). Bu, telefonun ses kaydedicisinin ve/veya WhatsApp\'ın konuşma dışı sesi bastırdığını düşündürmektedir; bu nedenle modelin gürültü dayanıklılığı yapay gürültü testleriyle ayrıca ölçülmüştür. K1–K2 farkı (−0,2 puan, %95 GA [−4,8; +4,1]) ve K1–K3 farkı (−3,5 puan, [−7,9; +1,1]) istatistiksel olarak anlamlı değildir: model ikinci konuşmacıda da kendi sesimdeki kadar başarılıdır.'),
+  P('Şekil 4(a), gürültüsüz eğitilen modellerin (D1, D3, D5) gürültüde hızla çöktüğünü göstermektedir: D1\'in CER\'i temizde %43,0 iken 20 dB\'de %90,4\'e çıkar. Yalnızca eğitime gürültü eklenen D9, temiz başarımı korurken (%38,8) 20 dB\'deki hatayı %61,0\'dan %40,8\'e, 0 dB\'deki hatayı %83,1\'den %58,1\'e indirmiştir. Nihai D8 modeli tüm koşullarda en iyisidir (temiz %24,6; 20 dB %26,8; 0 dB %47,1).'),
+  P('Kişisel kümelerde (Şekil 4b) D8\'in CER\'i K1\'de %14,7, K2\'de %14,4 ve K3\'te %11,1\'dir. Belgeselin K2 sonucunu değiştirmemesi ayrıca incelenmiştir: K2 tahminlerinde 21 cümlede toplam yalnızca 2 fazla kelime vardır ve cümle aralarındaki arka plan düzeyi K1 ile aynıdır (−56,8 ve −57,2 dBFS). Bu, telefonun ses kaydedicisinin ve/veya WhatsApp\'ın konuşma dışı sesi bastırdığını düşündürmektedir; bu nedenle modelin gürültü dayanıklılığı yapay gürültü testleriyle ayrıca ölçülmüştür. K1–K2 farkı (−0,2 puan, %95 GA [−4,8; +4,1]) ve K1–K3 farkı (−3,5 puan, [−7,9; +1,1]) istatistiksel olarak anlamlı değildir: model ikinci konuşmacıda da kendi sesimdeki kadar başarılıdır.'),
 
   H(3, TOC[12][1]),
-  P('Log-Mel spektrumu hazır bir kütüphaneye bırakılmadan NumPy ile hesaplanmıştır (Şekil 4). 16 kHz sinyal x[n], N = 400 örneklik (25 ms) çerçevelere H = 160 örnek (10 ms) adımla bölünür ve periyodik Hann penceresiyle çarpılır; K = 512 noktalı FFT ile güç spektrumu bulunur:'),
+  P('Log-Mel spektrumu hazır bir kütüphaneye bırakılmadan NumPy ile hesaplanmıştır (Şekil 5). 16 kHz sinyal x[n], N = 400 örneklik (25 ms) çerçevelere H = 160 örnek (10 ms) adımla bölünür ve periyodik Hann penceresiyle çarpılır; K = 512 noktalı FFT ile güç spektrumu bulunur:'),
   Eq('w[n] = 0,5 − 0,5·cos(2πn / N),   n = 0, …, N − 1'),
   Eq('P_{m}[k] = | Σ_{n} x[mH + n]·w[n]·e^-j2πkn/K^ |^2^'),
   P('0–8 kHz aralığı Mel ölçeğinde [2] eşit aralıklarla B + 2 noktaya bölünür; her b bandı için tepe değeri 1 olan üçgen filtre H_{b}[k] kurulur ve log-Mel değeri hesaplanır:'),
@@ -187,7 +191,7 @@ const body = [
   ...Img('results/logmel_analizi/01_adim_adim.png', 14, 'Log-Mel çıkarımının adımları ("Bugün hava oldukça güzel", K1 kaydı).'),
   P('**Doğruluk.** Uygulama librosa 1.0.1 [19] ile eşdeğer ayarlarda karşılaştırılmıştır. librosa 400 örneklik pencereyi 512\'lik çerçevenin ortasına yerleştirdiği için sinyalin iki ucuna 56\'şar sıfır eklenerek çerçeveler hizalanmıştır (fark FFT içinde dairesel kaymadır ve |FFT|^2^\'yi değiştirmez). Filtre bankaları birebir aynıdır; 61 kayıtta yaklaşık 2 milyon hücrede en büyük fark 7,6·10^-6^ dB\'dir. librosa\'nın varsayılan ayarlarıyla ise ortalama fark 19–22 dB\'dir; yani "log-Mel" ayarlara çok duyarlıdır.'),
   P('**Parametre etkileri.** (i) Pencere uzunluğu: 1000 ve 1120 Hz iki ton ile 15 ms arayla iki tık içeren yapay sinyalde 10 ms pencere tıkları ayırıp tonları birleştirmiş, 25 ve 50 ms pencereler tersini yapmıştır; 25 ms harmonik yapı ile geçişler arasında bir uzlaşmadır. (ii) Mel bandı sayısı ve FFT çözünürlüğü: 512 noktalı FFT\'de kutu aralığı 31,25 Hz\'dir; 80 bantta 3, 128 bantta 26 filtre tek bir FFT kutusundan beslenir ve 128 bantta ilk filtre tamamen boştur. (iii) Gürültü duyarlılığı: 20 dB gürültüde öznitelik bozulması (eğitim std\'si cinsinden) 40/64/80/128 bant için 0,61/0,89/0,92/1,04\'tür; geniş bantlar gürültüyü daha çok ortalar. Bu, D3\'ün 20 dB\'de D1\'den çok daha iyi olmasıyla (%61,0 ve %90,4) tutarlıdır.'),
-  P('**Kanal uyumsuzluğu.** 80 Mel modelleri Common Voice testinde 40 Mel\'e yakınken telefon kayıtlarında çökmüştür (D1: K1\'de %78,7, D3: %31,2). Spektrum incelemesi nedeni ortaya koymuştur: Common Voice kayıtlarında 7,5–8 kHz bandı neredeyse boştur (−79 dB), telefon kayıtlarında ise doludur (−34 dB). 80 Mel\'in bu bölgedeki üst bantları eğitimde hep aynı değeri gördüğünden K1\'de normalleştirme sonrası z ≈ 11\'e varan uç değerler oluşur (üst bant hücrelerinin %29\'u |z|>4); 7–8 kHz\'i tek bantta ortalayan 40 Mel\'de sapma yalnızca z ≈ 0,8\'dir. Neden-sonuç ilişkisi K1 kayıtlarında 7,5 kHz üstü sıfırlanarak sınanmıştır (Şekil 5): 80 Mel modellerinin hepsi 13–22 puan iyileşmiş, D3 değişmemiştir. Kalan fark, 1–6 kHz\'teki 7–9 dB\'lik spektral eğim farkına bağlanabilir; bu nedenle kanal uyumsuzluğu farkın tamamını değil önemli bir kısmını açıklamaktadır.'),
+  P('**Kanal uyumsuzluğu.** 80 Mel modelleri Common Voice testinde 40 Mel\'e yakınken telefon kayıtlarında çökmüştür (D1: K1\'de %78,7, D3: %31,2). Spektrum incelemesi nedeni ortaya koymuştur: Common Voice kayıtlarında 7,5–8 kHz bandı neredeyse boştur (−79 dB), telefon kayıtlarında ise doludur (−34 dB). 80 Mel\'in bu bölgedeki üst bantları eğitimde hep aynı değeri gördüğünden K1\'de normalleştirme sonrası z ≈ 11\'e varan uç değerler oluşur (üst bant hücrelerinin %29\'u |z|>4); 7–8 kHz\'i tek bantta ortalayan 40 Mel\'de sapma yalnızca z ≈ 0,8\'dir. Neden-sonuç ilişkisi K1 kayıtlarında 7,5 kHz üstü sıfırlanarak sınanmıştır (Şekil 6): 80 Mel modellerinin hepsi 13–22 puan iyileşmiş, D3 değişmemiştir. Kalan fark, 1–6 kHz\'teki 7–9 dB\'lik spektral eğim farkına bağlanabilir; bu nedenle kanal uyumsuzluğu farkın tamamını değil önemli bir kısmını açıklamaktadır.'),
   ...Img('results/kanal_analizi/kesme_deneyi.png', 11.5, 'Kesme deneyi: telefon kayıtlarında 7,5 kHz üstünü sıfırlamak 80 Mel modellerini iyileştirir, 40 Mel\'i etkilemez.'),
 
   H(3, TOC[13][1]),
@@ -208,7 +212,7 @@ const body = [
     '**Ezber denetimi:** Pangram tam eğitim verisinde geçtiği için D8\'in K1 sonucu pangram hariç de hesaplanmıştır (%14,8; dahil %14,7). K2 ve K3\'te pangram en zor cümle olmuştur.',
     '**Tutmayan hipotez:** 80 Mel modellerinin telefon kayıtlarında çökmesi için ilk açıklama, telefonun gürültü bastırmasının bazı frekansları silmesiydi. Ölçüm bunu desteklemedi (dijital sessiz çerçeve oranı %0,3); neden tersine, eğitim verisinde olmayan 7,5 kHz üstü enerjiydi (Bölüm 2.1.3).',
   ]),
-  P('**Harf düzeyinde hatalar.** D8\'in test tahminleri referansla Levenshtein hizalamasıyla eşlenmiş, her harfin (S + D)/N hata oranı bulunmuştur (Şekil 6). En zor harfler p (%47), ğ (%45), h, f ve v (%41–42), en kolaylar ş (%17), a (%13) ve s\'dir (%10). ğ hatalarının %41\'i silmedir: yumuşak g çoğu zaman ayrı bir ses değil önceki ünlünün uzamasıdır. h, f, v zayıf enerjili sürtünmelilerdir; s ve ş ise yüksek frekanslarda güçlü enerji taşıdığından kolay ayırt edilir. p en çok diğer patlamalılarla (k, b) karışmakta, ayrıca eğitimde seyrek görülmektedir. En sık karışmalar ünlü düzleminde komşu e↔i ve a↔e çiftleridir; boşluk hatalarının %60\'ı silmedir, yani kelime birleşmesi WER\'i yükseltmektedir.'),
+  P('**Harf düzeyinde hatalar.** D8\'in test tahminleri referansla Levenshtein hizalamasıyla eşlenmiş, her harfin (S + D)/N hata oranı bulunmuştur (Şekil 7). En zor harfler p (%47), ğ (%45), h, f ve v (%41–42), en kolaylar ş (%17), a (%13) ve s\'dir (%10). ğ hatalarının %41\'i silmedir: yumuşak g çoğu zaman ayrı bir ses değil önceki ünlünün uzamasıdır. h, f, v zayıf enerjili sürtünmelilerdir; s ve ş ise yüksek frekanslarda güçlü enerji taşıdığından kolay ayırt edilir. p en çok diğer patlamalılarla (k, b) karışmakta, ayrıca eğitimde seyrek görülmektedir. En sık karışmalar ünlü düzleminde komşu e↔i ve a↔e çiftleridir; boşluk hatalarının %60\'ı silmedir, yani kelime birleşmesi WER\'i yükseltmektedir.'),
   ...Img('results/istatistik/harf_hatalari.png', 14.5, '(a) Harf grubuna göre değiştirme ve silme oranları, (b) harf başına hata oranı (D8, Common Voice testi).'),
   ...Img('docs/karikaturler/karikatur.png', 10.5, 'Bulguların çöp adam karikatürüyle özeti; ekranlardaki çıktılar modellerin gerçek tahminleridir.'),
 
@@ -225,20 +229,8 @@ const body = [
   P('**Sınırlı cümle modu ve canlı demo.** Model çıktısı 21 cümlenin en yakınına eşlendiğinde D8, temiz kayıtlarda üç kümenin hepsinde 21/21 doğru cümleyi bulmuştur; 10 dB yapay gürültüde K2 ve K3\'te 21/21, K1\'de 20/21 doğrudur. En yakın cümleye olan CER %50\'yi aşarsa ya da adaylar arasındaki fark küçükse sistem "emin değilim" yanıtı verir. Dizüstü bilgisayar mikrofonuyla yapılan canlı denemelerde ham CER %34–38\'e çıkmasına rağmen iki denemede de doğru cümle bulunmuştur. D8, öznitelik çıkarımı dahil gerçek zamandan yaklaşık 500 kat hızlı çalışmaktadır (RTF ≈ 0,002).'),
 
   H(1, TOC[15][1]),
-  ...Tbl('Proje kilometre taşları (✓: tamamlandı).', [1700, 6126, 1200], [
-    ['Tarih', 'Kilometre taşı', 'Durum'],
-    ['25–26 Ekim', 'Pilot kayıtlar, NumPy log-Mel, CNN-BiLSTM-CTC kodu, Common Voice 5k verisi, D1–D5 deneyleri', '✓'],
-    ['26 Kasım', 'Sürüm denetimi ve GitHub deposu, geliştirme günlüğü', '✓'],
-    ['28 Kasım', 'K1 kişisel kayıtları (21 cümle, sessiz oda)', '✓'],
-    ['6 Aralık', 'Kodun modüllere ayrılması ve testler; kanal uyumsuzluğu analizi; log-Mel parametre analizi ve librosa doğrulaması', '✓'],
-    ['6–7 Aralık', 'D9 ve D8 eğitimleri; sınırlı cümle modu ve canlı demo', '✓'],
-    ['7 Aralık', 'K2 ve K3 kayıtları, tüm kişisel değerlendirmeler, çizenekler', '✓'],
-    ['8–14 Aralık', 'Rapor taslağının gözden geçirilmesi, eksik kontrolü', 'Plan'],
-    ['15–19 Aralık', 'Sunum ve canlı demo provası', 'Plan'],
-    ['22 Aralık', 'Son kontroller, sürüm 1.0 etiketi', 'Plan'],
-    ['25 Aralık', 'Teslime hazır', 'Plan'],
-    ['29 Aralık', 'Teslim', 'Plan'],
-  ], { left: [1] }),
+  P('Proje 25 Ekim\'de başlamış, teslim tarihi olan 29 Aralık\'tan dört gün önce, 25 Aralık\'ta tamamlanacak biçimde planlanmıştır (Şekil 9). 7 Aralık itibarıyla tüm kod, deney, kayıt ve değerlendirme işleri tamamlanmıştır; kalan süre raporun gözden geçirilmesi, sunum provası ve son kontrollere ayrılmıştır. Her adım GitHub deposunda tarihli bir sürüm kaydı olarak izlenebilir.', { keepNext: true }),
+  ...Img('results/rapor/takvim.png', 16, 'Proje takvimi (dolu: tamamlandı, taralı: planlanan; Ekim–Kasım arasındaki boş dönem kesik eksenle kısaltılmıştır).'),
 
   H(1, TOC[16][1]),
   ...[
