@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, AlignmentType, HeadingLevel,
-  Footer, PageNumber, LineRuleType, WidthType, BorderStyle, ShadingType, PageBreak, TabStopType, LevelFormat, VerticalAlign,
+  Footer, PageNumber, LineRuleType, ExternalHyperlink, WidthType, BorderStyle, ShadingType, PageBreak, TabStopType, LevelFormat, VerticalAlign,
 } = require('docx');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -40,7 +40,10 @@ const H = (level, text) => new Paragraph({
   spacing: { before: level === 1 ? 200 : 140, after: 80, line: 240, lineRule: LineRuleType.AUTO } });
 const B = (items) => items.map((t) => new Paragraph({ children: runs(t), numbering: { reference: 'madde', level: 0 },
   alignment: AlignmentType.JUSTIFIED, spacing: { after: 40, line: 240, lineRule: LineRuleType.AUTO } }));
-const Eq = (text) => new Paragraph({ children: runs(text, { italics: false }), alignment: AlignmentType.CENTER, spacing: { before: 40, after: 100 } });
+let eqn = 0;
+const Eq = (text) => { eqn += 1; return new Paragraph({ spacing: { before: 40, after: 80, line: 240, lineRule: LineRuleType.AUTO },
+  tabStops: [{ type: TabStopType.CENTER, position: W / 2 }, { type: TabStopType.RIGHT, position: W }],
+  children: [new TextRun({ text: '\t', font: FONT }), ...runs(text), new TextRun({ text: `\t(${eqn})`, font: FONT })] }); };
 
 let fig = 0, tab = 0;
 function Img(file, widthCm, caption) {
@@ -54,7 +57,7 @@ function Img(file, widthCm, caption) {
       children: [new ImageRun({ type: 'png', data: buf, transformation: { width: px, height: Math.round(px * h / w) },
         altText: { title: `Şekil ${fig}`, description: caption, name: `sekil${fig}` } })] }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 },
-      children: runs(`**Şekil ${fig}.** ${caption}`, { size: 20 }) }),
+      children: runs(`**Şekil ${fig}.** ${caption}`) }),
   ];
 }
 function Tbl(caption, widths, rows, o = {}) {
@@ -67,10 +70,10 @@ function Tbl(caption, widths, rows, o = {}) {
     shading: header ? { type: ShadingType.CLEAR, fill: 'E7E6E6', color: 'auto' } : undefined,
     margins: { top: 30, bottom: 30, left: 70, right: 70 },
     children: [new Paragraph({ alignment: i === 0 || o.left?.includes(i) ? AlignmentType.LEFT : AlignmentType.CENTER, spacing: { after: 0, line: 240, lineRule: LineRuleType.AUTO },
-      children: runs(String(c), { size: o.size ?? 20, bold: header || undefined }) })] })) });
+      children: runs(String(c), { bold: header || undefined }) })] })) });
   return [
     new Paragraph({ keepNext: true, spacing: { before: 80, after: 40 }, alignment: AlignmentType.LEFT,
-      children: runs(`**Tablo ${tab}.** ${caption}`, { size: 20 }) }),
+      children: runs(`**Tablo ${tab}.** ${caption}`) }),
     new Table({ width: { size: total, type: WidthType.DXA }, columnWidths: widths, rows: [mk(rows[0], true), ...rows.slice(1).map((r) => mk(r, false))] }),
     new Paragraph({ spacing: { after: 80 }, children: [] }),
   ];
@@ -82,9 +85,11 @@ const cover = [
   ...['KTÜ', 'MÜHENDİSLİK FAKÜLTESİ', 'BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ', '', '',
     'LOG-MEL TABANLI SES ANALİZİ VE CNN-BİLSTM-CTC İLE METNE DÖNÜŞTÜRME', '', '',
     'SİNYALLER VE SİSTEMLER DERSİ DÖNEM PROJESİ', 'ÖN RAPORU', '', '',
-    '434371 — MUSTAFA ÇAĞATAY ÖZDEM', 'mustafaozdem40@gmail.com'].map((t) =>
+    '434371 — MUSTAFA ÇAĞATAY ÖZDEM'].map((t) =>
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200, line: 360, lineRule: LineRuleType.AUTO },
-      children: [new TextRun({ text: t, font: FONT, bold: true, size: t.includes('@') ? 26 : 28 })] })),
+      children: [new TextRun({ text: t, font: FONT, bold: true, size: 28 })] })),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [new ExternalHyperlink({
+    link: 'mailto:mustafaozdem40@gmail.com', children: [new TextRun({ text: 'mustafaozdem40@gmail.com', font: FONT, bold: true, size: 26, style: 'Hyperlink' })] })] }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
@@ -113,9 +118,9 @@ const body = [
   P('Bu projede Türkçe konuşma sinyali, NumPy ile adım adım hesaplanan log-Mel spektrumuna dönüştürülmüş ve bu öznitelikler evrişimli sinir ağı (CNN), çift yönlü uzun-kısa süreli bellek (BiLSTM) [4] ve bağlantıcı zamansal sınıflandırma (CTC) kaybıyla eğitilen bir modelle metne çevrilmiştir. Kaynak kodu, deney sonuçları ve geliştirme günlüğü GitHub üzerindeki *logmel-ctc-turkce* deposunda 62 adımlık sürüm geçmişiyle tutulmuştur.'),
   H(2, TOC[1][1]),
   H(3, TOC[2][1]),
-  P('**Klasik yaklaşım.** Konuşma tanıma uzun süre, Mel ölçeğine [2] dayanan MFCC öznitelikleri [1] ile Gauss karışımlı gizli Markov modellerinin (GMM-HMM) [3] birleşimiyle yapılmıştır. Bu sistemler sesbirim sözlüğü, hizalanmış eğitim verisi ve ayrı bir dil modeli gerektirir; Türkçe gibi bitişken dillerde kelime dağarcığının çok büyümesi ek zorluk yaratır [11].'),
-  P('**Uçtan uca yaklaşımlar.** CTC [5], ses çerçeveleriyle harfler arasındaki hizalamayı bilmeden eğitim yapılmasını sağlar: model her çerçevede bir harf ya da "boş" sembol üretir, tekrarlar birleştirilip boşlar atılarak metin elde edilir. Deep Speech 2 [6], spektrogram üzerinde evrişim katmanları, ardından yinelemeli katmanlar ve CTC kullanarak bu yaklaşımın büyük ölçekte çalıştığını göstermiştir. Dikkat (attention) tabanlı kodlayıcı-kod çözücüler ve hibrit CTC/dikkat yapıları Türkçe için de denenmiş, veri artırma (hız değişimi, gürültü ekleme) ile başarımın arttığı raporlanmıştır [11], [12]. SpecAugment [7], log-Mel üzerinde zaman ve frekans maskeleri uygulayan ucuz bir veri artırma yöntemidir.'),
-  P('**Önceden eğitilmiş büyük modeller.** wav2vec 2.0 [8], etiketsiz binlerce saatlik sesle öz-denetimli ön eğitim yapar; Common Voice Türkçe ile ince ayarlandığında test kelime hata oranının 0,23\'e indiği raporlanmıştır [13]. Whisper [9], 680 bin saatlik zayıf etiketli veriyle eğitilmiş çok dilli bir modeldir. Bu modeller yüksek başarım verir ancak sinyal işleme adımlarını modelin içinde gizler ve öğrenci donanımında sıfırdan eğitilemez.'),
+  P('**Klasik yaklaşım.** Konuşma tanıma uzun süre Mel ölçeğine [2] dayanan MFCC öznitelikleri [1] ile gizli Markov modellerinin (GMM-HMM) [3] birleşimiyle yapılmıştır; bu sistemler sesbirim sözlüğü ve hizalanmış eğitim verisi gerektirir, Türkçe gibi bitişken dillerde kelime dağarcığı da çok büyür [11].'),
+  P('**Uçtan uca yaklaşımlar.** CTC [5], ses çerçeveleriyle harfler arasındaki hizalamayı bilmeden eğitim yapılmasını sağlar: model her çerçevede bir harf ya da "boş" sembol üretir, tekrarlar birleştirilip boşlar atılarak metin elde edilir. Deep Speech 2 [6], spektrogram üzerinde evrişim, yinelemeli katmanlar ve CTC ile bu yaklaşımın büyük ölçekte çalıştığını göstermiştir. Hibrit CTC/dikkat yapıları Türkçe için de denenmiş, gürültü eklemeli veri artırmayla başarımın arttığı raporlanmıştır [11], [12]. SpecAugment [7] log-Mel üzerinde zaman ve frekans maskeleri uygular.'),
+  P('**Önceden eğitilmiş büyük modeller.** wav2vec 2.0 [8], etiketsiz binlerce saatlik sesle öz-denetimli ön eğitim yapar; Common Voice Türkçe ile ince ayarlandığında test kelime hata oranının 0,23\'e indiği raporlanmıştır [13]. Whisper [9], 680 bin saatlik zayıf etiketli veriyle eğitilmiş çok dilli bir modeldir. Bu modeller yüksek başarım verir ancak sinyal işleme adımlarını gizler ve öğrenci donanımında eğitilemez.'),
   P('**CNN-BiLSTM.** Yönergede önerilen Türkçe konuşmada duygu tanıma çalışması [14] ve bu alandaki güncel çalışmalar [15], [16], MFCC ve Mel spektrogramı gibi öznitelikler üzerinde CNN ile yerel spektral örüntüleri, BiLSTM ile zaman bağlamını yakalayan melez yapıların başarılı olduğunu göstermektedir. Ancak bu çalışmalar bir kaydı tek bir sınıfa atar; konuşmadan metne dönüştürme ise değişken uzunluklu bir harf dizisi üretmeyi gerektirir. Bu nedenle CNN-BiLSTM gövdesi CTC çıkışıyla birleştirilmiştir. Tablo 1 aday yöntemleri karşılaştırmaktadır.'),
   ...Tbl('Aday yöntemlerin karşılaştırılması.', [2300, 1700, 2100, 1500, 1426], [
     ['Yöntem', 'Girdi', 'Hizalama ihtiyacı', 'Veri / donanım', 'Seçim'],
@@ -150,46 +155,65 @@ const body = [
     ['D8', 'Büyük model (3×256 BiLSTM) + tam veri + gürültüyle eğitim', '40 / 10 ms', '4,36 M', '26 458'],
   ], { left: [1] }),
   P('**Ölçütler.** Karakter hata oranı (CER) ve kelime hata oranı (WER), Levenshtein uzaklığındaki değiştirme (S), silme (D) ve ekleme (I) sayılarından hesaplanır:'),
-  Eq('CER = (S + D + I) / N_{karakter}          WER = (S + D + I) / N_{kelime}'),
-  P('Oranlar kayıt başına ortalama yerine tüm kayıtların toplam hatası üzerinden hesaplanır. Her model; temiz test kümesinde, 20/10/0 dB beyaz gürültü eklenmiş koşullarda (3 farklı gürültü tohumu, ortalama ± std) ve K1–K3 kişisel kümelerinde ölçülür. Ayrıca sınırlı cümle modunda (çıktının 21 cümleden en yakınına eşlenmesi) doğru cümle oranı ve gerçek zaman oranı (RTF) raporlanır. Bir ölçümün yorumu yapılmadan önce nedeni ayrıca sınanır (örneğin Bölüm 2.1.3\'teki kesme deneyi).'),
+  Eq('CER = (S + D + I) / N_{karakter} ,     WER = (S + D + I) / N_{kelime}'),
+  P('Oranlar tüm kayıtların toplam hatası üzerinden hesaplanır. Gürültülü koşullarda, sinyal gücü P_{x} olan kayda gücü Denklem (6)\'yı sağlayacak biçimde ölçeklenmiş beyaz Gauss gürültüsü eklenir (3 farklı tohum):'),
+  Eq('SNR = 10·log_{10}(P_{x} / P_{n}) ∈ {20, 10, 0} dB'),
+  P('Her model temiz test kümesinde, bu gürültülü koşullarda ve K1–K3 kişisel kümelerinde ölçülür. İki modelin farkının anlamlılığı, aynı cümlelerin 2000 kez yeniden örneklendiği eşleştirilmiş bootstrap ile %95 güven aralığı (GA) olarak verilir. Ayrıca sınırlı cümle modunda (çıktının 21 cümleden en yakınına eşlenmesi) doğru cümle oranı ve gerçek zaman oranı (RTF) raporlanır. Bir ölçümün yorumu yapılmadan önce nedeni ayrıca sınanır (örneğin Bölüm 2.1.3\'teki kesme deneyi).'),
 
   H(2, TOC[5][1]),
   H(3, TOC[6][1]),
   P('Şekil 1, araştırmacının (öğrenci) ve demo kullanıcısının sistemle etkileşimini göstermektedir. Eğitim, test ve canlı çeviri her seferinde log-Mel çıkarımını ve CTC çözmeyi içerir («include»); gürültüyle eğitim ve sözlükle düzeltme isteğe bağlıdır («extend»).'),
-  ...Img('docs/diyagramlar/usecase_cizenegi.png', 15.5, 'Önerilen yöntemin test ve kullanım süreçlerine ait kullanım durumu çizeneği.'),
+  ...Img('docs/diyagramlar/usecase_cizenegi.png', 14, 'Önerilen yöntemin test ve kullanım süreçlerine ait kullanım durumu çizeneği.'),
   H(3, TOC[7][1]),
   P('Yazılım, *logmel_ctc* adlı bir Python paketinde 12 modül ve dört katman halinde düzenlenmiştir (Şekil 2). Katmanlar arasındaki oklar kaynak koddaki import ilişkilerinden otomatik üretilmiştir. Kullanılan teknolojiler: Python 3.13, NumPy 2.5 (log-Mel), PyTorch 2.14 + CUDA 12.6 (model), FFmpeg (ses dönüştürme), Matplotlib (grafikler), librosa 1.0 (yalnız bağımsız doğrulama), pytest (28 birim testi) ve Git/GitHub (sürüm yönetimi).'),
-  ...Img('docs/diyagramlar/bilesen_cizenegi.png', 16, 'Kullanılan teknolojileri içeren yazılım bileşen çizeneği.'),
+  ...Img('docs/diyagramlar/bilesen_cizenegi.png', 14.5, 'Kullanılan teknolojileri içeren yazılım bileşen çizeneği.'),
 
   H(1, TOC[8][1]),
   H(2, TOC[9][1]),
   H(3, TOC[10][1]),
   P('Pilot kayıtlardan sonra aynı 21 cümle üç koşulda kaydedilmiştir: K1 sessiz odada kendi sesim, K2 bilgisayardan yaklaşık 20 cm mesafede %60 ses düzeyinde belgesel oynarken kendi sesim, K3 sessiz odada onayı alınmış ikinci bir konuşmacı. 21. cümle ("Pijamalı hasta yağız şoföre çabucak güvendi") Türk alfabesinin tüm harflerini içeren bir pangramdır. Telefonla alınan kayıtlar WhatsApp ile aktarıldığından dosya adları kayıt sırasını vermemiş; kayıtlar dinlenerek eşleştirilmiş, kopyalar içerik özetiyle ayıklanmış ve eşleşme tabloları depoda saklanmıştır. Kayıtların hiçbirinde kırpılma yoktur.'),
   H(3, TOC[11][1]),
-  ...Img('results/rapor/sonuclar.png', 16, '(a) Common Voice testinde beyaz gürültü düzeyine göre CER; (b) kişisel kayıt kümelerinde CER.'),
+  ...Img('results/rapor/sonuclar.png', 15, '(a) Common Voice testinde beyaz gürültü düzeyine göre CER; (b) kişisel kayıt kümelerinde CER.'),
   P('Şekil 3(a), gürültüsüz eğitilen modellerin (D1, D3, D5) gürültüde hızla çöktüğünü göstermektedir: D1\'in CER\'i temizde %43,0 iken 20 dB\'de %90,4\'e çıkar. Yalnızca eğitime gürültü eklenen D9, temiz başarımı korurken (%38,8) 20 dB\'deki hatayı %61,0\'dan %40,8\'e, 0 dB\'deki hatayı %83,1\'den %58,1\'e indirmiştir. Nihai D8 modeli tüm koşullarda en iyisidir (temiz %24,6; 20 dB %26,8; 0 dB %47,1).'),
-  P('Kişisel kümelerde (Şekil 3b) D8\'in CER\'i K1\'de %14,7, K2\'de %14,4 ve K3\'te %11,1\'dir. Belgeselin K2 sonucunu değiştirmemesi ayrıca incelenmiştir: K2 tahminlerinde 21 cümlede toplam yalnızca 2 fazla kelime vardır ve cümle aralarındaki arka plan düzeyi K1 ile aynıdır (−56,8 ve −57,2 dBFS). Bu, telefonun ses kaydedicisinin ve/veya WhatsApp\'ın konuşma dışı sesi bastırdığını düşündürmektedir; bu nedenle modelin gürültü dayanıklılığı yapay gürültü testleriyle ayrıca ölçülmüştür. İkinci konuşmacıda (K3) başarının düşmemesi, çok konuşmacılı eğitim verisinin konuşmacıdan bağımsızlık sağladığını göstermektedir.'),
+  P('Kişisel kümelerde (Şekil 3b) D8\'in CER\'i K1\'de %14,7, K2\'de %14,4 ve K3\'te %11,1\'dir. Belgeselin K2 sonucunu değiştirmemesi ayrıca incelenmiştir: K2 tahminlerinde 21 cümlede toplam yalnızca 2 fazla kelime vardır ve cümle aralarındaki arka plan düzeyi K1 ile aynıdır (−56,8 ve −57,2 dBFS). Bu, telefonun ses kaydedicisinin ve/veya WhatsApp\'ın konuşma dışı sesi bastırdığını düşündürmektedir; bu nedenle modelin gürültü dayanıklılığı yapay gürültü testleriyle ayrıca ölçülmüştür. K1–K2 farkı (−0,2 puan, %95 GA [−4,8; +4,1]) ve K1–K3 farkı (−3,5 puan, [−7,9; +1,1]) istatistiksel olarak anlamlı değildir: model ikinci konuşmacıda da kendi sesimdeki kadar başarılıdır.'),
 
   H(3, TOC[12][1]),
-  P('Log-Mel spektrumu hazır bir kütüphaneye bırakılmadan NumPy ile hesaplanmıştır (Şekil 4): 16 kHz örnekleme, 25 ms (400 örnek) periyodik Hann penceresi, 10 ms adım, 512 noktalı FFT, 0–8 kHz arasında HTK Mel ölçeğinde [2] eşit aralıklı üçgen filtreler ve 10·log10(max(E, 10^-10^)) dönüşümü.'),
-  ...Img('results/logmel_analizi/01_adim_adim.png', 15.5, 'Log-Mel çıkarımının adımları ("Bugün hava oldukça güzel", K1 kaydı).'),
+  P('Log-Mel spektrumu hazır bir kütüphaneye bırakılmadan NumPy ile hesaplanmıştır (Şekil 4). 16 kHz sinyal x[n], N = 400 örneklik (25 ms) çerçevelere H = 160 örnek (10 ms) adımla bölünür ve periyodik Hann penceresiyle çarpılır; K = 512 noktalı FFT ile güç spektrumu bulunur:'),
+  Eq('w[n] = 0,5 − 0,5·cos(2πn / N),   n = 0, …, N − 1'),
+  Eq('P_{m}[k] = | Σ_{n} x[mH + n]·w[n]·e^-j2πkn/K^ |^2^'),
+  P('0–8 kHz aralığı Mel ölçeğinde [2] eşit aralıklarla B + 2 noktaya bölünür; her b bandı için tepe değeri 1 olan üçgen filtre H_{b}[k] kurulur ve log-Mel değeri hesaplanır:'),
+  Eq('m(f) = 2595·log_{10}(1 + f / 700)'),
+  Eq('L_{m}[b] = 10·log_{10}( max( Σ_{k} P_{m}[k]·H_{b}[k] , 10^-10^ ) )'),
+  ...Img('results/logmel_analizi/01_adim_adim.png', 14, 'Log-Mel çıkarımının adımları ("Bugün hava oldukça güzel", K1 kaydı).'),
   P('**Doğruluk.** Uygulama librosa 1.0.1 [19] ile eşdeğer ayarlarda karşılaştırılmıştır. librosa 400 örneklik pencereyi 512\'lik çerçevenin ortasına yerleştirdiği için sinyalin iki ucuna 56\'şar sıfır eklenerek çerçeveler hizalanmıştır (fark FFT içinde dairesel kaymadır ve |FFT|^2^\'yi değiştirmez). Filtre bankaları birebir aynıdır; 61 kayıtta yaklaşık 2 milyon hücrede en büyük fark 7,6·10^-6^ dB\'dir. librosa\'nın varsayılan ayarlarıyla ise ortalama fark 19–22 dB\'dir; yani "log-Mel" ayarlara çok duyarlıdır.'),
   P('**Parametre etkileri.** (i) Pencere uzunluğu: 1000 ve 1120 Hz iki ton ile 15 ms arayla iki tık içeren yapay sinyalde 10 ms pencere tıkları ayırıp tonları birleştirmiş, 25 ve 50 ms pencereler tersini yapmıştır; 25 ms harmonik yapı ile geçişler arasında bir uzlaşmadır. (ii) Mel bandı sayısı ve FFT çözünürlüğü: 512 noktalı FFT\'de kutu aralığı 31,25 Hz\'dir; 80 bantta 3, 128 bantta 26 filtre tek bir FFT kutusundan beslenir ve 128 bantta ilk filtre tamamen boştur. (iii) Gürültü duyarlılığı: 20 dB gürültüde öznitelik bozulması (eğitim std\'si cinsinden) 40/64/80/128 bant için 0,61/0,89/0,92/1,04\'tür; geniş bantlar gürültüyü daha çok ortalar. Bu, D3\'ün 20 dB\'de D1\'den çok daha iyi olmasıyla (%61,0 ve %90,4) tutarlıdır.'),
   P('**Kanal uyumsuzluğu.** 80 Mel modelleri Common Voice testinde 40 Mel\'e yakınken telefon kayıtlarında çökmüştür (D1: K1\'de %78,7, D3: %31,2). Spektrum incelemesi nedeni ortaya koymuştur: Common Voice kayıtlarında 7,5–8 kHz bandı neredeyse boştur (−79 dB), telefon kayıtlarında ise doludur (−34 dB). 80 Mel\'in bu bölgedeki üst bantları eğitimde hep aynı değeri gördüğünden K1\'de normalleştirme sonrası z ≈ 11\'e varan uç değerler oluşur (üst bant hücrelerinin %29\'u |z|>4); 7–8 kHz\'i tek bantta ortalayan 40 Mel\'de sapma yalnızca z ≈ 0,8\'dir. Neden-sonuç ilişkisi K1 kayıtlarında 7,5 kHz üstü sıfırlanarak sınanmıştır (Şekil 5): 80 Mel modellerinin hepsi 13–22 puan iyileşmiş, D3 değişmemiştir. Kalan fark, 1–6 kHz\'teki 7–9 dB\'lik spektral eğim farkına bağlanabilir; bu nedenle kanal uyumsuzluğu farkın tamamını değil önemli bir kısmını açıklamaktadır.'),
-  ...Img('results/kanal_analizi/kesme_deneyi.png', 12.5, 'Kesme deneyi: telefon kayıtlarında 7,5 kHz üstünü sıfırlamak 80 Mel modellerini iyileştirir, 40 Mel\'i etkilemez.'),
+  ...Img('results/kanal_analizi/kesme_deneyi.png', 11.5, 'Kesme deneyi: telefon kayıtlarında 7,5 kHz üstünü sıfırlamak 80 Mel modellerini iyileştirir, 40 Mel\'i etkilemez.'),
 
   H(3, TOC[13][1]),
+  P('Tablo 4, tasarım kararlarının etkisini eşleştirilmiş bootstrap ile vermektedir; tüm farklar %95 GA\'da sıfırı içermez (p < 0,001).'),
+  ...Tbl('Tasarım kararlarının CER\'e etkisi (Common Voice testi, puan; eksi: iyileşme).', [3300, 1500, 1300, 2926], [
+    ['Karar (A → B)', 'Koşul', 'Fark', '%95 GA'],
+    ['CNN katmanı (D5 → D1)', 'temiz', '−4,7', '[−5,6; −3,8]'],
+    ['40 Mel bandı (D1 → D3)', '20 dB', '−29,4', '[−30,7; −28,0]'],
+    ['Gürültüyle eğitim (D3 → D9)', 'temiz', '−1,7', '[−2,6; −0,9]'],
+    ['Gürültüyle eğitim (D3 → D9)', '20 dB', '−20,2', '[−21,3; −19,2]'],
+    ['Tam veri + büyük model (D9 → D8)', 'temiz', '−14,3', '[−15,3; −13,3]'],
+  ], { left: [] }),
   ...B([
-    '**CNN\'in katkısı:** CNN katmanı CER\'i %47,7\'den (D5) %43,0\'a (D1) indirmiş, eğitimi 172 dakikadan 63 dakikaya kısaltmıştır.',
+    '**CNN\'in katkısı:** CNN katmanı eğitimi de 172 dakikadan 63 dakikaya kısaltmıştır.',
     '**20 ms adım (D4):** Temiz seste D1\'e yakın (%41,9) ama gürültüde daha kırılgandır (20 dB\'de %97,5); çerçeve başına daha az zaman bağlamı kalmaktadır.',
     '**Veri ölçeği:** Aynı Mel ayarında beş kat veri ve büyük model (D8) temiz CER\'i %38,8\'den (D9) %24,6\'ya indirmiştir. D8\'in en iyi doğrulama sonucu son dönemde gelmiştir; daha uzun eğitimle bir miktar daha iyileşme beklenebilir.',
     '**WER neden yüksek:** Dil modeli olmadığı için tek harf hatası kelimeyi yanlış saydırır; D8\'in temiz testte CER\'i %24,6 iken WER\'i %71,2\'dir. Eğitim metinlerinden üretilen sözlükle düzeltme WER\'i %64,4\'e indirmiş, ancak K1\'de 8 kelimeyi düzeltirken 13 kelimeyi bozmuştur ("defver"→"defter"): sözlük dışı kelimeler en yakın yanlış kelimeye zorlanmaktadır.',
     '**Ezber denetimi:** Pangram tam eğitim verisinde geçtiği için D8\'in K1 sonucu pangram hariç de hesaplanmıştır (%14,8; dahil %14,7). K2 ve K3\'te pangram en zor cümle olmuştur.',
+    '**Tutmayan hipotez:** 80 Mel modellerinin telefon kayıtlarında çökmesi için ilk açıklama, telefonun gürültü bastırmasının bazı frekansları silmesiydi. Ölçüm bunu desteklemedi (dijital sessiz çerçeve oranı %0,3); neden tersine, eğitim verisinde olmayan 7,5 kHz üstü enerjiydi (Bölüm 2.1.3).',
   ]),
-  ...Img('docs/karikaturler/karikatur.png', 13, 'Bulguların çöp adam karikatürüyle özeti; ekranlardaki çıktılar modellerin gerçek tahminleridir.'),
+  P('**Harf düzeyinde hatalar.** D8\'in test tahminleri referansla Levenshtein hizalamasıyla eşlenmiş, her harfin (S + D)/N hata oranı bulunmuştur (Şekil 6). En zor harfler p (%47), ğ (%45), h, f ve v (%41–42), en kolaylar ş (%17), a (%13) ve s\'dir (%10). ğ hatalarının %41\'i silmedir: yumuşak g çoğu zaman ayrı bir ses değil önceki ünlünün uzamasıdır. h, f, v zayıf enerjili sürtünmelilerdir; s ve ş ise yüksek frekanslarda güçlü enerji taşıdığından kolay ayırt edilir. p en çok diğer patlamalılarla (k, b) karışmakta, ayrıca eğitimde seyrek görülmektedir. En sık karışmalar ünlü düzleminde komşu e↔i ve a↔e çiftleridir; boşluk hatalarının %60\'ı silmedir, yani kelime birleşmesi WER\'i yükseltmektedir.'),
+  ...Img('results/istatistik/harf_hatalari.png', 14.5, '(a) Harf grubuna göre değiştirme ve silme oranları, (b) harf başına hata oranı (D8, Common Voice testi).'),
+  ...Img('docs/karikaturler/karikatur.png', 10.5, 'Bulguların çöp adam karikatürüyle özeti; ekranlardaki çıktılar modellerin gerçek tahminleridir.'),
 
   H(3, TOC[14][1]),
-  P('Tablo 4, D8 modelinin kendi kayıtlarımdaki tahminlerinden örnekler vermektedir. Hataların çoğu ses benzerliği taşıyan harf değişimleri ("ğ"/"y", "c"/"j") ve kelime sınırlarındaki birleşmelerdir.'),
+  P('Tablo 5, D8 modelinin kendi kayıtlarımdaki tahminlerinden örnekler vermektedir. Hataların çoğu ses benzerliği taşıyan harf değişimleri ve kelime sınırlarındaki birleşmelerdir. Kişisel kayıtlarda eğitim metinlerinde hiç geçmeyen 48 kelimenin %25\'i, geçen kelimelerin %50\'si tam doğru yazılmıştır: model kelimeleri ezberlemeden harf harf kurabilmektedir.'),
   ...Tbl('D8 modelinin K1 kayıtlarındaki örnek çıktıları (temiz).', [3900, 3900, 1226], [
     ['Söylenen', 'Modelin yazdığı', 'CER (%)'],
     ['yarın arkadaşlarımla buluşacağım', 'yarın arkadaşlarımna buluşacağım', '3'],
@@ -238,7 +262,7 @@ const body = [
     'R. Kolobov et al., "MediaSpeech: Multilanguage ASR benchmark and dataset," arXiv:2103.16193, 2021.',
     'B. McFee et al., "librosa: Audio and music signal analysis in Python," in *Proc. 14th Python in Science Conf.*, 2015, pp. 18–25.',
   ].map((r, i) => new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 60, line: 240, lineRule: LineRuleType.AUTO }, indent: { left: 567, hanging: 567 },
-    children: [new TextRun({ text: `[${i + 1}]\t`, font: FONT, size: 22 }), ...runs(r, { size: 22 })], tabStops: [{ type: TabStopType.LEFT, position: 567 }] })),
+    children: [new TextRun({ text: `[${i + 1}]\t`, font: FONT }), ...runs(r)], tabStops: [{ type: TabStopType.LEFT, position: 567 }] })),
 ];
 
 const doc = new Document({
