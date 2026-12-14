@@ -12,12 +12,12 @@
 <g id="clust1" class="cluster">
 <title>cluster_pkg</title>
 <path fill="#fbfdfb" stroke="#4a8c5a" stroke-width="1.5" d="M322,-102C322,-102 805,-102 805,-102 811,-102 817,-108 817,-114 817,-114 817,-477 817,-477 817,-483 811,-489 805,-489 805,-489 322,-489 322,-489 316,-489 310,-483 310,-477 310,-477 310,-114 310,-114 310,-108 316,-102 322,-102"/>
-<text text-anchor="start" x="494.5" y="-474.8" font-family="Times,serif" font-weight="bold" font-size="14.00" fill="#3f8a52">logmel_ctc paketi</text>
+<text text-anchor="start" x="512" y="-474.8" font-family="Times,serif" font-weight="bold" font-size="14.00" fill="#3f8a52">logmel_ctc paketi</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_ext</title>
-<path fill="none" stroke="#aaaaaa" d="M20,-8C20,-8 686,-8 686,-8 692,-8 698,-14 698,-20 698,-20 698,-71 698,-71 698,-77 692,-83 686,-83 686,-83 20,-83 20,-83 14,-83 8,-77 8,-71 8,-71 8,-20 8,-20 8,-14 14,-8 20,-8"/>
-<text text-anchor="start" x="292" y="-68.8" font-family="Times,serif" font-weight="bold" font-size="14.00" fill="#777777">Dış teknolojiler</text>
+<path fill="none" stroke="#aaaaaa" d="M25,-8C25,-8 683,-8 683,-8 689,-8 695,-14 695,-20 695,-20 695,-71 695,-71 695,-77 689,-83 683,-83 683,-83 25,-83 25,-83 19,-83 13,-77 13,-71 13,-71 13,-20 13,-20 13,-14 19,-8 25,-8"/>
+<text text-anchor="start" x="309" y="-68.8" font-family="Times,serif" font-weight="bold" font-size="14.00" fill="#777777">Dış teknolojiler</text>
 </g>
 <!-- cv -->
 <g id="node1" class="node">
@@ -96,8 +96,8 @@
 <!-- torch -->
 <g id="node18" class="node">
 <title>torch</title>
-<polygon fill="#f6f6f6" stroke="#888888" points="410.5,-52 307.5,-52 307.5,-16 410.5,-16 410.5,-52"/>
-<text text-anchor="middle" x="359" y="-31.5" font-family="DejaVu Sans" font-size="10.00">PyTorch + CUDA</text>
+<polygon fill="#f6f6f6" stroke="#888888" points="407.5,-52 304.5,-52 304.5,-16 407.5,-16 407.5,-52"/>
+<text text-anchor="middle" x="356" y="-31.5" font-family="DejaVu Sans" font-size="10.00">PyTorch + CUDA</text>
 </g>
 <!-- pt&#45;&gt;torch -->
 <!-- res -->
@@ -111,9 +111,9 @@
 <!-- diger -->
 <g id="node20" class="node">
 <title>diger</title>
-<polygon fill="#f6f6f6" stroke="#888888" points="164.5,-52 15.5,-52 15.5,-16 164.5,-16 164.5,-52"/>
-<text text-anchor="middle" x="90" y="-37" font-family="DejaVu Sans" font-size="10.00">librosa · HF Hub · Whisper</text>
-<text text-anchor="middle" x="90" y="-26" font-family="DejaVu Sans" font-size="10.00">(analiz ve veri betikleri)</text>
+<polygon fill="#f6f6f6" stroke="#888888" points="161,-52 21,-52 21,-16 161,-16 161,-52"/>
+<text text-anchor="middle" x="91" y="-37" font-family="DejaVu Sans" font-size="10.00">librosa · HF Hub</text>
+<text text-anchor="middle" x="91" y="-26" font-family="DejaVu Sans" font-size="10.00">(analiz ve veri betikleri)</text>
 </g>
 <!-- res&#45;&gt;diger -->
 <!-- hazir&#45;&gt;man -->
@@ -159,7 +159,7 @@
 <title>exp</title>
 <path fill="white" stroke="#555555" d="M648,-646.62C648,-646.62 536,-646.62 536,-646.62 530,-646.62 524,-640.62 524,-634.62 524,-634.62 524,-622.62 524,-622.62 524,-616.62 530,-610.62 536,-610.62 536,-610.62 648,-610.62 648,-610.62 654,-610.62 660,-616.62 660,-622.62 660,-622.62 660,-634.62 660,-634.62 660,-640.62 654,-646.62 648,-646.62"/>
 <text text-anchor="start" x="535" y="-630.62" font-family="DejaVu Sans" font-weight="bold" font-size="10.00">run_experiments.py</text>
-<text text-anchor="start" x="558.5" y="-622.23" font-family="DejaVu Sans" font-size="8.00">D1–D9 deneyleri</text>
+<text text-anchor="start" x="558.5" y="-622.23" font-family="DejaVu Sans" font-size="8.00">D1–D6 deneyleri</text>
 </g>
 <!-- exp&#45;&gt;cli -->
 <g id="edge3" class="edge">
@@ -270,51 +270,51 @@
 <!-- ogr&#45;&gt;torch -->
 <g id="edge20" class="edge">
 <title>ogr&#45;&gt;torch</title>
-<path fill="none" stroke="#555555" stroke-width="1.2" d="M318.25,-297.06C259.64,-285.42 196.41,-261.06 160,-211 131.5,-171.82 128.22,-138.56 160,-102 179.87,-79.13 267,-94.56 295,-83 310,-76.8 324.65,-66.26 336.13,-56.63"/>
-<polygon fill="#555555" stroke="#555555" stroke-width="1.2" points="337.8,-58.43 341.5,-52 334.6,-54.71 337.8,-58.43"/>
+<path fill="none" stroke="#555555" stroke-width="1.2" d="M318.25,-297.06C259.64,-285.42 196.41,-261.06 160,-211 131.5,-171.82 128.28,-138.61 160,-102 179.41,-79.6 264.63,-94.36 292,-83 306.88,-76.83 321.42,-66.39 332.87,-56.82"/>
+<polygon fill="#555555" stroke="#555555" stroke-width="1.2" points="334.52,-58.64 338.23,-52.22 331.32,-54.92 334.52,-58.64"/>
 </g>
 <!-- numpy -->
 <g id="node15" class="node">
 <title>numpy</title>
-<polygon fill="#f6f6f6" stroke="#888888" points="494,-52 436,-52 436,-16 494,-16 494,-52"/>
-<text text-anchor="middle" x="465" y="-31.5" font-family="DejaVu Sans" font-size="10.00">NumPy</text>
+<polygon fill="#f6f6f6" stroke="#888888" points="491,-52 433,-52 433,-16 491,-16 491,-52"/>
+<text text-anchor="middle" x="462" y="-31.5" font-family="DejaVu Sans" font-size="10.00">NumPy</text>
 </g>
 <!-- sin&#45;&gt;numpy -->
 <g id="edge17" class="edge">
 <title>sin&#45;&gt;numpy</title>
-<path fill="none" stroke="#555555" stroke-width="1.2" d="M599.74,-119.41C585.81,-113.45 571.56,-107.47 558,-102 535.57,-92.94 526.9,-96.74 507,-83 497.13,-76.19 488.1,-66.55 480.96,-57.7"/>
-<polygon fill="#555555" stroke="#555555" stroke-width="1.2" points="482.78,-56.05 476.55,-52.03 478.91,-59.06 482.78,-56.05"/>
+<path fill="none" stroke="#555555" stroke-width="1.2" d="M600.54,-119.49C586.38,-113.46 571.84,-107.44 558,-102 534.32,-92.69 525.07,-97.26 504,-83 494.07,-76.28 485.03,-66.65 477.9,-57.79"/>
+<polygon fill="#555555" stroke="#555555" stroke-width="1.2" points="479.72,-56.14 473.5,-52.11 475.85,-59.14 479.72,-56.14"/>
 </g>
 <!-- ffmpeg -->
 <g id="node16" class="node">
 <title>ffmpeg</title>
-<polygon fill="#f6f6f6" stroke="#888888" points="581,-52 519,-52 519,-16 581,-16 581,-52"/>
-<text text-anchor="middle" x="550" y="-31.5" font-family="DejaVu Sans" font-size="10.00">FFmpeg</text>
+<polygon fill="#f6f6f6" stroke="#888888" points="578,-52 516,-52 516,-16 578,-16 578,-52"/>
+<text text-anchor="middle" x="547" y="-31.5" font-family="DejaVu Sans" font-size="10.00">FFmpeg</text>
 </g>
 <!-- sin&#45;&gt;ffmpeg -->
 <g id="edge18" class="edge">
 <title>sin&#45;&gt;ffmpeg</title>
-<path fill="none" stroke="#555555" stroke-width="1.2" d="M636.45,-119.24C622.28,-107.94 607.24,-95.36 594,-83 585.54,-75.1 576.81,-65.85 569.38,-57.58"/>
-<polygon fill="#555555" stroke="#555555" stroke-width="1.2" points="570.94,-55.65 564.46,-52.04 567.28,-58.9 570.94,-55.65"/>
+<path fill="none" stroke="#555555" stroke-width="1.2" d="M634.69,-119.43C620.07,-108.13 604.59,-95.5 591,-83 582.48,-75.17 573.74,-65.92 566.31,-57.65"/>
+<polygon fill="#555555" stroke="#555555" stroke-width="1.2" points="567.88,-55.72 561.4,-52.1 564.21,-58.97 567.88,-55.72"/>
 </g>
 <!-- sd -->
 <g id="node17" class="node">
 <title>sd</title>
-<polygon fill="#f6f6f6" stroke="#888888" points="690,-52 606,-52 606,-16 690,-16 690,-52"/>
-<text text-anchor="middle" x="648" y="-31.5" font-family="DejaVu Sans" font-size="10.00">sounddevice</text>
+<polygon fill="#f6f6f6" stroke="#888888" points="687,-52 603,-52 603,-16 687,-16 687,-52"/>
+<text text-anchor="middle" x="645" y="-31.5" font-family="DejaVu Sans" font-size="10.00">sounddevice</text>
 </g>
 <!-- sin&#45;&gt;sd -->
 <g id="edge19" class="edge">
 <title>sin&#45;&gt;sd</title>
-<path fill="none" stroke="#555555" stroke-width="1.2" d="M676.48,-119.42C669.77,-99.52 661.88,-76.14 656.11,-59.03"/>
-<polygon fill="#555555" stroke="#555555" stroke-width="1.2" points="658.33,-57.96 653.77,-52.12 653.69,-59.53 658.33,-57.96"/>
+<path fill="none" stroke="#555555" stroke-width="1.2" d="M675.51,-119.42C668.32,-99.52 659.87,-76.14 653.69,-59.03"/>
+<polygon fill="#555555" stroke="#555555" stroke-width="1.2" points="655.87,-57.87 651.19,-52.12 651.26,-59.53 655.87,-57.87"/>
 </g>
 <!-- mpl -->
 <g id="node19" class="node">
 <title>mpl</title>
-<polygon fill="#f6f6f6" stroke="#888888" points="282.5,-52 189.5,-52 189.5,-16 282.5,-16 282.5,-52"/>
-<text text-anchor="middle" x="236" y="-37" font-family="DejaVu Sans" font-size="10.00">Matplotlib</text>
-<text text-anchor="middle" x="236" y="-26" font-family="DejaVu Sans" font-size="10.00">(tüm grafikler)</text>
+<polygon fill="#f6f6f6" stroke="#888888" points="279.5,-52 186.5,-52 186.5,-16 279.5,-16 279.5,-52"/>
+<text text-anchor="middle" x="233" y="-37" font-family="DejaVu Sans" font-size="10.00">Matplotlib</text>
+<text text-anchor="middle" x="233" y="-26" font-family="DejaVu Sans" font-size="10.00">(tüm grafikler)</text>
 </g>
 </g>
 </svg>

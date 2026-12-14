@@ -46,7 +46,7 @@ const anchor = (text) => `bolum_${TOC.findIndex(([, t]) => t === text) + 1}`;   
 const H = (level, text) => new Paragraph({
   heading: [HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.HEADING_3][level - 1],
   children: [new Bookmark({ id: anchor(text), children: [new TextRun({ text, font: FONT, bold: true, size: 24 })] })], keepNext: true,
-  spacing: { before: level === 1 ? 200 : 140, after: 80, line: 240, lineRule: LineRuleType.AUTO } });
+  spacing: { before: level === 1 ? 280 : 140, after: 80, line: 240, lineRule: LineRuleType.AUTO } });
 const B = (items) => items.map((t) => new Paragraph({ children: runs(t), numbering: { reference: 'madde', level: 0 },
   alignment: AlignmentType.JUSTIFIED, spacing: { after: 40, line: 240, lineRule: LineRuleType.AUTO } }));
 let eqn = 0;
@@ -119,7 +119,7 @@ const KAYNAK_URL = [
   'https://arxiv.org/abs/2303.12300',
   'https://doi.org/10.26650/acin.1338604',
   'https://github.com/IlhanBal57/turkish-speech-emotion-recognition',
-  'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7528324',
+  'https://ssrn.com/abstract=7528324',
   'https://doi.org/10.21923/jesd.1350375',
   'https://huggingface.co/datasets/ysdede/commonvoice_17_tr_fixed',
   'https://arxiv.org/abs/2103.16193',
@@ -289,7 +289,7 @@ const body = [
     'Z. Ren, N. Yolwas, H. Wang and W. Slamu, "Exploring Turkish speech recognition via hybrid CTC/attention architecture and multi-feature fusion network," arXiv:2303.12300, 2023.',
     'D. E. Taşar, K. Koruyan and C. Çılgın, "Transformer-based Turkish automatic speech recognition," *Acta Infologica*, vol. 8, no. 1, pp. 1–10, 2024.',
     'IlhanBal57, "turkish-speech-emotion-recognition," GitHub deposu (ders yönergesinde önerilen kaynak), t.y. [Çevrimiçi]. Erişim: https://github.com/IlhanBal57/turkish-speech-emotion-recognition (erişim tarihi: 14 Aralık 2026).',
-    'K. Köçeri, A. Arslan, A. Akçay, A. Aydıntürk and P. Aslan, "Speech emotion recognition in Turkish: A CNN-BiLSTM hybrid architecture with Bahdanau attention and the TEDK corpus," SSRN ön baskı, 2026. [Çevrimiçi]. Erişim: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7528324 (erişim tarihi: 14 Aralık 2026).',
+    'K. Köçeri, A. Arslan, A. Akçay, A. Aydıntürk and P. Aslan, "Speech emotion recognition in Turkish: A CNN-BiLSTM hybrid architecture with Bahdanau attention and the TEDK corpus," SSRN ön baskı, 2026. [Çevrimiçi]. Erişim: https://ssrn.com/abstract=7528324 (erişim tarihi: 14 Aralık 2026).',
     'Z. A. Güven, "Türkçe konuşmada duygu tanıma için makine öğrenme yöntemleri ve derin öğrenme tabanlı modellerin karşılaştırılması," *Journal of Engineering Sciences and Design*, 2024.',
     'ysdede, "commonvoice_17_tr_fixed" (Common Voice 17 Türkçe kopyası), Hugging Face veri seti, 2024. [Çevrimiçi]. Erişim: https://huggingface.co/datasets/ysdede/commonvoice_17_tr_fixed (erişim tarihi: 14 Aralık 2026).',
     'R. Kolobov et al., "MediaSpeech: Multilanguage ASR benchmark and dataset," arXiv:2103.16193, 2021.',

@@ -5,7 +5,7 @@ from pathlib import Path
 CIKTI = Path(__file__).resolve().parent
 MAVI, YESIL, TURUNCU = ('#e8f1ff', '#3f6fb0'), ('#eef8ee', '#3f8a52'), ('#fff3e0', '#b07a1e')
 KULLANIM_DURUMLARI = {  # anahtar: (etiket, x, y, renk)
-    'duman': ('Duman testi çalıştır', 30, 56, MAVI), 'deney': ('Deney serisini çalıştır\n(D1–D9)', 30, 48, MAVI),
+    'duman': ('Duman testi çalıştır', 30, 56, MAVI), 'deney': ('Deney serisini çalıştır\n(D1–D6)', 30, 48, MAVI),
     'egit': ('Modeli eğit', 30, 40, MAVI), 'test': ('Modeli test et\n(temiz + 20/10/0 dB)', 30, 30, MAVI),
     'analiz': ('Log-Mel parametre\nanalizi yap', 30, 20, MAVI), 'kayit': ('Kişisel kayıt ekle\n(K1–K4)', 30, 11, MAVI),
     'veri': ('Eğitim verisini hazırla', 30, 2, MAVI),
