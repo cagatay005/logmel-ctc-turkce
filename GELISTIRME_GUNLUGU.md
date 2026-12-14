@@ -161,3 +161,12 @@ Biçim: **Ne yapıldı → Sorun → Çözüm → Etki**
 - **Etkileşim:** İçindekiler başlıklara, metindeki [n] atıfları kaynakçaya bağlandı; 19 kaynağın başlıkları doi / yayın sayfasına gömülü bağlantı. Ham adresler metinden çıkarıldı.
 - **Depo:** README tüm sonuçlarla güncellendi; sunum ve canlı demo senaryosu (`docs/DEMO.md`) yazıldı; demo çıktıları (kişisel ses) `.gitignore`'a eklendi.
 - **Sürüm 1.0:** Kalan süre (8–25 Aralık) raporun gözden geçirilmesi ve sunum provasına ayrıldı.
+
+---
+
+## Aşama 9 – Teslim tarihinin güncellenmesi ve rapor düzeltmeleri (14 Aralık 2026)
+
+- **Takvim:** Ön raporun teslim tarihi 15 Aralık 2026 olarak güncellendi (Aşama 8'deki plan: teslim 27 Aralık, teslime hazır 25 Aralık). Gantt şemasının satırları korunarak kalan işler 8–14 Aralık aralığına sıkıştırıldı: rapor gözden geçirme 8–11, sunum ve demo provası 12, son kontrol 13, yedek gün 14 Aralık. Bu tarihten önceki sürüm kayıtlarındaki "27 Aralık" ifadeleri o günkü planı yansıtır.
+- **Deney numaraları:** Raporda model deneyleri D1–D6 olarak ardışık numaralandı (depo kodları: D1, D3, D4, D5, D9, D8). Klasör adları ve önceki sürüm kayıtları değişmedi; eşleme rapordaki Tablo 3'te ve `analiz/rapor_sekilleri.py` içindeki `RAPOR_KODU` sözlüğünde.
+- **Rapor düzeltmeleri:** K3/K4 CER karışıklığı ve Denklem (2) atfı düzeltildi; konuşmacı bağımsızlığı ve K2 (gürültü bastırması) sınırlılıkları açıkça yazıldı; çöp adam karikatürü rapordan çıkarıldı (sunumda kullanılabilir); "3.1. Kilometre Taşları ve Tarihleri" eklendi; [14], [15], [17] kaynaklarına URL, yıl ve erişim tarihi eklendi.
+- **Biçim:** Tüm metin (kapak, içindekiler, sayfa numaraları dahil) Times New Roman 12 punto, tek satır aralığı; PDF'e gerçek Times New Roman gömülü; kapak ve içindekiler hariç 10 sayfa. Rapor şekillerindeki yazılar da Times New Roman.
