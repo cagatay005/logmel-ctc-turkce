@@ -12,7 +12,6 @@ Mustafa Çağatay Özdem — 434371
 | `kayitlari_hazirla.py` | Telefon kayıtlarını 16 kHz WAV'a çevirir, kişisel manifest üretir |
 | `run_experiments.py` | D1–D6 deneylerini çalıştırır, `ozet.md` ve grafikler üretir |
 | `prepare_full_data.py` | D8: Common Voice eğitim bölümünün tamamını toplu (parquet) dosyalardan indirir |
-| `whisper_referans.py` | D7: Whisper dış referansı (isteğe bağlı) |
 | `smoke_test.py` | Uzun eğitimden önce 1–2 dakikalık uçtan uca kontrol |
 | `tests/` | Birim testleri (`python -m pytest tests -q`) |
 

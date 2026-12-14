@@ -12,7 +12,7 @@ python project.py transcribe results/deneyler/D8_gelistirilmis/best.pt --record 
 ```
 
 - Mikrofon: dizüstünün kendi mikrofonu yeterli; ağzına ~30 cm, sınıfın gürültüsü varsa biraz yaklaş.
-- Açık tut: `docs/rapor/rapor.pdf`, `results/rapor/sonuclar.png`, `results/logmel_analizi/01_adim_adim.png`, `docs/karikaturler/karikatur.png`.
+- Açık tut: `docs/rapor/rapor.pdf`, `results/rapor/sonuclar.png`, `results/logmel_analizi/01_adim_adim.png`.
 
 ## 1. Problem ve yöntem (2 dk)
 
@@ -48,7 +48,6 @@ Sistem en yakın cümleyi ve numarasını yazar; yakın aday yoksa "emin değili
 
 ## 4. Sonuç ve sınırlılıklar (1 dk)
 
-- `karikatur.png` ile özet.
 - Sınırlılıklar: dil modeli yok (WER yüksek), eğitim verisinde konuşmacı kimliği yok, kişisel kümeler küçük (20–21 cümle), tek bir ikinci konuşmacı.
 - Kod, sonuçlar ve geliştirme günlüğü GitHub'da: github.com/cagatay005/logmel-ctc-turkce
 

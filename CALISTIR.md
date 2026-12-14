@@ -67,17 +67,6 @@ Ardından D1–D5'in sözlüklü sonuçlarını da almak ve özeti yenilemek iç
 python run_experiments.py --data data/commonvoice_5k/manifest.csv
 ```
 
-## 5. (İsteğe bağlı) D7 – Whisper dış referansı
-
-```powershell
-pip install openai-whisper
-python whisper_referans.py data/kisisel/K1_sessiz.csv --model small
-```
-
-## 6. Bana gönder
-
-`results/deneyler` klasörünü ve `data/kisisel/*.csv` dosyalarını ZIP yapıp bu sohbete ekle. Son raporu, slaytları ve demo senaryosunu bu sonuçlarla hazırlayacağım.
-
 ## Canlı demo (sunum günü)
 
 ```powershell

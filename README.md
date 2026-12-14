@@ -103,7 +103,7 @@ analiz/                  Kanal uyumsuzluğu, log-Mel adımları, librosa doğrul
 tests/                   Birim testleri (28)
 data/                    Manifest ve provenance dosyaları (ses dosyaları repoda yok)
 results/                 Deney sonuçları, grafikler, istatistikler
-docs/                    Rapor, diyagramlar (use-case, bileşen), karikatür, demo senaryosu, teknik notlar
+docs/                    Rapor, diyagramlar (use-case, bileşen), demo senaryosu, teknik notlar
 GELISTIRME_GUNLUGU.md    Her adım: ne yapıldı → sorun → çözüm → etki
 ```
 
