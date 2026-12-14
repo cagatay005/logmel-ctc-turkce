@@ -19,13 +19,14 @@ function runs(text, base = {}, links = true) {
   // **kalın**, *italik*, ^üst^ ve _alt_ işaretlerini TextRun'lara çevirir
   const out = [];
   // ayrıca [n] atıflarını kaynakçaya, URL / doi / arXiv kimliklerini web sayfasına bağlar
-  const re = /(\*\*[^*]+\*\*|\*[^*]+\*|\^[^^]+\^|_\{[^}]+\}|\[\d+\]|https?:\/\/[^\s)]+?(?=[.,]?(?:[\s)]|$))|arXiv:\d+\.\d+|doi: ?10\.\S+?(?=[.,]?(?:\s|$)))/g;
+  const re = /(\[\[[^\]|]+\|[^\]]+\]\]|\*\*[^*]+\*\*|\*[^*]+\*|\^[^^]+\^|_\{[^}]+\}|\[\d+\]|https?:\/\/[^\s)]+?(?=[.,]?(?:[\s)]|$))|arXiv:\d+\.\d+|doi: ?10\.\S+?(?=[.,]?(?:\s|$)))/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), font: FONT, ...base }));
     const t = m[0];
-    const link = { font: FONT, ...base, color: '1F4E99', underline: {} };
+    const link = { font: FONT, ...base, color: '000000' };   // bağlantılar siyah, altı çizgisiz; metne gömülü
     if (links === 'url' ? /^\[\d+\]$/.test(t) : !links && /^(\[\d+\]|http|arXiv:|doi:)/.test(t)) out.push(new TextRun({ text: t, font: FONT, ...base }));
+    else if (t.startsWith('[[')) { const [g, u] = t.slice(2, -2).split('|'); out.push(new ExternalHyperlink({ link: u, children: [new TextRun({ text: g, ...link })] })); }
     else if (/^\[\d+\]$/.test(t)) out.push(new InternalHyperlink({ anchor: `kaynak_${t.slice(1, -1)}`, children: [new TextRun({ text: t, font: FONT, ...base })] }));
     else if (t.startsWith('http')) out.push(new ExternalHyperlink({ link: t, children: [new TextRun({ text: t, ...link })] }));
     else if (t.startsWith('arXiv:')) out.push(new ExternalHyperlink({ link: `https://arxiv.org/abs/${t.slice(6)}`, children: [new TextRun({ text: t, ...link })] }));
@@ -97,9 +98,9 @@ const cover = [
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 280, line: 240, lineRule: LineRuleType.AUTO },
       children: [new TextRun({ text: t, font: FONT, bold: true, size: 24 })] })),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [new ExternalHyperlink({
-    link: 'mailto:mustafaozdem40@gmail.com', children: [new TextRun({ text: 'mustafaozdem40@gmail.com', font: FONT, bold: true, size: 24, style: 'Hyperlink' })] })] }),
+    link: 'mailto:mustafaozdem40@gmail.com', children: [new TextRun({ text: 'mustafaozdem40@gmail.com', font: FONT, bold: true, size: 24, color: '000000' })] })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [new ExternalHyperlink({
-    link: 'https://github.com/cagatay005/logmel-ctc-turkce', children: [new TextRun({ text: 'github.com/cagatay005/logmel-ctc-turkce', font: FONT, bold: true, size: 24, style: 'Hyperlink' })] })] }),
+    link: 'https://github.com/cagatay005/logmel-ctc-turkce', children: [new TextRun({ text: 'github.com/cagatay005/logmel-ctc-turkce', font: FONT, bold: true, size: 24, color: '000000' })] })] }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
@@ -148,7 +149,7 @@ const toc = [
 // ---------- gövde ----------
 const body = [
   H(1, TOC[0][1]),
-  P('Bu projede Türkçe konuşma sinyali, NumPy ile adım adım hesaplanan log-Mel spektrumuna dönüştürülmüş ve bu öznitelikler evrişimli sinir ağı (CNN), çift yönlü uzun-kısa süreli bellek (BiLSTM) [4] ve bağlantıcı zamansal sınıflandırma (CTC) kaybıyla eğitilen bir modelle metne çevrilmiştir. Kaynak kodu, deney sonuçları ve geliştirme günlüğü GitHub üzerindeki *logmel-ctc-turkce* deposunda yer almaktadır (https://github.com/cagatay005/logmel-ctc-turkce).'),
+  P('Bu projede Türkçe konuşma sinyali, NumPy ile adım adım hesaplanan log-Mel spektrumuna dönüştürülmüş ve bu öznitelikler evrişimli sinir ağı (CNN), çift yönlü uzun-kısa süreli bellek (BiLSTM) [4] ve bağlantıcı zamansal sınıflandırma (CTC) kaybıyla eğitilen bir modelle metne çevrilmiştir. Kaynak kodu, deney sonuçları ve geliştirme günlüğü GitHub üzerindeki [[logmel-ctc-turkce|https://github.com/cagatay005/logmel-ctc-turkce]] deposunda yer almaktadır.'),
   H(2, TOC[1][1]),
   H(3, TOC[2][1]),
   P('**Klasik yaklaşım.** Konuşma tanıma uzun süre Mel ölçeğine [2] dayanan MFCC öznitelikleri [1] ile gizli Markov modellerinin (GMM-HMM) [3] birleşimiyle yapılmıştır; bu sistemler sesbirim sözlüğü ve hizalanmış eğitim verisi gerektirir, Türkçe gibi bitişken dillerde kelime dağarcığı da çok büyür [11].'),
@@ -263,7 +264,7 @@ const body = [
   P('**Sınırlı cümle modu ve canlı demo.** Model çıktısı aday cümlelerin (K1, K2, K4: 21; K3: 36) en yakınına eşlendiğinde D6, temiz kayıtlarda dört kümenin hepsinde tüm cümleleri doğru bulmuştur (K3\'te 20/20); 10 dB yapay gürültüde K2 ve K4\'te 21/21, K3\'te 20/20, K1\'de 20/21 doğrudur. En yakın cümleye olan CER %50\'yi aşarsa ya da adaylar arasındaki fark küçükse sistem "emin değilim" yanıtı verir. Dizüstü bilgisayar mikrofonuyla yapılan canlı denemelerde ham CER %34–38\'e çıkmasına rağmen iki denemede de doğru cümle bulunmuştur. D6, öznitelik çıkarımı dahil gerçek zamandan yaklaşık 500 kat hızlı çalışmaktadır (RTF ≈ 0,002).'),
 
   H(1, TOC[15][1]),
-  P('Proje 25 Ekim 2026\'da başlamış ve teslim tarihi olan 15 Aralık 2026\'dan bir gün önce, 14 Aralık\'ta teslime hazır olacak biçimde planlanmıştır (Şekil 9). Her adım GitHub deposunda tarihli bir sürüm kaydı olarak izlenebilir.'),
+  P('Proje 25 Ekim 2026\'da başlamış ve teslim tarihi olan 15 Aralık 2026\'dan bir gün önce, 14 Aralık\'ta teslime hazır olacak biçimde planlanmıştır (Şekil 9). İlk planda teslim tarihi 27 Aralık olarak alınmış, takvim daha sonra 15 Aralık teslim tarihine göre güncellenmiştir. Her adım GitHub deposunda tarihli bir sürüm kaydı olarak izlenebilir.'),
   H(2, TOC[16][1]),
   ...B([
     '**25–26 Ekim:** Log-Mel çıkarımı, model kodu, pilot kayıtlar ve D1–D4 deneyleri. **26–28 Kasım:** GitHub deposu, geliştirme günlüğü ve K1 kayıtları.',
@@ -299,7 +300,7 @@ const body = [
     return new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 60, line: 240, lineRule: LineRuleType.AUTO }, indent: { left: 567, hanging: 567 },
       tabStops: [{ type: TabStopType.LEFT, position: 567 }],
       children: [new Bookmark({ id: `kaynak_${i + 1}`, children: [new TextRun({ text: `[${i + 1}]`, font: FONT })] }), new TextRun({ text: '\t', font: FONT }),
-        ...runs(m[1], {}, false), new ExternalHyperlink({ link: KAYNAK_URL[i], children: [new TextRun({ text: m[2], font: FONT, color: '1F4E99' })] }),
+        ...runs(m[1], {}, false), new ExternalHyperlink({ link: KAYNAK_URL[i], children: [new TextRun({ text: m[2], font: FONT, color: '000000' })] }),
         ...runs(m[3], {}, 'url')] });
   }),
 ];
