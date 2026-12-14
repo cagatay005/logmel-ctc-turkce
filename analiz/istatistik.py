@@ -159,6 +159,7 @@ def ana():
     try:
         import matplotlib
         matplotlib.use('Agg')
+        matplotlib.rcParams['font.family'] = ['Times New Roman', 'DejaVu Serif', 'DejaVu Sans']   # rapor gövdesiyle aynı yazı tipi
         import matplotlib.pyplot as plt
     except ImportError:
         return
@@ -166,7 +167,7 @@ def ana():
     g = h['gruplar']; adlar = list(g)
     S_ = [100 * g[k]['S'] / g[k]['N'] for k in adlar]; D_ = [100 * g[k]['D'] / g[k]['N'] for k in adlar]
     ax[0].bar(adlar, S_, label='değiştirme', color='#5b8bd0'); ax[0].bar(adlar, D_, bottom=S_, label='silme', color='#e08b2c')
-    ax[0].set(ylabel='Hata oranı (%)', title='(a) Harf grubuna göre hata (D8, CV testi)'); ax[0].legend(fontsize=8); ax[0].grid(axis='y', alpha=.3)
+    ax[0].set(ylabel='Hata oranı (%)', title='(a) Harf grubuna göre hata (D6, CV testi)'); ax[0].legend(fontsize=8); ax[0].grid(axis='y', alpha=.3)
     ax[0].tick_params(axis='x', labelsize=9)
     hs = h['harfler']
     ax[1].bar(['␣' if x['harf'] == ' ' else x['harf'] for x in hs], [x['oran'] for x in hs], color=['#c0392b' if x['harf'] in 'pğhfv' else '#7f8c8d' for x in hs])
